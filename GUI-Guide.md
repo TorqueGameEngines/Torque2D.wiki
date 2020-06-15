@@ -121,13 +121,13 @@ Up to this point, we've covered in a general way how the Gui system works. This 
 ## GuiControl
 All controls inherit from the GuiControl. In most cases, the only reason to use the GuiControl directly is as a container to hold other controls or to display single lines of text. The GuiControl renders using the standard fillColor and border settings. If you add text to the GuiControl then it will be rendered in the content section of the control. Here is an example of a plain GuiControl rendered over the Truck Toy.
 
-![GuiControl Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/GuiControl.png)
+![GuiControl Example](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/GUI_Images/GuiControl.png)
 
 ## GuiCanvas
 The GuiCanvas is a very special control that sits at the root of the GuiControl tree. There is only one canvas: a named variable aptly called "Canvas". This is initiated through createCanvas(). The canvas can then set a GuiControl as its content and show additional GuiControls as dialogs. Details of all the functions available to the canvas can be found in the Doxygen documentation. A simple review of the code shows that the canvas does not use a GuiControlProfile at all. Like other controls, it uses position and extent.
 
 ## SceneWindow
-This is the only GuiControl that doesn't start with "Gui" so you know it's special! As it turns out, the concept of the SceneWindow is extremely important to developing with T2D which is why is already covered in the [Getting Started Guide](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-7-creating-and-using-a-scenewindow). To summarize, the SceneWindow is a GuiControl that renders a Scene to the screen. The various functions of the SceneWindow are covered by the Doxygen documentation.
+This is the only GuiControl that doesn't start with "Gui" so you know it's special! As it turns out, the concept of the SceneWindow is extremely important to developing with T2D which is why is already covered in the [Getting Started Guide](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-7-creating-and-using-a-scenewindow). To summarize, the SceneWindow is a GuiControl that renders a Scene to the screen. The various functions of the SceneWindow are covered by the Doxygen documentation.
 
 The SceneWindow uses its profile's font and fontColor to render metrics. The background of the metrics banner uses the fillColor.
 
@@ -159,7 +159,7 @@ This is a common push button. There are several ways to handle clicks on the but
 * **align and vAlign** - This will determine how the text is aligned within the button.
 * **bitmap** - A bitmap can be used to render the display of the control. Note that the control will still use the border size to determine text placement. If the bitmap has text on it, then be sure to leave the text field blank. For the bitmap to work, **there must be a full 36 sections** to the bitmap (9 sections for each of the 4 button states). The button states in order are normal, highlight, selected, and disabled. Here is an example magnified x4.
 
-![GuiButton Bitmap Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/buttonBitmapExample.png)
+![GuiButton Bitmap Example](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/GUI_Images/buttonBitmapExample.png)
 
 As you can see, each section is divided by a red line. The dividing color is determined by the top left pixel. The corner images will not be stretched. The other images will be stretched to fit the size the button.
 
@@ -178,7 +178,7 @@ The checkbox inherits from GuiButtonCtrl. The information for that control still
 **Profile Fields Used** - Uses the same fields as GuiButtonCtrl.
 * **bitmap** - A bitmap can be used to render the checkbox. The bitmap will only apply to the boxOffset and boxExtent. The checkbox requires a bitmap with **six frames**. The frames are off, on, off hover, on hover, off disabled, and on disabled. Here is an example magnified x4.
 
-![GuiButton Bitmap Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/checkBoxExample.png)
+![GuiButton Bitmap Example](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/GUI_Images/checkBoxExample.png)
 
 ## GuiRadioCtrl
 The radio button inherits from GuiCheckBoxCtrl so the information about that control applies to the radio button as well. Radio buttons stay on when clicked, but only one radio button in a group can be on at a time. Default rendering for radio buttons render them as circles instead of squares.
@@ -192,7 +192,7 @@ The radio button inherits from GuiCheckBoxCtrl so the information about that con
 * **border** - Since radio buttons are rendered as circles, they only have one border. As such, only the borderDefault value is used. The more specific settings, like borderLeft, are ignored.
 * **bitmap** - A bitmap can be used to render the radio buttons. The bitmap will only apply to the boxOffset and boxExtent. Like the checkbox, the radio button requires a bitmap with **six frames**. The frames are off, on, off hover, on hover, off disabled, and on disabled. Here is an example magnified x4.
 
-![GuiButton Bitmap Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/radioButtonExample.png)
+![GuiButton Bitmap Example](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/GUI_Images/radioButtonExample.png)
 
 ## GuiTabBookCtrl
 Everybody knows how tabs work! This control adds tabs to the GUI system. The GuiTabBookCtrl is the main control that is responsible for keeping a list of "pages" and rendering tabs for them. Clicking on the tab switches to the page. Easy right? Tabs can be position on the top, bottom, left or right and have a wealth of rendering options.
@@ -213,7 +213,7 @@ Only a GuiTabPageCtrl can be added to the book as a child. To work as intended, 
 ## GuiTabPageCtrl
 The only possible child control of the tab book above. The GuiTabPageCtrl is basically a special container. It's profile is used to render the page section of the tab book when the page is active. The page should be set to use the entire area of the book and will be resized as needed. The text set on this control will be used in its matching tab. Here's an image to recap how the book and page work together.
 
-![GuiButton Bitmap Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/GuiTabBookCtrl.png)
+![GuiButton Bitmap Example](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/GUI_Images/GuiTabBookCtrl.png)
 
 **Settings**
 * **text or textID** - These are inherited from GuiControl, but it's worth noting that the page control uses these values to display the text on the actual tab.
@@ -240,3 +240,36 @@ The scrollbar has four different profiles! The main profile applies to the body 
 * **scrollToTop, scrollToBottom, scrollToLeft, scrollToRight, and scrollToPosition** - Allows you to change the position that the content area is scrolled to.
 * **getScrollPositionX and getScrollPositionY** - Returns the indicated scroll position.
 * **computeSizes** - This is a function used internally by the control to position everything correctly. It is exposed here incase you need to refresh the contents of the control. It is unlikely you'll need this.
+
+## GuiGridCtrl
+This control renders just like a normal GuiControl, but its children are automatically positioned and sized into a grid. There are a handful of options that allow you to customize how the grid looks and what order the objects appear in. The control can also automatically expand to fit the number of children. For this reason, it often appears inside a GuiScrollCtrl.
+
+**Settings**
+* **CellSizeX and CellSizeY** - The extent of each child control. Children will be resized to match this given extent. How these values are interpreted depends on CellModeX/Y.
+* **CellSpacingX and CellSpacingY** - The distance between each cell horizontally and vertically. How these values are interpreted depends on CellModeX/Y. Keep in mind that child controls might have margins which may add additional space between them. The space will also not be applied to the edge of the GuiGridCtrl since you can use the control's padding for this.
+* **CellModeX and CellModeY** - The way that cells are sized and spaced. Possible values are absolute, variable, and percent. Absolute values interpret the cells size and spacing as pixel amounts that will not change. Variable cell sizes will grow or shrink to fill available space but the spacing will be treated like absolute sizes. This is useful when there is a max column or row count given so that the cells can expand to fill the remaining space. Percent allows you to set the cell size and spacing as percentage values. This assumes the whole row or column represents 100%.
+* **MaxColCount and MaxRowCount** - Limits the number of columns and rows. A value of zero will allow the engine to automatically fit as many columns and rows as possible. Only one of these values will be used depending on the Order Mode.
+* **IsExtentDynamic** - If true, the control will resize itself in one direction, based on the child controls. Defaults to true.
+* **Order Mode** - This is the interesting setting. Order Mode allows you to change the way that the children are displayed. The default is Left to Right, Top to Bottom or LRTB for short. There are actually a full 8 different ways to list the child controls! They are: LRTB, RLTB, TBLR, TBRL, LRBT, RLBT, BTLR, BTRL. If the control can resize itself it will do so in the direction of the last letter.
+
+![GuiGridCtrl Order Modes](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/GUI_Images/GuiGridCtrlOrderModes.png)
+
+**Profile Fields Used**
+The GuiGridCtrl renders itself as a normal GuiControl. So it can use margins, borders, padding, and text using all the normal settings.
+
+**Methods**
+All the usual suspects are here, but it's important to note what's not here. You can't change the Order Mode or IsExtentDynamic once the GuiGridCtrl is created. Everything else if fair game.
+* **setCellSize** - Takes the size of cells as width and height.
+* **getCellSize** - Returns the size of cells as width and height.
+* **setCellSpacing** - Sets the spacing between cells.
+* **getCellSpacing** - Gets the spacing between cells.
+* **setCellModeX** - Sets the horizontal cell mode. Possible values are Absolute, Variable, or Percent.
+* **setCellModeY** - Sets the vertical cell mode. Possible values are Absolute, Variable, or Percent.
+* **getCellModeX** - Returns the horizontal cell mode.
+* **getCellModeY** - Returns the vertical cell mode.
+* **setMaxColCount** - Sets the max number of columns. Ignored for order modes that end in L or R.
+* **setMaxRowCount** - Sets the max number of rows. Ignored for order modes that end in T or B.
+* **getMaxColCount** - Returns the max number of columns.
+* **getMaxRowCount** - Returns the max number of rows.
+* **getIsExtentDynamic** - Returns true if the control will grow and shrink to fit its contents. Growth will happen in the direction of the last letter of the order mode.
+* **getOrderMode** - Returns the current order mode.
