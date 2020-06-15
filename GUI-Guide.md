@@ -258,7 +258,7 @@ This control renders just like a normal GuiControl, but its children are automat
 The GuiGridCtrl renders itself as a normal GuiControl. So it can use margins, borders, padding, and text using all the normal settings.
 
 **Methods**
-All the usual suspects are here, but it's important to note what's not here. You can't change the Order Mode or IsExtentDynamic once the GuiGridCtrl is created. Everything else if fair game.
+All the usual suspects are here, but it's important to note what's not here. You can't change the Order Mode or IsExtentDynamic once the GuiGridCtrl is created. Everything else is fair game.
 * **setCellSize** - Takes the size of cells as width and height.
 * **getCellSize** - Returns the size of cells as width and height.
 * **setCellSpacing** - Sets the spacing between cells.
