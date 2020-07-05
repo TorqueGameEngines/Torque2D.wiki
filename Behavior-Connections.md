@@ -1,8 +1,8 @@
 This guide will take you through the process of coding behavior connections. It will not cover all facets of the Behavior system. This doc mainly shows how to define behavior inputs, outputs, and raising the signals.
 
 The following guide(s) are recommended before you begin this tutorial:
-* [TorqueScript Syntax](https://github.com/GarageGames/Torque2D/wiki/TorqueScript-Syntax)
-* [Behaviors Tutorial](https://github.com/GarageGames/Torque2D/wiki/Behavior-Tutorial)
+* [TorqueScript Syntax](https://github.com/TorqueGameEngines/Torque2D/wiki/TorqueScript-Syntax)
+* [Behaviors Tutorial](https://github.com/TorqueGameEngines/Torque2D/wiki/Behavior-Tutorial)
 
 **What you need**
 * A local checkout of Torque 2D
@@ -12,27 +12,27 @@ The following guide(s) are recommended before you begin this tutorial:
 
 # Table of Contents
 
-[**Chapter 1.** Overview](https://github.com/GarageGames/Torque2D/wiki/Behavior-Connections#chapter-1-Overview)
+[**Chapter 1.** Overview](https://github.com/TorqueGameEngines/Torque2D/wiki/Behavior-Connections#chapter-1-Overview)
 
-[**Chapter 2.** Adding outputs to a behavior](https://github.com/GarageGames/Torque2D/wiki/Behavior-Connections#chapter-2-adding-outputs-to-a-behavior)
+[**Chapter 2.** Adding outputs to a behavior](https://github.com/TorqueGameEngines/Torque2D/wiki/Behavior-Connections#chapter-2-adding-outputs-to-a-behavior)
 
-[**Chapter 3.** Adding inputs to a behavior](https://github.com/GarageGames/Torque2D/wiki/Behavior-Connections#chapter-3-adding-inputs-to-a-behavior)
+[**Chapter 3.** Adding inputs to a behavior](https://github.com/TorqueGameEngines/Torque2D/wiki/Behavior-Connections#chapter-3-adding-inputs-to-a-behavior)
 
-[**Chapter 4.** Connecting outputs and inputs](https://github.com/GarageGames/Torque2D/wiki/Behavior-Connections#chapter-4-connecting-outputs-and-inputs)
+[**Chapter 4.** Connecting outputs and inputs](https://github.com/TorqueGameEngines/Torque2D/wiki/Behavior-Connections#chapter-4-connecting-outputs-and-inputs)
 
-[**Chapter 5.** Disconnecting outputs and inputs](https://github.com/GarageGames/Torque2D/wiki/Behavior-Connections#chapter-5-disconnecting-outputs-and-inputs)
+[**Chapter 5.** Disconnecting outputs and inputs](https://github.com/TorqueGameEngines/Torque2D/wiki/Behavior-Connections#chapter-5-disconnecting-outputs-and-inputs)
 
-[**Chapter 6.** Timed raises](https://github.com/GarageGames/Torque2D/wiki/Behavior-Connections#chapter-6-timed-raises)
+[**Chapter 6.** Timed raises](https://github.com/TorqueGameEngines/Torque2D/wiki/Behavior-Connections#chapter-6-timed-raises)
 
-[**Chapter 7.** Self raises](https://github.com/GarageGames/Torque2D/wiki/Behavior-Connections#chapter-7-self-raises)
+[**Chapter 7.** Self raises](https://github.com/TorqueGameEngines/Torque2D/wiki/Behavior-Connections#chapter-7-self-raises)
 
-[**Chapter 8.** Enumerating connections](https://github.com/GarageGames/Torque2D/wiki/Behavior-Connections#chapter-8-enumerating-connections)
+[**Chapter 8.** Enumerating connections](https://github.com/TorqueGameEngines/Torque2D/wiki/Behavior-Connections#chapter-8-enumerating-connections)
 
-[**Chapter 9.** Persistence](https://github.com/GarageGames/Torque2D/wiki/Behavior-Connections#chapter-9-persistence)
+[**Chapter 9.** Persistence](https://github.com/TorqueGameEngines/Torque2D/wiki/Behavior-Connections#chapter-9-persistence)
 
-[**Chapter 10.** Miscellaneous Info](https://github.com/GarageGames/Torque2D/wiki/Behavior-Connections#chapter-10-miscellaneous-info)
+[**Chapter 10.** Miscellaneous Info](https://github.com/TorqueGameEngines/Torque2D/wiki/Behavior-Connections#chapter-10-miscellaneous-info)
 
-[**Chapter 11.** Conclusion](https://github.com/GarageGames/Torque2D/wiki/Behavior-Connections#chapter-11-conclusion)
+[**Chapter 11.** Conclusion](https://github.com/TorqueGameEngines/Torque2D/wiki/Behavior-Connections#chapter-11-conclusion)
 
 
 # Chapter. 1 Overview

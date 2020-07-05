@@ -9,8 +9,8 @@ A SkeletonAsset is used in the engine through a "[SkeletonObject](SkeletonObject
 
 ## TorqueScript Bindings
 
-* [SkeletonAsset](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/assets/SkeletonAsset_ScriptBinding.h)
-* [AssetBase](https://github.com/GarageGames/Torque2D/blob/master/engine/source/assets/assetBase_ScriptBinding.h)
+* [SkeletonAsset](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/assets/SkeletonAsset_ScriptBinding.h)
+* [AssetBase](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/assets/assetBase_ScriptBinding.h)
 
 
 ## Exposed Fields

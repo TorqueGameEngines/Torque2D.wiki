@@ -31,7 +31,7 @@ To start using the *development* branch you will need to create your own fork of
 1. Create your own fork of the Torque 2D repository by using the **Fork** button on GitHub.
 2. Clone your Torque 2D fork to your computer.
 3. Check out the *development* branch from the Git command line: `git checkout development`
-4. Add an upstream remote: `git remote add upstream https://github.com/GarageGames/Torque2D.git`
+4. Add an upstream remote: `git remote add upstream https://github.com/TorqueGameEngines/Torque2D.git`
 
 To pull changes from the GarageGames/Torque2D *development* branch into your developer fork: `git pull upstream development`
 

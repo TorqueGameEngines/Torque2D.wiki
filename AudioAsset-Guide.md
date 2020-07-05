@@ -8,7 +8,7 @@ For an AudioAsset to be valid, it must contain an audio file in the WAV format w
 
 # TorqueScript Bindings
 
-* [AssetBase](https://github.com/GarageGames/Torque2D/blob/master/engine/source/assets/assetBase_ScriptBinding.h)
+* [AssetBase](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/assets/assetBase_ScriptBinding.h)
 
 # Exposed Fields
 

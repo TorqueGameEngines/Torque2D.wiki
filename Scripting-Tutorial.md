@@ -1,12 +1,12 @@
 This guide will take you through the process of creating a basic script for Torque 2D. It will not cover all facets of TorqueScript capabilities or syntax. This doc mainly shows you the first steps to creating a new script, adding code, and getting it to run in Torque 2D.
 
 The following guide(s) are recommended before you begin this tutorial:
-* [Cloning the repo and working with Git](https://github.com/GarageGames/Torque2D/wiki/Cloning-the-repo-and-working-with-Git)
-* [Getting Started Tutorial](https://github.com/GarageGames/Torque2D/wiki/Getting-Started-Guide)
+* [Cloning the repo and working with Git](https://github.com/TorqueGameEngines/Torque2D/wiki/Cloning-the-repo-and-working-with-Git)
+* [Getting Started Tutorial](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-Started-Guide)
 
 The following guide(s) are useful to have available while completing this tutorial:
-* [TorqueScript Overview](https://github.com/GarageGames/Torque2D/wiki/TorqueScript-Overview)
-* [TorqueScript Syntax](https://github.com/GarageGames/Torque2D/wiki/TorqueScript-Syntax)
+* [TorqueScript Overview](https://github.com/TorqueGameEngines/Torque2D/wiki/TorqueScript-Overview)
+* [TorqueScript Syntax](https://github.com/TorqueGameEngines/Torque2D/wiki/TorqueScript-Syntax)
 
 **What you need**
 * A local checkout of of Torque 2D
@@ -16,25 +16,25 @@ The following guide(s) are useful to have available while completing this tutori
 
 # Table of Contents
 
-[**Chapter 1.** Script Definition](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-1-script-definition)
+[**Chapter 1.** Script Definition](https://github.com/TorqueGameEngines/Torque2D/wiki/Scripting-Tutorial#chapter-1-script-definition)
 
-[**Chapter 2.** Creating a script](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-2-creating-a-script)
+[**Chapter 2.** Creating a script](https://github.com/TorqueGameEngines/Torque2D/wiki/Scripting-Tutorial#chapter-2-creating-a-script)
 
-[**Chapter 3.** Executing a script](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-3-executing-a-script)
+[**Chapter 3.** Executing a script](https://github.com/TorqueGameEngines/Torque2D/wiki/Scripting-Tutorial#chapter-3-executing-a-script)
 
-[**Chapter 4.** Global functions](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-4-global-functions)
+[**Chapter 4.** Global functions](https://github.com/TorqueGameEngines/Torque2D/wiki/Scripting-Tutorial#chapter-4-global-functions)
 
-[**Chapter 5.** Script scope](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-5-script-scope)
+[**Chapter 5.** Script scope](https://github.com/TorqueGameEngines/Torque2D/wiki/Scripting-Tutorial#chapter-5-script-scope)
 
-[**Chapter 6.** Extending objects](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-6-extending-objects)
+[**Chapter 6.** Extending objects](https://github.com/TorqueGameEngines/Torque2D/wiki/Scripting-Tutorial#chapter-6-extending-objects)
 
-[**Chapter 7.** Object method](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-6-object-methods)
+[**Chapter 7.** Object method](https://github.com/TorqueGameEngines/Torque2D/wiki/Scripting-Tutorial#chapter-6-object-methods)
 
-[**Chapter 8.** Callbacks](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-7-named-callbacks)
+[**Chapter 8.** Callbacks](https://github.com/TorqueGameEngines/Torque2D/wiki/Scripting-Tutorial#chapter-7-named-callbacks)
 
-[**Chapter 9.** Packages](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-9-packages)
+[**Chapter 9.** Packages](https://github.com/TorqueGameEngines/Torque2D/wiki/Scripting-Tutorial#chapter-9-packages)
 
-[**Chapter 10.** Conclusion](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-10-conclusion)
+[**Chapter 10.** Conclusion](https://github.com/TorqueGameEngines/Torque2D/wiki/Scripting-Tutorial#chapter-10-conclusion)
 
 # Chapter 1. Script Definition
 
@@ -52,15 +52,15 @@ Creating a new TorqueScript file on Windows, without a tool, is as simple as cre
 
 ***Step 1: Pick the directory you wish to create the file. In this tutorial, I chose Torque2D/modules/SpriteToy/1/.***
 
-![Step 1](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Win_1_ChooseModule.jpg)
+![Step 1](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/Win_1_ChooseModule.jpg)
 
 ***Step 2: Create a new text document (.txt). I just right click->New->Text Document.***
 
-![Step 2](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Win_2_NewTextDocument.jpg)
+![Step 2](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/Win_2_NewTextDocument.jpg)
 
 ***Step 3: When given the option, or after it has been created, change the name of the script file. What's important is that the extension is changed from .txt to .cs. In this example, I named it myScript.cs***
 
-![Step 3](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Win_3_ChangeExtension.jpg)
+![Step 3](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/Win_3_ChangeExtension.jpg)
 
 
 ### - Windows: Torsion -
@@ -69,15 +69,15 @@ If you are using Torsion, you can use its interface to create a script file. Thi
 
 ***Step 1: In the project tab on the left, choose the folder where you want the new script. Here, I chose Torque2D/modules/SpriteToy/1/***
 
-![Step 1](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Tor_1_ChooseModule.jpg)
+![Step 1](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/Tor_1_ChooseModule.jpg)
 
 ***Step 2: Right click on the folder. When context menu pops up, select New Script***
 
-![Step 2](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Tor_2_NewScript.jpg)
+![Step 2](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/Tor_2_NewScript.jpg)
 
 ***Step 3: Name your script. In this tutorial, I chose newScript.cs***
 
-![Step 3](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Tor_3_Result.jpg)
+![Step 3](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/Tor_3_Result.jpg)
 
 ### - OS X -
 
@@ -85,23 +85,23 @@ One of the fastest ways to create a new script on OS X is to just use the Finder
 
 ***Step 1: Find a script to copy. You will delete all the contents later, so just pick something easily accessible. In this tutorial, I picked the root main.cs***
 
-![Step 1](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_1_main_script.png)
+![Step 1](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/OSX_1_main_script.png)
 
 ***Step 2: Duplicate the main.cs file, which should give you a file called main copy.cs***
 
-![Step 2](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_2_mainCopy.png)
+![Step 2](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/OSX_2_mainCopy.png)
 
 ***Step 3: Rename the duplicate file to what you want your script to be called. In this tutorial, I use myScript.cs***
 
-![Step 3](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_3_myScript.png)
+![Step 3](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/OSX_3_myScript.png)
 
 *** Step 4: Choose the new location where you will be copying your script. In this tutorial, I used Torque2D/modules/SpriteToy/1/.***
 
-![Step 4](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_4_chooseModule.png)
+![Step 4](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/OSX_4_chooseModule.png)
 
 *** Step 5: Copy or move your new script file to the location you chose. It should look like this when you are finished.***
 
-![Step 5](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_5_script_copied.png)
+![Step 5](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/OSX_5_script_copied.png)
 
 # Chapter 3. Executing a script
 
@@ -457,4 +457,4 @@ Now, when you call `helloWorld` the first time, you will get a message letting y
 
 # Chapter 10. Conclusion
 
-As with all code, you should always try to plan out what you are trying to achieve ahead of time. Try to figure out what object methods you will need, when its appropriate to use a global function, whether or not you need packages, and so on. This tutorial was a very brief peek at TorqueScript, but hopefully it was enough to get you started on writing your own functions. Remember to refer back to the [TorqueScript Overview](https://github.com/GarageGames/Torque2D/wiki/TorqueScript-Overview) and [TorqueScript Syntax](https://github.com/GarageGames/Torque2D/wiki/TorqueScript-Syntax) guides when you need in depth coverage of the language.
+As with all code, you should always try to plan out what you are trying to achieve ahead of time. Try to figure out what object methods you will need, when its appropriate to use a global function, whether or not you need packages, and so on. This tutorial was a very brief peek at TorqueScript, but hopefully it was enough to get you started on writing your own functions. Remember to refer back to the [TorqueScript Overview](https://github.com/TorqueGameEngines/Torque2D/wiki/TorqueScript-Overview) and [TorqueScript Syntax](https://github.com/TorqueGameEngines/Torque2D/wiki/TorqueScript-Syntax) guides when you need in depth coverage of the language.

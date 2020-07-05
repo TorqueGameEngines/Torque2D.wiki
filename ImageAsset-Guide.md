@@ -8,8 +8,8 @@ For an ImageAsset to be valid, it must contain at least a single frame i.e. fram
 
 ## TorqueScript Bindings
 
-* [ImageAsset](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/assets/ImageAsset_ScriptBinding.h)
-* [AssetBase](https://github.com/GarageGames/Torque2D/blob/master/engine/source/assets/assetBase_ScriptBinding.h)
+* [ImageAsset](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/assets/ImageAsset_ScriptBinding.h)
+* [AssetBase](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/assets/assetBase_ScriptBinding.h)
 
 ## Exposed Fields
 
@@ -121,8 +121,8 @@ So for example, if you have the following:
 
 You can see this asset in the codebase:
 
-* [Gems Asset](https://github.com/GarageGames/Torque2D/blob/master/modules/ToyAssets/1/assets/images/gems.asset.taml)
-* [Gems Image](https://github.com/GarageGames/Torque2D/blob/master/modules/ToyAssets/1/assets/images/gems.png)
+* [Gems Asset](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/ToyAssets/1/assets/images/gems.asset.taml)
+* [Gems Image](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/ToyAssets/1/assets/images/gems.png)
 
 It's important to remember that whilst the overall image size needs to be a power-of-two for upload to your graphics card as a texture, cell width or cell height can be anything from a single pixel to as wide or tall as the image.  Also, this example shows a 64x64 pixel cell size but the width and height don't have to be the same, you could have 1x50, 3x927, 321x33 etc.
 
@@ -291,7 +291,7 @@ Obviously you are free to either programmatically or manually produce the approp
 
 This can be seen in practice using TexturePacker in the following video [here](https://www.youtube.com/watch?v=B_RbjABrvlA).
 
-You can also find the TexturePacker exported in the tool folder of the repository [here](https://github.com/GarageGames/Torque2D/tree/master/tools/TexturePacker).
+You can also find the TexturePacker exported in the tool folder of the repository [here](https://github.com/TorqueGameEngines/Torque2D/tree/master/tools/TexturePacker).
 
 Here's an example of the ImageAsset TAML XML format using the same example above generated using the ImageAsset API:
 

@@ -21,10 +21,10 @@ Finally, understanding path references using "expandos" is important.
 
 # TorqueScript Bindings
 
-* [Asset Manager](https://github.com/GarageGames/Torque2D/blob/master/engine/source/assets/assetManager_ScriptBinding.h)
-* [Asset Base](https://github.com/GarageGames/Torque2D/blob/master/engine/source/assets/assetBase_ScriptBinding.h)
-* [Asset Query](https://github.com/GarageGames/Torque2D/blob/master/engine/source/assets/assetQuery_ScriptBinding.h)
-* [Asset Tags](https://github.com/GarageGames/Torque2D/blob/master/engine/source/assets/assetTagsManifest_ScriptBinding.h)
+* [Asset Manager](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/assets/assetManager_ScriptBinding.h)
+* [Asset Base](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/assets/assetBase_ScriptBinding.h)
+* [Asset Query](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/assets/assetQuery_ScriptBinding.h)
+* [Asset Tags](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/assets/assetTagsManifest_ScriptBinding.h)
 
 # What are assets?
 

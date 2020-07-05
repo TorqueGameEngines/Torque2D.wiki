@@ -6,9 +6,9 @@ A Sprite is simply a two dimensional image or animation that can be placed withi
 
 # TorqueScript Bindings
 
-* [Sprite](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/Sprite_ScriptBinding.h)
-* [SpriteBase](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/core/SpriteBase_ScriptBinding.h)
-* [SceneObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
+* [Sprite](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/Sprite_ScriptBinding.h)
+* [SpriteBase](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/core/SpriteBase_ScriptBinding.h)
+* [SceneObject](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
 
 # Exposed Fields
 

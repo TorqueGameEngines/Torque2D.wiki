@@ -6,8 +6,8 @@ A Trigger is an object that has no rendering ability but augments its parent cla
 
 # TorqueScript Bindings
 
-* [Trigger](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/Trigger_ScriptBinding.h)
-* [SceneObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
+* [Trigger](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/Trigger_ScriptBinding.h)
+* [SceneObject](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
 
 # Exposed Fields
 

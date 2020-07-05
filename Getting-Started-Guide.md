@@ -11,7 +11,7 @@ By the end of this guide, you will have created a functional but simple game and
 - This guide will **NOT** explain how to publishing your game to the App store or on other software portals
 
 For in-depth articles on each system, consult the project's wiki, which is constantly being updated by the Torque 2D MIT steering committee.
-You can find the wiki here : https://github.com/GarageGames/Torque2D/wiki
+You can find the wiki here : https://github.com/TorqueGameEngines/Torque2D/wiki
 
 **What you need**
 
@@ -59,37 +59,37 @@ As an added bonus, we have included an already-generated Schema file for you to 
 
 Click the link below to download
 
-[myT2DProject completed - zip file](https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/MyT2DProject.zip)
+[myT2DProject completed - zip file](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/MyT2DProject.zip)
 
 # Table of Contents
 
-[**Chapter 1.** Getting the repository](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-1-getting-the-repository)
+[**Chapter 1.** Getting the repository](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-1-getting-the-repository)
 
-[**Chapter 2.** Compiling the engine](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-2-compiling-the-engine)
+[**Chapter 2.** Compiling the engine](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-2-compiling-the-engine)
 
-[**Chapter 3.** Project Planning and Basic Preparations](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-3-project-planning-and-basic-preparations)
+[**Chapter 3.** Project Planning and Basic Preparations](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-3-project-planning-and-basic-preparations)
 
-[**Chapter 4.** Creating a New Module](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-4-creating-a-new-module)
+[**Chapter 4.** Creating a New Module](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-4-creating-a-new-module)
 
-[**Chapter 5.** Creating and utilizing Assets](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-5-creating-and-utilizing-assets)
+[**Chapter 5.** Creating and utilizing Assets](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-5-creating-and-utilizing-assets)
 
-[**Chapter 6.** A Primer on the Graphical User Interface](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-6-a-primer-on-the-graphical-user-interface)
+[**Chapter 6.** A Primer on the Graphical User Interface](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-6-a-primer-on-the-graphical-user-interface)
 
-[**Chapter 7.** Creating and using a SceneWindow](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-7-creating-and-using-a-scenewindow)
+[**Chapter 7.** Creating and using a SceneWindow](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-7-creating-and-using-a-scenewindow)
 
-[**Chapter 8.** Creating and using a Scene](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-8-creating-and-using-a-scene)
+[**Chapter 8.** Creating and using a Scene](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-8-creating-and-using-a-scene)
 
-[**Chapter 9.** Creating and Manipulating SceneObjects](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-9-creating-and-manipulating-sceneobjects)
+[**Chapter 9.** Creating and Manipulating SceneObjects](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-9-creating-and-manipulating-sceneobjects)
 
-[**Chapter 10.** Creating and manipulating Sprites](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-10-creating-and-manipulating-sprites)
+[**Chapter 10.** Creating and manipulating Sprites](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-10-creating-and-manipulating-sprites)
 
-[**Chapter 11.** Handling Collisions](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-11-handling-collisions)
+[**Chapter 11.** Handling Collisions](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-11-handling-collisions)
 
-[**Chapter 12.** Controls](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-12-controls)
+[**Chapter 12.** Controls](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-12-controls)
 
-[**Chapter 13.** Packaging / Deploying](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-13-packagingdeploying)
+[**Chapter 13.** Packaging / Deploying](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-13-packagingdeploying)
 
-[**Chapter 14.** Conclusion](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-14-conclusion)
+[**Chapter 14.** Conclusion](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-14-conclusion)
 
 # Chapter 1. Getting the repository
 
@@ -102,15 +102,15 @@ As an added bonus, git is also a great way to work on code in a non-destructive 
 
 ### - The Easy way -
 
-Simply click [here](https://github.com/GarageGames/Torque2D/archive/master.zip) to get the latest master branch in .zip format.
+Simply click [here](https://github.com/TorqueGameEngines/Torque2D/archive/master.zip) to get the latest master branch in .zip format.
 
-Unzip the repository to the location of your choice and skip to [Chapter 2](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-2-compiling-the-engine) of this document.
+Unzip the repository to the location of your choice and skip to [Chapter 2](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-2-compiling-the-engine) of this document.
 
 ### - The git way -
 
 Once you have installed git and performed the basic setup described on the download page, simply follow these steps to get your copy of the Torque 2D engine
 
-1. Visit https://github.com/GarageGames/Torque2D and Fork a copy of the official repository
+1. Visit https://github.com/TorqueGameEngines/Torque2D and Fork a copy of the official repository
 
 2. Using git-Bash or your favorite git client, clone the repository
 	
@@ -124,7 +124,7 @@ Since we won't be modifying the C++ source code in this guide, we will keep it a
 
 For a complete, detailed tutorial on the subject, take a look at the following link :  
 
-https://github.com/GarageGames/Torque2D/wiki/Cloning-the-repo-and-working-with-Git
+https://github.com/TorqueGameEngines/Torque2D/wiki/Cloning-the-repo-and-working-with-Git
 
 # Chapter 2. Compiling the engine
 
@@ -162,7 +162,7 @@ The only module we need to create a T2D program is called **AppCore**; note that
 
 If you did everything correctly, your directory structure should match the following image 		
 
-![directory structure] (https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/folderview.png "Your directory structure should look like this")
+![directory structure] (https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/folderview.png "Your directory structure should look like this")
 
 Copy the following files from your T2D repository root directory to */MyT2DProject/*, depending on your OS
 > **All Platforms**
@@ -237,7 +237,7 @@ Every action from now on will occur in your MyT2DProject folder.
 
 Your directory structure should now look like this
 
-![directory structure] (https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/folderview2.png "Your directory structure should look like this")
+![directory structure] (https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/folderview2.png "Your directory structure should look like this")
 
 - Open up the module.taml file and type in the following.
 
@@ -291,7 +291,7 @@ Assets allow you, among other things, to package your game content in modules an
 
 Download the following image to your */scripts/assets/* folder
 
-![Spaceship Image] (https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/ship4.png "Download this image to your /assets/ folder")
+![Spaceship Image] (https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/ship4.png "Download this image to your /assets/ folder")
 
 - create a new text file called ship4.asset.taml
 
@@ -668,15 +668,15 @@ We will create three main objects in this project.
 
 - A background
 
-![Background](https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/skyBackground.png)
+![Background](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/skyBackground.png)
 
 - A spaceship
 
-![SpaceShip](https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/ship4.png)
+![SpaceShip](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/ship4.png)
 
 - Some asteroids
 
-![Asteroids](https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/asteroids.png)
+![Asteroids](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/asteroids.png)
 
 As such, create the files background.cs, spaceship.cs and asteroids.cs in *myModule/scripts/*.
 
@@ -943,7 +943,7 @@ Let's walk through the logic and write the function accordingly.
 
 - Once we know that we have collided with an Asteroid, we want an explosion!
 
-![KaBoom](https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/Impact_Explosion.png)
+![KaBoom](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/Impact_Explosion.png)
 
 
 > We can create a Particle Effect to play at the location where the collision occurred. We can use the *impactExplosion* Particle effect from ToyAssets for this.
@@ -1040,7 +1040,7 @@ In */scripts/background.cs*, add in the following line
 
 The invisible walls are now bouncy! This will help our asteroids keep momentum and will also make our spaceship bounce back!
 
-![myT2DProject] (https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/Screenshot.png "This is what your game should look like!")
+![myT2DProject] (https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/Screenshot.png "This is what your game should look like!")
 
 # Chapter 12. Controls
 
@@ -1457,7 +1457,7 @@ If the module cannot find the other modules it depends upon, it will simply refu
 
 Since you have forked your own version of the T2D engine, you should update your repository with your own code and modifications.
 
-If you feel like your modifications should make it into the official engine repo, you may submit a pull request on the [Torque 2d MIT's github page](https://github.com/GarageGames/Torque2D)
+If you feel like your modifications should make it into the official engine repo, you may submit a pull request on the [Torque 2d MIT's github page](https://github.com/TorqueGameEngines/Torque2D)
 Keep in mind that the T2D MIT steering committee has to review and test all pull requests before integrating them into the engine.
 
 This doesn't stop you from notifying users via the [GarageGames forums](http://www.garagegames.com/community/forums/84) about your fork!
@@ -1519,7 +1519,7 @@ With the knowledge you have gained in this guide and the varied toys offered in 
 After this, we strongly suggest reading through the excellent [Behavior Tutorial](Behavior-Tutorial).
 The Behavior Tutorial will show you how to use Behaviors in your game and is the perfect follow-up to the Getting Started guide.
 
-Should you desire to gain more knowledge of a specific aspect of the engine, make sure to visit the Wiki : https://github.com/GarageGames/Torque2D/wiki
+Should you desire to gain more knowledge of a specific aspect of the engine, make sure to visit the Wiki : https://github.com/TorqueGameEngines/Torque2D/wiki
 
 If something isn't 100% clear, do not be afraid to ask your questions on GarageGames' forums : http://www.garagegames.com/community/forums/84
 

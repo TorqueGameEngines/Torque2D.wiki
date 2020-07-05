@@ -12,19 +12,19 @@ This guide focuses mostly on C++ source code changes. For a complete guide to To
 
 ### Table of Contents
 
-[**Chapter 1.** How to place a pull request](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#1-how-to-place-a-pull-request)
+[**Chapter 1.** How to place a pull request](https://github.com/TorqueGameEngines/Torque2D/wiki/Pull-Requests-Coding-Standards#1-how-to-place-a-pull-request)
 
-[**Chapter 2.** Coding Standards and best practices](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#2-coding-standards-and-best-practices)
+[**Chapter 2.** Coding Standards and best practices](https://github.com/TorqueGameEngines/Torque2D/wiki/Pull-Requests-Coding-Standards#2-coding-standards-and-best-practices)
 
-[**Chapter 3.** Portability](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#3-portability)
+[**Chapter 3.** Portability](https://github.com/TorqueGameEngines/Torque2D/wiki/Pull-Requests-Coding-Standards#3-portability)
 
-[**Chapter 4.** Be Consistent](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#4-be-consistent)
+[**Chapter 4.** Be Consistent](https://github.com/TorqueGameEngines/Torque2D/wiki/Pull-Requests-Coding-Standards#4-be-consistent)
 
 
 ## 1. How to place a pull request
 
 Make sure you are familiar with the basic git concepts and terms before continuing.
-* [Cloning the repo and working with Git](https://github.com/GarageGames/Torque2D/wiki/Cloning-the-repo-and-working-with-Git)
+* [Cloning the repo and working with Git](https://github.com/TorqueGameEngines/Torque2D/wiki/Cloning-the-repo-and-working-with-Git)
 
 	- Fork and Clone the official Torque2D repository
 	- 'Check out' the development branch.
@@ -33,10 +33,10 @@ Make sure you are familiar with the basic git concepts and terms before continui
 				- Add changes to the staging area with **git add**
 					- Create a new commit for the staged modifications with a short, concise message regarding the modification.
 						
-	- From https://github.com/GarageGames/Torque2D, click 'Pull request' at the top of the screen.
+	- From https://github.com/TorqueGameEngines/Torque2D, click 'Pull request' at the top of the screen.
 		- Select the official repository development branch on the left-hand side
 			
-![Creating a pull request](https://raw.github.com/wiki/GarageGames/Torque2D/PullRequest_Images/Pullrequest.png)
+![Creating a pull request](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/PullRequest_Images/Pullrequest.png)
 	
 If additional information is required, feel free to add it in the comments section of the pull request on github.
 		
@@ -207,7 +207,7 @@ Always use these instead of the intrinsic ones found in C++.
 
 * F64 -> 64-bit float (double)
 
-You will find the complete list of supported types in [/engine/source/platform/types.h](https://github.com/GarageGames/Torque2D/blob/master/engine/source/platform/types.h)
+You will find the complete list of supported types in [/engine/source/platform/types.h](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/platform/types.h)
 
 ## 3. **Portability**
 

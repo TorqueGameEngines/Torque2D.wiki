@@ -6,8 +6,8 @@ A ShapeVector is an object that displays vector graphics of simple polygons or c
 
 # TorqueScript Bindings
 
-* [ShapeVector](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/ShapeVector_ScriptBinding.h)
-* [SceneObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
+* [ShapeVector](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/ShapeVector_ScriptBinding.h)
+* [SceneObject](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
 
 # Exposed Fields
 

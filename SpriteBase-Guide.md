@@ -6,7 +6,7 @@ Although it handles the assignment of image properties, a SpriteBase object cann
 
 # TorqueScript Bindings
 
-* [SpriteBase](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/core/SpriteBase_ScriptBinding.h)
+* [SpriteBase](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/core/SpriteBase_ScriptBinding.h)
 
 # Exposed Fields
 

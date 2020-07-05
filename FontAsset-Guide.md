@@ -6,7 +6,7 @@ The FontAsset provides a way to refer to a bitmap font file so that it can be us
 
 # TorqueScript Bindings
 
-* [AssetBase](https://github.com/GarageGames/Torque2D/blob/master/engine/source/assets/assetBase_ScriptBinding.h)
+* [AssetBase](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/assets/assetBase_ScriptBinding.h)
 
 # Exposed Fields
 

@@ -96,7 +96,7 @@ Scenes have the ability to be assigned and use behaviors.
 
 ## TorqueScript Bindings
 
-* [Scene](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/scene/Scene_ScriptBinding.h)
+* [Scene](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/scene/Scene_ScriptBinding.h)
 
 
 ## TAML Format

@@ -8,8 +8,8 @@ The ImageFont provides a basic way to display text within a Scene. This is done 
 
 # TorqueScript Bindings
 
-* [ImageFont](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/ImageFont_ScriptBinding.h)
-* [SceneObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
+* [ImageFont](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/ImageFont_ScriptBinding.h)
+* [SceneObject](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
 
 # Exposed Fields
 

@@ -168,7 +168,7 @@ Disabled AlphaTest: ![Blending4](http://t2dtutorials.com/img/blend4.png) AlphaTe
 
 Throughout the engine's scripts, whenever a color is needed, you will usually find a human-readable name for the color such as CornflowerBlue instead of the expected RGBA nomenclature.
 
-You can find the list of stock color names (and add to it!) in the following file: [color.cc](https://github.com/GarageGames/Torque2D/blob/master/engine/source/graphics/color.cc)
+You can find the list of stock color names (and add to it!) in the following file: [color.cc](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/graphics/color.cc)
 
 # Fading
 

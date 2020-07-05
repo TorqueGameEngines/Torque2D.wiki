@@ -4,29 +4,29 @@ Box2D is a software-only physics engine that provides specialized 2D rigid-body 
 
 # Table of Contents
 
-[World Units](https://github.com/GarageGames/Torque2D/wiki/Physics-guide#world-units)
+[World Units](https://github.com/TorqueGameEngines/Torque2D/wiki/Physics-guide#world-units)
 
-[Mounting](https://github.com/GarageGames/Torque2D/wiki/Physics-guide#mounting)
+[Mounting](https://github.com/TorqueGameEngines/Torque2D/wiki/Physics-guide#mounting)
 
-[Ticking and Interpolation](https://github.com/GarageGames/Torque2D/wiki/Physics-guide#ticking-and-interpolation)
+[Ticking and Interpolation](https://github.com/TorqueGameEngines/Torque2D/wiki/Physics-guide#ticking-and-interpolation)
 
-[Scene and the "world"](https://github.com/GarageGames/Torque2D/wiki/Physics-guide#scene-and-the-world)
+[Scene and the "world"](https://github.com/TorqueGameEngines/Torque2D/wiki/Physics-guide#scene-and-the-world)
 
-[Bodies, Fixtures, Joints and the SceneObject](https://github.com/GarageGames/Torque2D/wiki/Physics-guide#bodies-fixtures-joints-and-the-sceneobject)
+[Bodies, Fixtures, Joints and the SceneObject](https://github.com/TorqueGameEngines/Torque2D/wiki/Physics-guide#bodies-fixtures-joints-and-the-sceneobject)
 
-[Position, Angle & Velocities](https://github.com/GarageGames/Torque2D/wiki/Physics-guide#position-angle--velocities)
+[Position, Angle & Velocities](https://github.com/TorqueGameEngines/Torque2D/wiki/Physics-guide#position-angle--velocities)
 
-[World-space and Local-space conversions](https://github.com/GarageGames/Torque2D/wiki/Physics-guide#world-space-and-local-space-conversions)
+[World-space and Local-space conversions](https://github.com/TorqueGameEngines/Torque2D/wiki/Physics-guide#world-space-and-local-space-conversions)
 
-[Center of Mass](https://github.com/GarageGames/Torque2D/wiki/Physics-guide#center-of-mass)
+[Center of Mass](https://github.com/TorqueGameEngines/Torque2D/wiki/Physics-guide#center-of-mass)
 
-[Collision Shapes](https://github.com/GarageGames/Torque2D/wiki/Physics-guide#collision-shapes)
+[Collision Shapes](https://github.com/TorqueGameEngines/Torque2D/wiki/Physics-guide#collision-shapes)
 
-[Collision Control](https://github.com/GarageGames/Torque2D/wiki/Physics-guide#collision-control)
+[Collision Control](https://github.com/TorqueGameEngines/Torque2D/wiki/Physics-guide#collision-control)
 
-[Joints](https://github.com/GarageGames/Torque2D/wiki/Physics-guide#joints)
+[Joints](https://github.com/TorqueGameEngines/Torque2D/wiki/Physics-guide#joints)
 
-[Physics Limitations](https://github.com/GarageGames/Torque2D/wiki/Physics-guide#physics-limitations)
+[Physics Limitations](https://github.com/TorqueGameEngines/Torque2D/wiki/Physics-guide#physics-limitations)
 
 # World Units
 
@@ -40,7 +40,7 @@ The physics size on the screen is dependent upon the view size of the camera.  I
 
 In your come from the legacy Torque 2D product then you might be wondering where the "mounting" feature for scene objects has gone.  Mounting has been replaced by the use of physics joints however it should be clear that while a fully rigid mount does exist in the form of a weld-joint, this may still provide less than satisfactory results in all cases.
 
-For absolutely rigid mounting you should consider using the [CompositeSprite](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/CompositeSprite_ScriptBinding.h) as it is essentially a single object that is composed of multiple sprites.
+For absolutely rigid mounting you should consider using the [CompositeSprite](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/CompositeSprite_ScriptBinding.h) as it is essentially a single object that is composed of multiple sprites.
 
 # Ticking and Interpolation
 
@@ -60,8 +60,8 @@ This document assumes knowledge of both the [Scene](Scene-Guide) and [Scene Obje
 
 # TorqueScript Bindings
 
-* [Scene](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/scene/Scene_ScriptBinding.h)
-* [SceneObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
+* [Scene](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/scene/Scene_ScriptBinding.h)
+* [SceneObject](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
 
 # Scene and the "world"
 
@@ -546,7 +546,7 @@ It is important to note the bi-directional nature of collision filtering though.
  
 The projectile is now set to collide with nothing, regardless of scene group or layer. The enemy is still set at default, which is to collide with everything. In this case, you would filter out the collision of the projectile with the enemy – however, the collision of the enemy with the projectile still takes place! If you want to prevent a collision from happening in both directions, then you need to set the CollisionGroups field on the enemy to not include the scene group of the projectile or one of the objects needs to have their collisions suppressed. Continue reading a few paragraphs down for more information on collision suppression.
 
-To determine if two objects should collide, Torque 2D uses this a specific contact algorithm however, you are free to change this as it is located with in a single method located [here](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/scene/ContactFilter.cc)
+To determine if two objects should collide, Torque 2D uses this a specific contact algorithm however, you are free to change this as it is located with in a single method located [here](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/scene/ContactFilter.cc)
 
 Even with a plan of each group or layer meaning, it can be useful to not have to spread this knowledge throughout your scripts.  To help with this, you can configure a SceneObject to collide with another SceneObject without knowing the details of each SceneObject using the folllowing method:
 
@@ -813,7 +813,7 @@ The contact string returned is almost identical to the "onCollision()" collision
 
 # Joints
 
-For an in-depth explanation of specific joint types and their use, take a look at the [Joints Guide](https://github.com/GarageGames/Torque2D/wiki/Joints-guide)
+For an in-depth explanation of specific joint types and their use, take a look at the [Joints Guide](https://github.com/TorqueGameEngines/Torque2D/wiki/Joints-guide)
 
 Torque 2D supports nearly all the joints provided by Box2D.  I say nearly because only a single joint is not supported (the gear joint).  The reason this joint is not supported is simply because it's fairly complex to configure making the arguments needed to configure it pretty overwhelming and it's rarely used so it was omitted.  If it becomes important in the future to use it, it can be added relatively easily without affecting anything else.  The same obviously goes for your own custom joints.
 
@@ -962,7 +962,7 @@ To supplement the joint creation methods above, here's the list of methods that 
     * setMotorJointMaxTorque()
 	* getMotorJointMaxTorque()
 
-These Scene methods are defined [here](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/scene/Scene_ScriptBinding.h).
+These Scene methods are defined [here](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/scene/Scene_ScriptBinding.h).
 
 ### Implicit Joint Destruction
 

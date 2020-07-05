@@ -4,9 +4,9 @@ This tutorial will take you through the creation of `Behaviors`.  In the process
 
 Before embarking on this tutorial, you should have obtained the engine, learned some about the structure of a Torque-based game, and created and edited your first script file.  To learn more about those concepts, please see our earlier tutorials:
 
-* [Cloning the repo and working with Git](https://github.com/GarageGames/Torque2D/wiki/Cloning-the-repo-and-working-with-Git)
-* [Getting Started Tutorial](https://github.com/GarageGames/Torque2D/wiki/Getting-Started-Guide)
-* [Scripting Tutorial](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial)
+* [Cloning the repo and working with Git](https://github.com/TorqueGameEngines/Torque2D/wiki/Cloning-the-repo-and-working-with-Git)
+* [Getting Started Tutorial](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-Started-Guide)
+* [Scripting Tutorial](https://github.com/TorqueGameEngines/Torque2D/wiki/Scripting-Tutorial)
 
 **What you need**
 * A local checkout of Torque 2D
@@ -14,15 +14,15 @@ Before embarking on this tutorial, you should have obtained the engine, learned 
 
 # Table of Contents
 
-[**Chapter 1.** Create Our Project](https://github.com/GarageGames/Torque2D/wiki/Behavior-Tutorial#chapter-1-create-our-project)
+[**Chapter 1.** Create Our Project](https://github.com/TorqueGameEngines/Torque2D/wiki/Behavior-Tutorial#chapter-1-create-our-project)
 
-[**Chapter 2.** Behaviors](https://github.com/GarageGames/Torque2D/wiki/Behavior-Tutorial#chapter-2-behaviors)
+[**Chapter 2.** Behaviors](https://github.com/TorqueGameEngines/Torque2D/wiki/Behavior-Tutorial#chapter-2-behaviors)
 
-[**Chapter 3.** Adding Game Play](https://github.com/GarageGames/Torque2D/wiki/Behavior-Tutorial#chapter-3-adding-game-play)
+[**Chapter 3.** Adding Game Play](https://github.com/TorqueGameEngines/Torque2D/wiki/Behavior-Tutorial#chapter-3-adding-game-play)
 
-[**Chapter 4.** Adding *Real* Game Play](https://github.com/GarageGames/Torque2D/wiki/Behavior-Tutorial#chapter-4-adding-real-game-play----motivation)
+[**Chapter 4.** Adding *Real* Game Play](https://github.com/TorqueGameEngines/Torque2D/wiki/Behavior-Tutorial#chapter-4-adding-real-game-play----motivation)
 
-[**Chapter 5.** Fish Enemies](https://github.com/GarageGames/Torque2D/wiki/Behavior-Tutorial#chapter-5-fish-enemies)
+[**Chapter 5.** Fish Enemies](https://github.com/TorqueGameEngines/Torque2D/wiki/Behavior-Tutorial#chapter-5-fish-enemies)
 
 ## Chapter 1. Create Our Project
 
@@ -30,19 +30,19 @@ Our first step is to create a new project. We are going to start with a *templat
 
 Go to your original Torque2D project directory and then into the folder `tutorials`.  Within that folder there is a tutorial starter project `fishTutorialBase`.
 
-![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/tutorials.png)
+![tutorial base in finder](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Behavior_Tutorial_Images/tutorials.png)
 
 Make a copy of this starter template to any place you’d like to keep your project -- somewhere you can start a new project and almost certainly *not* in the `tutorials` directory itself.  Before any changes, you should have the following setup:
 
-![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/fish_tutorial_raw.png)
+![tutorial base in finder](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Behavior_Tutorial_Images/fish_tutorial_raw.png)
 
 Inside of this project, there is a starter module named `DeadlyReef`.  This will not be enough, however.  We’ll need a copy of the `AppCore` and a copy of the `TropicalAssets` from the main Torque2D project directory.  Go back to your Torque2D/modules directory and copy these to your project.  Here is a list of all the modules in your main Torque2D module directory.  The two we want are highlighted:
 
-![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/modules_to_copy.png)
+![tutorial base in finder](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Behavior_Tutorial_Images/modules_to_copy.png)
 
 You should now have the following layout in your copy of the fishTutorialBase:
 
-![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/copied_modules.png)
+![tutorial base in finder](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Behavior_Tutorial_Images/copied_modules.png)
 
 Finally, you will also need a copy of the engine itself to reside in the top directory of your project.  Assuming you have obtained or built the Torque2D engine, copy it to this starter directory.  That is, copy the following files to your top-level directory, depending on your operating system:
 
@@ -56,11 +56,11 @@ Finally, you will also need a copy of the engine itself to reside in the top dir
 
 Your final setup should look as follows (on Mac in the picture):
 
-![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/ready_tutorial.png)
+![tutorial base in finder](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Behavior_Tutorial_Images/ready_tutorial.png)
 
 Already, your project should run!  If all was copied correctly, you should be able to run and see the following scene.
 
-[![Clean Start](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_clean_start_thumb.png)](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_clean_start.png)
+[![Clean Start](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Behavior_Tutorial_Images/figure_clean_start_thumb.png)](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Behavior_Tutorial_Images/figure_clean_start.png)
 
 There isn't that much going on, but for the effort, we are progressing quite nicely.  We copied a skeleton tutorial, copied two modules into it, and copied the Torque2D engine itself into it.  For this effort, we have a nice unerwater scene with a single seahorse.
 
@@ -302,7 +302,7 @@ Go to you `create` function in the same file and add a call to your new function
 
 You can now run it and see the food.  That little bubble will be our food.  (Any image asset in a pinch!)
 
-[![Fish Food](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_still_fish_food_thumb.png)](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_still_fish_food.png)
+[![Fish Food](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Behavior_Tutorial_Images/figure_still_fish_food_thumb.png)](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Behavior_Tutorial_Images/figure_still_fish_food.png)
 
 Let’s check a few things in that code.  We create a Sprite with an image asset on it.  (We don’t have an animation for this object.)  We place it in a scene layer so that it is drawn between the front and back rocks giving it a nice effect.  (That is, we use layer 15.  You can look at the `buildAquarium` code to see which layers the rocks are in.)  We used the same layer as the fish but this wasn’t strictly necessary.  Then we gave it a `group` setting of 10, which has not been used yet.  This is because we plan to set up collisions between our fish and this food and it seems reasonable to have them in different groups.  The food will need a collision callback as you’ll soon see, so it has been turned on.
 
@@ -448,7 +448,7 @@ Want to see the aquarium triggers?  Well they are invisible by design, but let�
 
 When you restart, you will see axis-aligned bounding boxes (aka AABBs) around your items.
 
-[![Debug AABB](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_debug_aabb_thumb.png)](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_debug_aabb.png)
+[![Debug AABB](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Behavior_Tutorial_Images/figure_debug_aabb_thumb.png)](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Behavior_Tutorial_Images/figure_debug_aabb.png)
 
 You don’t care about some of them for now, but you can see the triggers around the aquarium.  The camera also surveys a bigger screen area, as if zoomed out.  This allows you to see “off screen” relative to the game in play.  When you are satisfied, remove or comment out the debug lines.
 
@@ -589,7 +589,7 @@ This may be your first self-scheduling method?  After accomplishing our purpose 
 
 If you start up the engine, you will see your fish withering away.  You can try to eat the food, but there is no collision set up between the two yet.  After a little time, our fish dies.
 
-[![Dead Seahorse](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_dead_horse_thumb.png)](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_dead_horse.png)
+[![Dead Seahorse](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Behavior_Tutorial_Images/figure_dead_horse_thumb.png)](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Behavior_Tutorial_Images/figure_dead_horse.png)
 
 ### Behaviors Can Communicate With Each Other
 
@@ -823,7 +823,7 @@ And then provide the `spawnEnemyFish` that was just called at the bottom of the 
 
 We have already added the MeanderBehavior to the enemy fish. You should be set to run the game once again, with competition.
 
-[![Clean Start](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_competition_thumb.png)](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_competition.png)
+[![Clean Start](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Behavior_Tutorial_Images/figure_competition_thumb.png)](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Behavior_Tutorial_Images/figure_competition.png)
 
 This concludes the behavior tutorial.  As a quick review, we have learned how to
 

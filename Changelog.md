@@ -3,10 +3,10 @@
 This page is dedicated to tracking changes that have been made to the official Torque 2D repository. This will be updated every time there is a push from the development branch into the master.
 
 **27 March 2013 Push**
-* ce0e10f: - Changed the poly list values used when creating a Quad in ShapeVector::setPolyPrimitive. The previous values were resulting in a render that was twice the size of the actual AABB. This should resolve https://github.com/GarageGames/Torque2D/issues/43
+* ce0e10f: - Changed the poly list values used when creating a Quad in ShapeVector::setPolyPrimitive. The previous values were resulting in a render that was twice the size of the actual AABB. This should resolve https://github.com/TorqueGameEngines/Torque2D/issues/43
 * 2532e1b: - Removing JointsToy that was pushed to the development branch prematurely. The toy is a WIP and will not be in the newest push to master.
 * cda9658: - Updated DeathBallToy behavior collision  to match changes to onCollision parameter list for behavior's onCollision callback.
-* 008d0c9: Merge remote-tracking branch 'CharliesRepo/onCollisionChoice' into development Pull request: https://github.com/GarageGames/Torque2D/pull/48
+* 008d0c9: Merge remote-tracking branch 'CharliesRepo/onCollisionChoice' into development Pull request: https://github.com/TorqueGameEngines/Torque2D/pull/48
 * caba5a5: Added centerOfMass to createTargetJoint scriptbinding function
 * 391bbcf: - Fixed bad particle asset reference.
 * 91a64d6: - Removed redundant declared asset entry from the AquariumToy.
@@ -23,7 +23,7 @@ This page is dedicated to tracking changes that have been made to the official T
 * 12b2089: - Minor formatting changes.
 * 351b2f4: - SceneRenderState now refers to a SimObject as a render-host rather than a GuiControl.
 * 3866170: Merge pull request #44 from lilligreen/laboratory
-* b59bc38: - Fixed DealsDamageBehavior::onCollision in the DeathBallToy. It was missing a parameter. Collision should be working again. Should the parameter list be changed again, this function needs to be updated. - Added changes from pull request #32 (https://github.com/GarageGames/Torque2D/pull/32).
+* b59bc38: - Fixed DealsDamageBehavior::onCollision in the DeathBallToy. It was missing a parameter. Collision should be working again. Should the parameter list be changed again, this function needs to be updated. - Added changes from pull request #32 (https://github.com/TorqueGameEngines/Torque2D/pull/32).
 * 8410f1c: Merge remote-tracking branch 'refs/remotes/upstream/development' into development
 * da62f08: Added a JointsToy WIP
 * 4b0c66b: - WaveComposite now directly inherits from SpriteBatch and not CompositeSprite for demonstration.
@@ -231,7 +231,7 @@ This page is dedicated to tracking changes that have been made to the official T
 * 094e9f5: - Added the first VS2012 visualizer for the AssetPtr<T>.
 * d88cb5d: - Fixed the texture packer exporter (removed the obsolete "# "token) and turned-off trim support.
 * aed4839: Merge pull request #24 from pchan126/feature/template_vector
-* 2e230e4: - Fixed issue#28 where a specified sprite name was not assigned.  Additionally this is now assigned during a Taml read operation. (https://github.com/GarageGames/Torque2D/issues/28)
+* 2e230e4: - Fixed issue#28 where a specified sprite name was not assigned.  Additionally this is now assigned during a Taml read operation. (https://github.com/TorqueGameEngines/Torque2D/issues/28)
 * 74fef07: Merge branch 'development' of github.com:GarageGames/Torque2D into development
 * c295377: Merge remote-tracking branch 'refs/remotes/origin/development' into development
 * 0b6914e: - Fixed XML writing of custom SimObject.

@@ -22,8 +22,8 @@ Although not essential, a basic working knowledge of the [Asset System](Asset-Ma
 
 # TorqueScript Bindings
 
-* [Module Manager](https://github.com/GarageGames/Torque2D/blob/master/engine/source/module/moduleManager_ScriptBinding.h)
-* [Module Definition](https://github.com/GarageGames/Torque2D/blob/master/engine/source/module/moduleDefinition_ScriptBinding.h)
+* [Module Manager](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/module/moduleManager_ScriptBinding.h)
+* [Module Definition](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/module/moduleDefinition_ScriptBinding.h)
 
 # Module System
 
@@ -370,7 +370,7 @@ It's important to remember that whilst the "ScriptFile" will be compiled only on
 
 # ScopeSet
 
-As shown in the previous section, the module system will generate a named object and call both the specified "CreateFunction" and "DestroyFunction" on it.  This "ScopeSet" is extremely useful for other reasons however.  The actual object created as the "ScopeSet" is a "[SimSet](https://github.com/GarageGames/Torque2D/blob/master/engine/source/sim/simSet.cc)" and because of this you are free to add any objects you wish to it.  The reason you might do this is because of the fact that the "ScopeSet" is not only deleted when the module is unloaded but it also deletes any objects that have been added to it.
+As shown in the previous section, the module system will generate a named object and call both the specified "CreateFunction" and "DestroyFunction" on it.  This "ScopeSet" is extremely useful for other reasons however.  The actual object created as the "ScopeSet" is a "[SimSet](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/sim/simSet.cc)" and because of this you are free to add any objects you wish to it.  The reason you might do this is because of the fact that the "ScopeSet" is not only deleted when the module is unloaded but it also deletes any objects that have been added to it.
 
 In other words, the "ScopeSet" is useful as an aid to deleting objects you want removed when the module unloads.  These are typically objects such as GUI controls but can be anything.
 
@@ -428,10 +428,10 @@ As you can see, you can find any Module Id at a specific Version Id and the obje
 Another find mechanism allows you to find all modules or only modules that are currently loaded.  Whilst this may seem very specific, it's extremely useful for a module editor:
 
 ```cpp
-// Find all modules 
+// Find all modules
 %allModules = ModuleDatabase.findModules( false );
 
-// Find only loaded modules 
+// Find only loaded modules
 %loadedModules = ModuleDatabase.findModules( true );
 ```
 In this case you get a space-separated list of module-definition objects.
@@ -512,13 +512,13 @@ function MyModuleListener::onModulePostUnload( %module )
 
 If knowing when modules are registered, loading or unloaded is required then this functionality will provide that information.
 
-If the object designated as a listener implements the interface class "[ModuleCallbacks](https://github.com/GarageGames/Torque2D/blob/master/engine/source/module/moduleCallbacks.h)" then it will additionally receive direct callbacks in C++.
+If the object designated as a listener implements the interface class "[ModuleCallbacks](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/module/moduleCallbacks.h)" then it will additionally receive direct callbacks in C++.
 
 # Modules with Assets
 
-As has been shown, when a module is loaded or unloaded, events are raised which allows third parties to be notified of those events.  This is utilized to great effect by the [Asset System](https://github.com/GarageGames/Torque2D/wiki/Asset-Manager-Guide).  When a module is loaded, the asset system needs to scan for assets in the module and likewise, when a module is unloaded, it needs to remove those assets.  It does this by listening for the module load and unload events and performing the appropriate actions.
+As has been shown, when a module is loaded or unloaded, events are raised which allows third parties to be notified of those events.  This is utilized to great effect by the [Asset System](https://github.com/TorqueGameEngines/Torque2D/wiki/Asset-Manager-Guide).  When a module is loaded, the asset system needs to scan for assets in the module and likewise, when a module is unloaded, it needs to remove those assets.  It does this by listening for the module load and unload events and performing the appropriate actions.
 
-The asset system registers itself as a listener to module events [here](https://github.com/GarageGames/Torque2D/blob/master/engine/source/game/defaultGame.cc) in "initializeGame()".  More information on the actions it takes can be found in the asset system documentation.
+The asset system registers itself as a listener to module events [here](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/game/defaultGame.cc) in "initializeGame()".  More information on the actions it takes can be found in the asset system documentation.
 
 # Multiple Module Systems
 

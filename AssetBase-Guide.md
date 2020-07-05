@@ -4,7 +4,7 @@ All assets are known engine types that allow instances to be created at runtime.
 
 # TorqueScript Bindings
 
-[AssetBase](https://github.com/GarageGames/Torque2D/blob/master/engine/source/assets/assetBase_ScriptBinding.h)
+[AssetBase](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/assets/assetBase_ScriptBinding.h)
 
 # Exposed Fields
 
@@ -91,12 +91,12 @@ There are circumstances however when you do have an asset object instance and th
 
 This is a method that should be used with care.  It is an advanced asset method used to tell the asset to take its current state in memory and update its asset definition on disk.  This call is just a convenience and actually gets process by the asset system itself.
 
-In most cases, assets automatically update their asset definition on disk whenever any of their properties change.  This means that if you were to modify something such as an "[ImageAsset](https://github.com/GarageGames/Torque 2D/wiki/ImageAsset-Guide)" so that you changes the "ImageFile" it used then the asset would automatically refresh.
+In most cases, assets automatically update their asset definition on disk whenever any of their properties change.  This means that if you were to modify something such as an "[ImageAsset](https://github.com/TorqueGameEngines/Torque 2D/wiki/ImageAsset-Guide)" so that you changes the "ImageFile" it used then the asset would automatically refresh.
 
-The refresh would also notify all assets that refer to this asset such as would be the case if this asset was referenced by an [AnimationAsset](https://github.com/GarageGames/Torque2D/wiki/AnimationAsset-Guide).
+The refresh would also notify all assets that refer to this asset such as would be the case if this asset was referenced by an [AnimationAsset](https://github.com/TorqueGameEngines/Torque2D/wiki/AnimationAsset-Guide).
 
 Also, anything currently using the asset would immediately be notified that the asset has changed which would cause objects in a Scene to render the new asset etc.
 
 Asset refreshing is a very powerful mechanism but during actual game-play, it is assumed that assets will generally be left unmodified and treated as immutable (although as this indicates, that isn't technically the case).
 
-More details on asset refreshing and how it can be controlled can be found in the [Asset Manager Guide](https://github.com/GarageGames/Torque2D/wiki/Asset-Manager-Guide).
+More details on asset refreshing and how it can be controlled can be found in the [Asset Manager Guide](https://github.com/TorqueGameEngines/Torque2D/wiki/Asset-Manager-Guide).

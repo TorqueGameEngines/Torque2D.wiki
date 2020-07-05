@@ -6,8 +6,8 @@ The ParticlePlayer, as its name suggests, is the physical representation of a pa
 
 # TorqueScript Bindings
 
-* [ParticlePlayer](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/ParticlePlayer_ScriptBinding.h)
-* [SceneObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
+* [ParticlePlayer](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/ParticlePlayer_ScriptBinding.h)
+* [SceneObject](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
 
 # Exposed Fields
 

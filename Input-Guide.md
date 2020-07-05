@@ -2,10 +2,10 @@
 
 Torque 2D features some very easy and expansive ways to interpret input interaction. They can be categorized into the following:
 
-* [Input Event Callbacks](https://github.com/GarageGames/Torque2D/wiki/Input-Guide#input-event-callbacks)
-* [ActionMaps](https://github.com/GarageGames/Torque2D/wiki/Input-Guide#actionmaps)
-* [Peripherals](https://github.com/GarageGames/Torque2D/wiki/Input-Guide#peripherals)
-* [Motion Controls](https://github.com/GarageGames/Torque2D/wiki/Input-Guide#motion-controls) (iOS/Android only)
+* [Input Event Callbacks](https://github.com/TorqueGameEngines/Torque2D/wiki/Input-Guide#input-event-callbacks)
+* [ActionMaps](https://github.com/TorqueGameEngines/Torque2D/wiki/Input-Guide#actionmaps)
+* [Peripherals](https://github.com/TorqueGameEngines/Torque2D/wiki/Input-Guide#peripherals)
+* [Motion Controls](https://github.com/TorqueGameEngines/Torque2D/wiki/Input-Guide#motion-controls) (iOS/Android only)
 
 
 These methods handle input interaction from keyboards, mice, joysticks, and touch-based devices. This reference covers and explains these types of interactions and includes basic examples in utilizing them.
@@ -85,16 +85,16 @@ The sandbox and toys that are included in the Torque 2D repository use the input
 
 You can find examples of input event callbacks within the following script files:
 
-* Sandbox: [manipulation.cs](https://github.com/GarageGames/Torque2D/blob/master/modules/Sandbox/1/scripts/manipulation.cs)
-* CompositeSpriteToy: [main.cs](https://github.com/GarageGames/Torque2D/blob/master/modules/CompositeSpriteToy/1/main.cs)
-* CompoundObjectsToy: [main.cs](https://github.com/GarageGames/Torque2D/blob/master/modules/CompoundObjectsToy/1/main.cs)
-* DeathBallToy: [main.cs](https://github.com/GarageGames/Torque2D/blob/master/modules/DeathBallToy/1/main.cs)
-* MoveToToy: [main.cs](https://github.com/GarageGames/Torque2D/blob/master/modules/MoveToToy/1/main.cs)
-* PickingToy: [main.cs](https://github.com/GarageGames/Torque2D/blob/master/modules/PickingToy/1/main.cs)
-* PointForceControllerToy: [main.cs](https://github.com/GarageGames/Torque2D/blob/master/modules/PointForceControllerToy/1/main.cs)
-* RotateToToy: [main.cs](https://github.com/GarageGames/Torque2D/blob/master/modules/RotateToToy/1/main.cs)
-* ScrollerToy: [main.cs](https://github.com/GarageGames/Torque2D/blob/master/modules/ScrollerToy/1/main.cs)
-* TruckToy: [main.cs](https://github.com/GarageGames/Torque2D/blob/master/modules/TruckToy/1/main.cs)
+* Sandbox: [manipulation.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/Sandbox/1/scripts/manipulation.cs)
+* CompositeSpriteToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/CompositeSpriteToy/1/main.cs)
+* CompoundObjectsToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/CompoundObjectsToy/1/main.cs)
+* DeathBallToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/DeathBallToy/1/main.cs)
+* MoveToToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/MoveToToy/1/main.cs)
+* PickingToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/PickingToy/1/main.cs)
+* PointForceControllerToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/PointForceControllerToy/1/main.cs)
+* RotateToToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/RotateToToy/1/main.cs)
+* ScrollerToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/ScrollerToy/1/main.cs)
+* TruckToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/TruckToy/1/main.cs)
 
 ### Per-Object Callbacks
 
@@ -332,7 +332,7 @@ Similar to .bind() is the toggle function that is required. Again, we must pass 
 
 ### TorqueScript Bindings
 
-[ActionMap](https://github.com/GarageGames/Torque2D/blob/master/engine/source/input/actionMap.cc)
+[ActionMap](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/input/actionMap.cc)
 
 ## Peripherals
 
@@ -373,7 +373,7 @@ activateDirectInput();
 
 ### TorqueScript Bindings
 
-* You can find all valid controllers and binding strings in [ActionMap](https://github.com/GarageGames/Torque2D/blob/master/engine/source/input/actionMap.cc)
+* You can find all valid controllers and binding strings in [ActionMap](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/input/actionMap.cc)
 
 
 ## Motion Controls

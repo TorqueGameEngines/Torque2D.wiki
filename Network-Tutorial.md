@@ -4,19 +4,19 @@ Before starting this tutorial, you should have a good general knowledge of Torqu
 ### What you need
 * A local checkout of Torque 2D
 * A text editor
-* [Getting Started Guide](https://github.com/GarageGames/Torque2D/wiki/Getting-Started-Guide)
+* [Getting Started Guide](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-Started-Guide)
 
 ## Table Of Contents
-[Chapter 1. Create our Base Project](https://github.com/GarageGames/wiki/Network-Tutorial#chapter-1-create-our-base-project)
+[Chapter 1. Create our Base Project](https://github.com/TorqueGameEngines/wiki/Network-Tutorial#chapter-1-create-our-base-project)
 
-[Chapter 2. Setting up our Network scripts and gui’s](https://github.com/GarageGames/wiki/Network-Tutorial#chapter-2-setting-up-our-network-scripts-and-guis)
+[Chapter 2. Setting up our Network scripts and gui’s](https://github.com/TorqueGameEngines/wiki/Network-Tutorial#chapter-2-setting-up-our-network-scripts-and-guis)
 
- [Chapter 3. Network Checkers] (https://github.com/GarageGames/wiki/Network-Tutorial#chapter-3-network-checkers)
+ [Chapter 3. Network Checkers] (https://github.com/TorqueGameEngines/wiki/Network-Tutorial#chapter-3-network-checkers)
 
- [Appendix A. TGB Gui conversion to T2D MIT] (https://github.com/GarageGames/wiki/Network-Tutorial#appendix-a-tgb-gui-conversion-to-t2d-mit)
+ [Appendix A. TGB Gui conversion to T2D MIT] (https://github.com/TorqueGameEngines/wiki/Network-Tutorial#appendix-a-tgb-gui-conversion-to-t2d-mit)
 
 ## Chapter 1. Create our Base Project
-As has been seen in the [Getting Started Guide](https://github.com/GarageGames/Torque2D/wiki/Getting-Started-Guide) we will set up a Base system and expand from there.  Follow this guide through Chapter 3, there are only a few things to change within Chapter 3.  Note, that I entitled my hub directory as T2D-Net.  First, the Appcore’s main.cs file, in the create function `initializeCanvas(“Torque 2D”);` will change to `initializeCanvas(“T2D Network”);`, or if you want something else, feel free.  Cornflower Blue is fine for a color for me, change at your heart’s content (but keep in mind later on we will be working with shades of brown, so maybe stay away from that).  Also, we will change the line just like in Chapter 3 for `ModuleDatabase.loadGroup(“gameBase”);` to `ModuleDatabase.loadExplicit(“T2DNetwork”);`.  We will also create a directory to house our new game instance, and copy in the necessary files, just like in Chapter 4, but in this case our module will be T2DNetwork.  Within T2DNetwork we will need a few folders, in this case exactly the same as Chapter 4, assets, gui & scripts will be our folders.  Your Directory structure should look as shown below:
+As has been seen in the [Getting Started Guide](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-Started-Guide) we will set up a Base system and expand from there.  Follow this guide through Chapter 3, there are only a few things to change within Chapter 3.  Note, that I entitled my hub directory as T2D-Net.  First, the Appcore’s main.cs file, in the create function `initializeCanvas(“Torque 2D”);` will change to `initializeCanvas(“T2D Network”);`, or if you want something else, feel free.  Cornflower Blue is fine for a color for me, change at your heart’s content (but keep in mind later on we will be working with shades of brown, so maybe stay away from that).  Also, we will change the line just like in Chapter 3 for `ModuleDatabase.loadGroup(“gameBase”);` to `ModuleDatabase.loadExplicit(“T2DNetwork”);`.  We will also create a directory to house our new game instance, and copy in the necessary files, just like in Chapter 4, but in this case our module will be T2DNetwork.  Within T2DNetwork we will need a few folders, in this case exactly the same as Chapter 4, assets, gui & scripts will be our folders.  Your Directory structure should look as shown below:
 
 ![Dir Start](https://raw.github.com/Doc308/T2D-Net/master/files/DirStart.png)
 

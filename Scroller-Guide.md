@@ -6,9 +6,9 @@ A Scroller is a sprite-like object that allows you to take a static image and al
 
 # TorqueScript Bindings
 
-* [Scroller](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/Scroller_ScriptBinding.h)
-* [SpriteBase](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/core/SpriteBase_ScriptBinding.h)
-* [SceneObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
+* [Scroller](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/Scroller_ScriptBinding.h)
+* [SpriteBase](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/core/SpriteBase_ScriptBinding.h)
+* [SceneObject](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
 
 # Exposed Fields
 

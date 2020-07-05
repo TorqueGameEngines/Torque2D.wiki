@@ -8,7 +8,7 @@ This document assumes knowledge of the [TorqueScript Syntax](TorqueScript-Syntax
 
 ## TorqueScript Bindings
 
-* [Taml](https://github.com/GarageGames/Torque2D/blob/master/engine/source/persistence/taml/taml_ScriptBinding.h)
+* [Taml](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/persistence/taml/taml_ScriptBinding.h)
 
 ## Starting Out
 
@@ -307,11 +307,11 @@ Following this, TAML quickly iterates any dynamic fields that exist and adds the
 
 ### Children Object Compilation
 
-TAML will query the type to see if it implements the type [TamlChildren](https://github.com/GarageGames/Torque2D/blob/master/engine/source/persistence/taml/tamlChildren.h).  If it does then it queries how many children the object contains.  It then iterates each of those children perform a full compilation on each i.e. it will check for fields, for child objects and custom state as is being described here.
+TAML will query the type to see if it implements the type [TamlChildren](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/persistence/taml/tamlChildren.h).  If it does then it queries how many children the object contains.  It then iterates each of those children perform a full compilation on each i.e. it will check for fields, for child objects and custom state as is being described here.
 
-This is the key to how writing a single object produces multiple objects being written.  This only occurs for types that have been specifically written to do this by implementing the "TamlChildren" type.  Notable types that do this are [SimSet](https://github.com/GarageGames/Torque2D/blob/master/engine/source/sim/simSet.h) which can contain as many other [SimObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/sim/simObject.h) as required and [Scene](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/scene/Scene.h) which contains [SceneObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject.h).
+This is the key to how writing a single object produces multiple objects being written.  This only occurs for types that have been specifically written to do this by implementing the "TamlChildren" type.  Notable types that do this are [SimSet](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/sim/simSet.h) which can contain as many other [SimObject](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/sim/simObject.h) as required and [Scene](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/scene/Scene.h) which contains [SceneObject](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject.h).
 
-The [SimSet](https://github.com/GarageGames/Torque2D/blob/master/engine/source/sim/simSet.h) type is particularly useful as it allows you to persist a generic list of objects like so:
+The [SimSet](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/sim/simSet.h) type is particularly useful as it allows you to persist a generic list of objects like so:
 
 ```cpp
 %list = new SimSet();
@@ -399,7 +399,7 @@ The XML schema used here is pretty simple.  Each [XML element](http://www.w3scho
 
 The relative position of each XML element is also important as the XML file represents an [XML Tree](http://www.w3schools.com/xml/xml_tree.asp).  The root element is the object which was originally written and is the object that will be returned when the file is subsequently read again.
 
-XML Elements that appear as children of other XML elements are indeed children objects and are added to the parent object.  As seen in previous examples, the parent object might be a [Scene](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/scene/Scene.h) or in this example a [SimSet](https://github.com/GarageGames/Torque2D/blob/master/engine/source/sim/simSet.h).
+XML Elements that appear as children of other XML elements are indeed children objects and are added to the parent object.  As seen in previous examples, the parent object might be a [Scene](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/scene/Scene.h) or in this example a [SimSet](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/sim/simSet.h).
 
 TAML also supports object referencing allow the same object to be referenced more than once inside a TAML file.
 
@@ -455,7 +455,7 @@ Whilst this global namespace for Torque objects is very useful, especially for G
 
 ## TAML Callbacks
 
-TAML provides a [TamlCallbacks](https://github.com/GarageGames/Torque2D/blob/master/engine/source/persistence/taml/tamlCallbacks.h) type which defines all the callbacks that TAML will perform on any object being written or read.  This type is implemented by [SimObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/sim/simObject.h) so is available to every object that TAML can process.
+TAML provides a [TamlCallbacks](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/persistence/taml/tamlCallbacks.h) type which defines all the callbacks that TAML will perform on any object being written or read.  This type is implemented by [SimObject](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/sim/simObject.h) so is available to every object that TAML can process.
 
 Each callback is virtual therefore allowing any derived type to hook into the callback but you must always ensure that you additionally call the parent type.
 

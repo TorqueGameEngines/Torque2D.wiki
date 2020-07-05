@@ -2,35 +2,35 @@ Joints are used to connect two physical objects together. The type of joint will
 
 This guide's main goal is to illustrate the difference between various joint types and the functions related to their use.
 
-It is strongly recommended that you read the [Physics Guide](https://github.com/GarageGames/Torque2D/wiki/Physics-guide) in order to familiarize yourself with how Torque2D and Box2D handle physics.
+It is strongly recommended that you read the [Physics Guide](https://github.com/TorqueGameEngines/Torque2D/wiki/Physics-guide) in order to familiarize yourself with how Torque2D and Box2D handle physics.
 
 
 There are several types of joints you can use :
 
-* [**DistanceJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#distancejoint)
+* [**DistanceJoint**](https://github.com/TorqueGameEngines/Torque2D/wiki/Joints-Guide#distancejoint)
 
-* [**FrictionJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#frictionjoint)
+* [**FrictionJoint**](https://github.com/TorqueGameEngines/Torque2D/wiki/Joints-Guide#frictionjoint)
 
-* [**WeldJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#weldjoint)
+* [**WeldJoint**](https://github.com/TorqueGameEngines/Torque2D/wiki/Joints-Guide#weldjoint)
 
-* [**RopeJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#ropejoint)
+* [**RopeJoint**](https://github.com/TorqueGameEngines/Torque2D/wiki/Joints-Guide#ropejoint)
 
-* [**WheelJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#wheeljoint)
+* [**WheelJoint**](https://github.com/TorqueGameEngines/Torque2D/wiki/Joints-Guide#wheeljoint)
 
-* [**PulleyJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#pulleyjoint)
+* [**PulleyJoint**](https://github.com/TorqueGameEngines/Torque2D/wiki/Joints-Guide#pulleyjoint)
 
-* [**TargetJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#targetjoint)
+* [**TargetJoint**](https://github.com/TorqueGameEngines/Torque2D/wiki/Joints-Guide#targetjoint)
 
-* [**PrismaticJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#prismaticjoint)
+* [**PrismaticJoint**](https://github.com/TorqueGameEngines/Torque2D/wiki/Joints-Guide#prismaticjoint)
 
-* [**MotorJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#motor-joints)
+* [**MotorJoint**](https://github.com/TorqueGameEngines/Torque2D/wiki/Joints-Guide#motor-joints)
 
-* [**RevoluteJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#revolutejoint)
+* [**RevoluteJoint**](https://github.com/TorqueGameEngines/Torque2D/wiki/Joints-Guide#revolutejoint)
 
 * **GearJoint **(currently unimplemented)**
 
 > **Take note that not all joint-related functions were exposed to script. This guide focuses solely on the script side of things.
-If you need any of the unbinded functions in your program, you will have to create the appropriate ConsoleMethod by basing yourself on the contents of file [Scene_Scriptbinding.h](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/scene/Scene_ScriptBinding.h).
+If you need any of the unbinded functions in your program, you will have to create the appropriate ConsoleMethod by basing yourself on the contents of file [Scene_Scriptbinding.h](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/scene/Scene_ScriptBinding.h).
 
 The information contained in Chapters 1 and 2 will apply to every type of joint unless otherwise specified. It is recommended that you read these chapters sequentially before looking at the distinct joint types in Chapter 3.
 
@@ -44,7 +44,7 @@ You can create and destroy joints to your heart's content during the course of t
 
 >Bear in mind that trying to anchor a rapidly moving object to a joint might produce some unexpected behavior and even (rarely) crash the engine. It is wise to either slow down or completely stop the linear and angular velocity of an object before anchoring a joint to it.
 
-You can create a joint using the corresponding creation function listed in the section [Types of Joints](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#chapter-3-types-of-joints).
+You can create a joint using the corresponding creation function listed in the section [Types of Joints](https://github.com/TorqueGameEngines/Torque2D/wiki/Joints-Guide#chapter-3-types-of-joints).
 
 As an example, we will use one of the most common forms of a joint of type `RevoluteJoint`.
 
@@ -144,7 +144,7 @@ A local position of "-5 0" would be located 5 units to the left of the current s
 
 In comparison, a world point in **world coordinates** of "5 0" would be located 5 units to the right of the center of the scene.
 
-![Local coordinates vs World coordinates](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/localvsworld.png)
+![Local coordinates vs World coordinates](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Joints_Guide_images/localvsworld.png)
 
 Be aware that joint types will sometimes modify the current position of the sceneobjects upon creation, which will lead to unexpected behavior if you are not careful.
 
@@ -349,7 +349,7 @@ Scene.setWheelJointMotor(jointID, enableMotor, MotorSpeed, MotorMaxTorque);
 ```
 
 * Activates the joint motor, which will apply the value of MotorSpeed as a constant force. The motor's Torque will be limited to MotorMaxTorque and never exceed its value.
-	
+
 * enableMotor : Starts the motor if true
 * MotorSpeed : force that will be applied in degrees per second
 * MotorMaxTorque : Used to limit the top speed of the motor joint.
@@ -386,7 +386,7 @@ Scene.getWheelJointDampingRatio(jointID);
 
 A pulley joint simulates an idealized pulley system. Look at the diagram below.
 
-![A basic pulley joint](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/pulleyjoint1.png)
+![A basic pulley joint](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Joints_Guide_images/pulleyjoint1.png)
 
 `sceneobjectA` is tied to `worldGroundAnchorA` and `sceneObjectB` is tied to `worldGroundAnchorB`.
 Both worldGroundAnchors are simply 'dummy' objects which will not be affected by outside forces : Only their positions matter.
@@ -504,7 +504,7 @@ Scene.createPrismaticJoint(%sceneobjectA, %sceneobjectB, localanchorA, localanch
 
 > **worldAxis** - The world axis defining the translational degree of freedom.
 > * example : "1 0" would mean that the joint's movement would be limited to the X axis, regardless of y-axis forces.
-		
+
 > **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to false.
 
 ### Additional functions
@@ -522,7 +522,7 @@ Scene.setPrismaticJointMotor(enableMotor, MotorSpeed, MotorMaxTorque);
 ```
 
 > Activates the joint motor, which will apply the value of MotorSpeed as a constant force until MotorMaxTorque is reached.
-	
+
 > **enableMotor** - Starts the motor if true
 > **MotorSpeed** - force that will be applied in degrees per second (even though this is a translation)
 > **MotorMaxTorque** - Used to limit the top speed of the motor joint.
@@ -640,7 +640,7 @@ Scene.setRevoluteJointMotor()(jointID, enableMotor, MotorSpeed, MotorMaxTorque);
 ```
 
 * Activates the joint motor, which will apply the value of MotorSpeed as a constant force. The motor's Torque will be limited to MotorMaxTorque and never exceed its value.
-	
+
 * enableMotor : Starts the motor if true
 * MotorSpeed : force that will be applied in degrees per second
 * MotorMaxTorque : Used to limit the top speed of the motor joint.
@@ -666,7 +666,7 @@ Scene.getRevoluteJointSpeed(jointID);
 * returns the current Angular Velocity of the joint
 
 ### Scenarios & Typical uses
-	
+
 #### Two objects, no anchors
 
 Both objects will be centered at the same exact location. The pivot point for the joint will also be at the same position.
@@ -675,7 +675,7 @@ Both objects will be centered at the same exact location. The pivot point for th
 Scene.createRevoluteJoint( SceneobjectA, SceneobjectB );
 ```
 
-![Expected result](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/revJ_case1.png)
+![Expected result](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Joints_Guide_images/revJ_case1.png)
 
 -
 
@@ -688,45 +688,45 @@ Scene.createRevoluteJoint( SceneobjectA, SceneobjectB, "5 5" );
 ```
 
 In the following screenshot, the LocalAnchorA is set to "5 5".
-										
-![Expected result](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/revJ_case2.png)
-					
+
+![Expected result](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Joints_Guide_images/revJ_case2.png)
+
 > Note that the LocalAnchor value will be relative to the current position of the sceneobjects.
 
 -
-			
+
 #### Two objects, two anchors					
-					
+
 **Scenario 1 - Hinged Revolute joint (evenly divided)**
-					
+
 ```cpp
 Scene.createRevoluteJoint( SceneobjectA, SceneobjectB, SceneobjectA.getLocalPoint("-5 0"), SceneobjectB.getLocalPoint("5 0"));
 ```
 
 > Both objects will be positioned at the World Positions specified ("-5 0" and "5 0" respectively) and separated by a joint of length 10.
-					
+
 > The joint's hinge will be positioned at the exact half-way point between both object.
 
-![Expected result](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/revJ_case3.png)
-					
+![Expected result](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Joints_Guide_images/revJ_case3.png)
+
 **Scenario 2 - Hinged Revolute joint (unevenly divided)**
 
 ```cpp				
 Scene.createRevoluteJoint( SceneobjectA, SceneobjectB, SceneobjectA.getLocalPoint("-5 0"), SceneobjectB.getLocalPoint("2 0"));
 ```			
 
-					
+
 > Both objects will be positioned at the World Positions specified with a joint of length 7 but the joint's hinge will placed 2 world units away from one object and 5 world units the other.
-					
-![Expected result](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/revJ_case4.png)
-					
+
+![Expected result](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Joints_Guide_images/revJ_case4.png)
+
 **Scenario 3 - Using current object positions**
 
 ```cpp
 Scene.createRevoluteJoint(SceneobjectA, SceneobjectB, SceneobjectA.getPosition(), SceneobjectB.getPosition() );
-```	
-					
-					
-> This leaves the objects exactly where they were in the scene before joint creation, with the joint hinge at the half-way point between both objects. 
-					
+```
+
+
+> This leaves the objects exactly where they were in the scene before joint creation, with the joint hinge at the half-way point between both objects.
+
 > Note that LocalAnchorA corresponds to the position of SceneobjectB and LocalAnchorB corresponds to the position of SceneObjectA.

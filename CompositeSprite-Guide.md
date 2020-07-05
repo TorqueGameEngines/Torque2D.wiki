@@ -15,8 +15,8 @@ These objects are also very performant. They use batching and allow fast changes
 
 # TorqueScript Bindings
 
-* [CompositeSprite](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/CompositeSprite_ScriptBinding.h)
-* [SceneObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
+* [CompositeSprite](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/CompositeSprite_ScriptBinding.h)
+* [SceneObject](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
 
 # Exposed Fields
 

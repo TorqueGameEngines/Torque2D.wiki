@@ -8,9 +8,9 @@ For an AnimationAsset to be valid, it must contain at least a single frame selec
 
 ## TorqueScript Bindings
 
-* [AnimationAsset](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/assets/AnimationAsset_ScriptBinding.h)
-* [ImageAsset](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/assets/ImageAsset_ScriptBinding.h)
-* [AssetBase](https://github.com/GarageGames/Torque2D/blob/master/engine/source/assets/assetBase_ScriptBinding.h)
+* [AnimationAsset](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/assets/AnimationAsset_ScriptBinding.h)
+* [ImageAsset](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/assets/ImageAsset_ScriptBinding.h)
+* [AssetBase](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/assets/assetBase_ScriptBinding.h)
 
 ## Exposed Fields
 

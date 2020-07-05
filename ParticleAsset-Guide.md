@@ -12,27 +12,27 @@ A ParticleAsset is used in the engine through a "[ParticlePlayer](ParticlePlayer
 
 # Table of Contents
 
-[TorqueScript Bindings](https://github.com/GarageGames/Torque2D/wiki/ParticleAsset-Guide#torquescript-bindings)
+[TorqueScript Bindings](https://github.com/TorqueGameEngines/Torque2D/wiki/ParticleAsset-Guide#torquescript-bindings)
 
-[Particle System Concepts](https://github.com/GarageGames/Torque2D/wiki/ParticleAsset-Guide#particle-system-concepts)
+[Particle System Concepts](https://github.com/TorqueGameEngines/Torque2D/wiki/ParticleAsset-Guide#particle-system-concepts)
 
-[Exposed Fields: ParticleAsset](https://github.com/GarageGames/Torque2D/wiki/ParticleAsset-Guide#exposed-fields-particleasset)
+[Exposed Fields: ParticleAsset](https://github.com/TorqueGameEngines/Torque2D/wiki/ParticleAsset-Guide#exposed-fields-particleasset)
 
-[Graph Fields: ParticleAsset](https://github.com/GarageGames/Torque2D/wiki/ParticleAsset-Guide#graph-fields-particleasset)
+[Graph Fields: ParticleAsset](https://github.com/TorqueGameEngines/Torque2D/wiki/ParticleAsset-Guide#graph-fields-particleasset)
 
-[Exposed Fields: ParticleAssetEmitter](https://github.com/GarageGames/Torque2D/wiki/ParticleAsset-Guide#exposed-fields-particleassetemitter)
+[Exposed Fields: ParticleAssetEmitter](https://github.com/TorqueGameEngines/Torque2D/wiki/ParticleAsset-Guide#exposed-fields-particleassetemitter)
 
-[Graph Fields: ParticleAssetEmitter](https://github.com/GarageGames/Torque2D/wiki/ParticleAsset-Guide#graph-fields-particleassetemitter)
+[Graph Fields: ParticleAssetEmitter](https://github.com/TorqueGameEngines/Torque2D/wiki/ParticleAsset-Guide#graph-fields-particleassetemitter)
 
-[ParticleAsset and ParticleAssetEmitter API](https://github.com/GarageGames/Torque2D/wiki/ParticleAsset-Guide#particleasset-and-particleassetemitter-api)
+[ParticleAsset and ParticleAssetEmitter API](https://github.com/TorqueGameEngines/Torque2D/wiki/ParticleAsset-Guide#particleasset-and-particleassetemitter-api)
 
-[TAML Format](https://github.com/GarageGames/Torque2D/wiki/ParticleAsset-Guide#taml-format)
+[TAML Format](https://github.com/TorqueGameEngines/Torque2D/wiki/ParticleAsset-Guide#taml-format)
 
 # TorqueScript Bindings
 
-* [ParticleAssetEmitter](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/assets/ParticleAssetEmitter_ScriptBinding.h)
-* [ParticleAsset](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/assets/ParticleAsset_ScriptBinding.h)
-* [AssetBase](https://github.com/GarageGames/Torque2D/blob/master/engine/source/assets/assetBase_ScriptBinding.h)
+* [ParticleAssetEmitter](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/assets/ParticleAssetEmitter_ScriptBinding.h)
+* [ParticleAsset](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/assets/ParticleAsset_ScriptBinding.h)
+* [AssetBase](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/assets/assetBase_ScriptBinding.h)
 
 # Particle System Concepts
 
@@ -144,7 +144,7 @@ tags. The simple fire effect with graph fields looks like this then:
 </ParticleAsset>
 ```
 
-A detailed description of each graph field can be found further down in this guide. Again, this example will not give you an actual fire effect - it is just to show the basic format. If you are curious as to what a real fire effect looks like, there is one included in the main repo: [bonfire](https://github.com/GarageGames/Torque2D/blob/master/modules/ToyAssets/1/assets/particles/bonfire.asset.taml)
+A detailed description of each graph field can be found further down in this guide. Again, this example will not give you an actual fire effect - it is just to show the basic format. If you are curious as to what a real fire effect looks like, there is one included in the main repo: [bonfire](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/ToyAssets/1/assets/particles/bonfire.asset.taml)
 
 ### Graph Field Types
 
@@ -255,39 +255,39 @@ All Scale fields at 0 seconds have a default value of 1 (no scaling). The follow
 
 ### LifetimeScale
 
-See [Lifetime](https://github.com/GarageGames/Torque2D/wiki/ParticleAsset-Guide#lifetime)
+See [Lifetime](https://github.com/TorqueGameEngines/Torque2D/wiki/ParticleAsset-Guide#lifetime)
 
 ### QuantityScale
 
-See [Quantity](https://github.com/GarageGames/Torque2D/wiki/ParticleAsset-Guide#quantity)
+See [Quantity](https://github.com/TorqueGameEngines/Torque2D/wiki/ParticleAsset-Guide#quantity)
 
 ### SizeXScale
 
-See [SizeX](https://github.com/GarageGames/Torque2D/wiki/ParticleAsset-Guide#sizex)
+See [SizeX](https://github.com/TorqueGameEngines/Torque2D/wiki/ParticleAsset-Guide#sizex)
 
 ### SizeYScale
 
-See [SizeY](https://github.com/GarageGames/Torque2D/wiki/ParticleAsset-Guide#sizey)
+See [SizeY](https://github.com/TorqueGameEngines/Torque2D/wiki/ParticleAsset-Guide#sizey)
 
 ### SpeedScale
 
-See [Speed](https://github.com/GarageGames/Torque2D/wiki/ParticleAsset-Guide#speed)
+See [Speed](https://github.com/TorqueGameEngines/Torque2D/wiki/ParticleAsset-Guide#speed)
 
 ### SpinScale
 
-See [Spin](https://github.com/GarageGames/Torque2D/wiki/ParticleAsset-Guide#spin)
+See [Spin](https://github.com/TorqueGameEngines/Torque2D/wiki/ParticleAsset-Guide#spin)
 
 ### FixedForceScale
 
-See [FixedForce](https://github.com/GarageGames/Torque2D/wiki/ParticleAsset-Guide#fixedforce)
+See [FixedForce](https://github.com/TorqueGameEngines/Torque2D/wiki/ParticleAsset-Guide#fixedforce)
 
 ### RandomMotionScale
 
-See [RandomMotion](https://github.com/GarageGames/Torque2D/wiki/ParticleAsset-Guide#randommotion)
+See [RandomMotion](https://github.com/TorqueGameEngines/Torque2D/wiki/ParticleAsset-Guide#randommotion)
 
 ### AlphaChannelScale
 
-See [AlphaChannel](https://github.com/GarageGames/Torque2D/wiki/ParticleAsset-Guide#alphachannel)
+See [AlphaChannel](https://github.com/TorqueGameEngines/Torque2D/wiki/ParticleAsset-Guide#alphachannel)
 
 # Exposed Fields: ParticleAssetEmitter
 

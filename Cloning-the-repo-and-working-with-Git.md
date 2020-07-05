@@ -51,7 +51,7 @@ http://git-scm.com/downloads
 
 Next, head on over to GarageGames' Torque2d repository : 
 
-https://github.com/GarageGames/Torque2D
+https://github.com/TorqueGameEngines/Torque2D
 
 In the top-right corner, you will see a 'Fork' button, click it!
 
@@ -130,7 +130,7 @@ Using Git Bash, navigate to your project's directory. Once you are in the right 
 
 Return to Git Bash and type in
 
-	git remote add upstream https://github.com/GarageGames/Torque2D.git
+	git remote add upstream https://github.com/TorqueGameEngines/Torque2D.git
 
 this will add a new remote called 'upstream' which points to the official Torque2D repository.
 

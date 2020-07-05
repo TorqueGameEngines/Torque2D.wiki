@@ -18,8 +18,8 @@
 </tr></table>
 
 ### Downloads
-* [Source](https://github.com/GarageGames/Torque2D)
-* [Binaries](https://github.com/GarageGames/Torque2D/releases) for Windows and Mac OSX
+* [Source](https://github.com/TorqueGameEngines/Torque2D)
+* [Binaries](https://github.com/TorqueGameEngines/Torque2D/releases) for Windows and Mac OSX
 
 ### Tutorials
 
@@ -52,7 +52,7 @@
 
 * [TorqueScript Overview](wiki/TorqueScript-Overview)
 * [TorqueScript Reference](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/index.html) (Doxygen)
-    * [TorqueScript Syntax](https://github.com/GarageGames/Torque2D/wiki/TorqueScript-Syntax)
+    * [TorqueScript Syntax](https://github.com/TorqueGameEngines/Torque2D/wiki/TorqueScript-Syntax)
     * [Engine Functions](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/modules.html)
     * [Engine Classes](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/classes.html)
 

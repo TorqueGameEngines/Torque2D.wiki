@@ -6,8 +6,8 @@ A SkeletonObject uses the data from a [SkeletonAsset](SkeletonAsset-Guide), whic
 
 ## TorqueScript Bindings
 
-* [SkeletonObject](https://github.com/GarageGames/Torque2D/blob/development/engine/source/2d/sceneobject/SkeletonObject_ScriptBinding.h)
-* [SceneObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
+* [SkeletonObject](https://github.com/TorqueGameEngines/Torque2D/blob/development/engine/source/2d/sceneobject/SkeletonObject_ScriptBinding.h)
+* [SceneObject](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
 
 ## Exposed Fields
 
