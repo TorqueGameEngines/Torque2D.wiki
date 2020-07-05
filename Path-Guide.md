@@ -1,6 +1,6 @@
 # Introduction
 
-All scene objects are known engine types that allow instances to be created at runtime. The "Path" is a series of nodes, like a track or a series of way points that an object can attach to. The SceneObject will then move from node to node along the path. There are a number of ways to customize this behavior.
+The "Path" is a series of nodes, like a track or a series of way points that an object can attach to. The SceneObject will then move from node to node along the path. There are a number of ways to customize this behavior.
 
 # TorqueScript Bindings
 

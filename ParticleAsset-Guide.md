@@ -338,6 +338,12 @@ The ParticleAssetEmitter type exposes the following fields. Shown are the equiva
 * **LinkEmissionRotation**
  * setLinkEmissionRotation(bool)
  * getLinkEmissionRotation()
+* **IsTargeting(bool)**
+ * setIsTargeting(bool)
+ * getIsTargeting()
+* **TargetPosition(vector)**
+ * setTargetPosition(vector)
+ * getTargetPosition()
 * **IntenseParticles**
  * setIntenseParticles(bool)
  * getIntenseParticles()
@@ -458,6 +464,14 @@ This sets the pivot point used to orientate the particle, which can be useful wh
 ### LinkEmissionRotation (bool)
 
 This option will rotate the emission direction to that of the effect. Unlike "AttachRotationToEmitter", which also depends on "AttachPositionToEmitter", this only rotates the emission and not the whole particle system (all particles that are active). Therefore, only the emission direction is rotated. With this option set to true, rotating the effect results in a relative emission rotation as well. Note that all rotations are cummulative; using "AttachRotationToEmitter" and "LinkEmissionRotation" results in the rotations being used together.
+
+### IsTargeting (bool)
+
+If true, the particles will target a given point. A force will be applied to the particles to move them toward the target point.
+
+### TargetPosition (vector)
+
+This is the location that the particles will target if IsTargeting is true.
 
 ### IntenseParticles (bool)
 
