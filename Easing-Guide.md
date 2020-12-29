@@ -1,10 +1,10 @@
 _Easing is only available in version 4.0 which is currently only available in the development branch._
 
-#Introduction
+# Introduction
 Easing functions take a linear progression and change it to a non-linear one. This allows animations or changes in color to appear smooth by slowing as they approach their target value. Easing is (or will be) available for any number of changes that could happen throughout the engine. Easing functions can also be accessed by you directly to make a smooth custom animation of some kind. Easing can be used in any case where a value is changing to another value. For example, an object moving from one point to another, a sound changing volume over time, or even tiles that are gradually more blue as they are closer to a blue light. In every case the names of the easing functions are the same.
 
-#Direct Use
-To call an easing function, you just need to call mEase and pass it the name of the easing function and a value, like so:
+# Direct Use
+To call an easing function, you just need to call mEase() and pass it the name of the easing function and a value, like so:
 
 ```
 %val = mEase(EaseInOut, 0.8);
@@ -30,7 +30,7 @@ function SuperBall::playMoveAnimation(%this, %time)
 }
 ```
 
-#List of Easing functions
+# List of Easing Functions
 Here's a complete list of easing functions that you can use in mEase() or other places that use easing.
 
 * **EaseIn** - Starts slowly and accelerates to the end.
