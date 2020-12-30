@@ -1,7 +1,7 @@
 # Introduction
 The GUI system in T2D allows you build dialogs with controls to handle things like menus and in-game option screens. The system has been handed down from T3D and remains very similar to its roots. However, there are a few differences to using the GUI system in T2D. Most notably, it's easy to build your own user interfaces out of sprites. Doing so has some advantages, but a basic knowledge of the GUI system is still necessary to setting up a SceneWindow.  Because this topic is so expansive, we will start with an overview of how the GUI system works and them move on to the details of each control and how it can be used.
 
-_Please note: This guide is a work in progress. The GUI system is large and documenting it will take us some time. Please be patient. Also, the changes listed here apply to the latest version of the engine, currently in the development branch._
+_Please note: This guide is a work in progress. The GUI system is large and documenting it will take us some time. Please be patient. Also, this documentation applies to the latest version of the engine, currently in the development branch._
 
 # Overview
 
@@ -40,7 +40,7 @@ This is the width and height of the control. The extent will change automaticall
 ### HorizSizing and VertSizing
 Here's where things get confusing. These settings determine how a control is repositioned and resized when its parent is resized. This is based on its related size/position when it is added to its parent. The possible options are center, relative, left/top, right/bottom, and width/height.
 
-1. Center: The control will stay centered in its containing parent. The extent of the object will not change - only the position. You should note that the control will not start centered but will center if the parent is resized.
+1. Center: The control will stay centered in its containing parent. The extent of the object will not change - only the position.
 2. Relative: The control will maintain the same position and extent to its parent. So if the parent doubles in size so will the control. Also the distance between the edges will double. Basically this matches zooming in and out on the GUI.
 3. Left/Top and Right/Bottom: Any change to the parent's size will be applied to the distance between the control and the specified edge which effectively anchors the control to the opposite edge.
 4. Width/Height: These settings allow the only extent of the control to change. So the control will remain the same number of pixels from the edges of its parent. This is kind of like anchoring the control to both edges.
@@ -49,7 +49,7 @@ Here's where things get confusing. These settings determine how a control is rep
 This is the GuiControlProfile that the control will use. The profile holds a lot of information on how a control should look and can be quickly swapped to change the entire look of a control. See below for more.
 
 ### Visible
-Do you really need me to explain this? True means it gets rendered. False means it's hidden.
+As the name suggests, true will cause the control to be rendered. False will cause the control and it's children to not render.
 
 ### TooltipProfile, HoverTime, TooltipWidth, and Tooltip
 Every control can have a tool tip. These four fields control how that tip works. The HoverTime determines how long the cursor should "hover" over a control before the tip appears (1000 = 1 second) and the width is used to determine how wide the tip is in pixels. The field Tooltip is the actual text of the tip. The TooltipProfile is another GuiControlProfile that is used to determine the look of the tip. If this is not set it will fall back to the profile for the control. It uses the profile's font, fontSize, fillColor, fontColor, and border settings.
@@ -72,9 +72,8 @@ This class is not actually a GuiControl. Instead it holds a handful of common va
 * **tab** - True if the tab key can be used to access the control.
 * **canKeyFocus** - True if the control can be given keyboard focus.
 * **mouseOverSelected** - True if a control becomes "selected" when the mouse is over it.
-* **modal** - This generally only applies top level controls that are pushed onto the Canvas with pushDialog(). True means that it will allow events that it doesn't consume to pass to the dialog or screen below it in the stack. False means that it will consume all events. Sounds scary...
+* **useInput** - True means that it will consume events and pass them on to any children that also useInput. False means that it will ignore events, preventing them from reaching its children and allowing the parent to consume them instead.
 
-* **opaque** - This is true if the object is not completely translucent. The fillColor will only be used if opaque is true. This does not affect border rendering. Defaults to true.
 * **fillColor** - Normally this is used for the background of the control.
 * **fillColorHL** - The HL stands for HighLight. This color is typically used when a control is hovered over. There are variations for font colors and borders that match this as well.
 * **fillColorSL** - The SL stands for Selected. Use of this color is control specific.
@@ -138,10 +137,16 @@ The position and extent of the SceneWindow is also important. When the extent of
 The new bounds for the SceneWindow are passed into this callback. This is a space-separated string that contains positionX, positionY, width, and height.
 
 ## GuiButtonCtrl
-This is a common push button. There are several ways to handle clicks on the button, all detailed below.
+This is designed to be a button, but functionally it is the same as a basic GuiControl that interacts with the mouse or with touch. This is because the button can act as a container.
 
 **Settings**
 * **command** - The button evaluates the contents of the command string if the button is clicked or otherwise activated. If no command is given, the button instead will call the onAction() callback.
+* **easeFillColorHL** - This is the easing function that is used when the fill color changes to highlight. It defaults to Linear.
+* **easeFillColorSL** - This is the easing function that is used when the fill color changes to selected. It also defaults to Linear.
+* **easeTimeFillColorHL** - This is the time in milliseconds that it takes to change the fill color to highlight. It defaults to 500 (half a second).
+* **easeTimeFillColorSL** - This is the time in milliseconds that it takes to change the fill color to selected. It defaults to 0 (instant).
+
+_Note: you can learn more about easing functions in the [Easing Guide](wiki/Easing-Guide)._
 
 **Callbacks**
 * **onTouchEnter()** - Called when the mouse passes over the button.
@@ -162,6 +167,12 @@ This is a common push button. There are several ways to handle clicks on the but
 ![GuiButton Bitmap Example](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/GUI_Images/buttonBitmapExample.png)
 
 As you can see, each section is divided by a red line. The dividing color is determined by the top left pixel. The corner images will not be stretched. The other images will be stretched to fit the size the button.
+
+**Methods**
+* **setFillColorHLEase(%ease, %time)** - Sets the ease function that is used to change the color to the highlight color. You can optionally set the time in milliseconds as well.
+* **setFillColorSLEase(%ease, %time)** - Sets the ease function that is used to change the color to the selected color. You can optionally set the time in milliseconds as well.
+* **getFillColorHLEaseFunction(), getFillColorSLEaseFunction()** - Returns the easing function used for the highlight and selected fill color transitions.
+* **getFillColorHLEaseTime(), getFillColorSLEaseTime()** - Returns the ease time used for the highlight and selected fill color transitions in milliseconds.
 
 ## GuiCheckBoxCtrl
 The checkbox inherits from GuiButtonCtrl. The information for that control still applies to the checkbox but it won't be repeated here. Checkboxes expand on basic buttons by allowing them to toggle on and off. With the right settings, the GuiCheckBoxCtrl could be made to look and work like a normal button with toggling.
@@ -247,7 +258,7 @@ This control renders just like a normal GuiControl, but its children are automat
 **Settings**
 * **CellSizeX and CellSizeY** - The extent of each child control. Children will be resized to match this given extent. How these values are interpreted depends on CellModeX/Y.
 * **CellSpacingX and CellSpacingY** - The distance between each cell horizontally and vertically. How these values are interpreted depends on CellModeX/Y. Keep in mind that child controls might have margins which may add additional space between them. The space will also not be applied to the edge of the GuiGridCtrl since you can use the control's padding for this.
-* **CellModeX and CellModeY** - The way that cells are sized and spaced. Possible values are absolute, variable, and percent. Absolute values interpret the cells size and spacing as pixel amounts that will not change. Variable cell sizes will grow or shrink to fill available space but the spacing will be treated like absolute sizes. This is useful when there is a max column or row count given so that the cells can expand to fill the remaining space. Percent allows you to set the cell size and spacing as percentage values. This assumes the whole row or column represents 100%.
+* **CellModeX and CellModeY** - The way that cells are sized and spaced. Possible values are absolute, variable, and percent. Absolute values interpret the cells' size and spacing as pixel amounts that will not change. Variable cell sizes will grow or shrink to fill available space but the spacing will be treated like absolute sizes. This is useful when there is a max column or row count given so that the cells can expand to fill the remaining space. Percent allows you to set the cell size and spacing as percentage values. This assumes the whole row or column represents 100%.
 * **MaxColCount and MaxRowCount** - Limits the number of columns and rows. A value of zero will allow the engine to automatically fit as many columns and rows as possible. Only one of these values will be used depending on the Order Mode.
 * **IsExtentDynamic** - If true, the control will resize itself in one direction, based on the child controls. Defaults to true.
 * **Order Mode** - This is the interesting setting. Order Mode allows you to change the way that the children are displayed. The default is Left to Right, Top to Bottom or LRTB for short. There are actually a full 8 different ways to list the child controls! They are: LRTB, RLTB, TBLR, TBRL, LRBT, RLBT, BTLR, BTRL. If the control can resize itself it will do so in the direction of the last letter.
@@ -273,3 +284,23 @@ All the usual suspects are here, but it's important to note what's not here. You
 * **getMaxRowCount** - Returns the max number of rows.
 * **getIsExtentDynamic** - Returns true if the control will grow and shrink to fit its contents. Growth will happen in the direction of the last letter of the order mode.
 * **getOrderMode** - Returns the current order mode.
+
+## GuiExpandCtrl
+This is just like a standard GuiControl when in a "collapsed" state, but when it expands it grows to accommodate its children. Most controls clip off their children when they are outside their content area with some exceptions such as the GuiScrollCtrl. This control can actually switch between the two modes. The extent of the collapsed state is based on the initial extent given to the control. The extent of the expanded state is based on the size of the control's children. Note that only the extent of the control changes so children with a negative position will not be accommodated (i.e. the control only grows down and to the right).
+
+**Settings**
+* **easeExpand** - This is the easing function that is used when the control expands or collapses. It defaults to Linear.
+* **easeTimeExpand** - This is the time in milliseconds that it takes to expand or collapse the control. It defaults to 500 (half a second).
+
+**Profile Fields Used**
+This renders itself as a normal GuiControl. So it can use margins, borders, padding, and text using all the normal settings.
+
+**Methods**
+* **getExpanded()** - Returns true if the control is expanded and false if it is collapsed.
+* **setExpanded(%expanded)** - Enter true to expand the control or false to collapse it.
+* **setExpandEase(%ease, %time)** - Sets the ease function that is used to expand or collapse the control. You can optionally set the time in milliseconds as well.
+* **getExpandEaseFunction()** - Returns the easing function used for the expand and collapse transitions.
+* **getExpandEaseTime()** - Returns the ease time used for the expand and collapse transitions in milliseconds.
+
+## GuiPanelCtrl
+This is a special expand control that creates a child button the size of the collapsible region. The expand control is then built to expand and collapse when the button is clicked. Child controls should be placed below the button. The Profile assigned to a panel will be directly handed to the child button control so the control itself will ignore margins, borders and padding. Otherwise, the GuiPanelCtrl has the same methods and settings as the GuiExpandCtrl.
