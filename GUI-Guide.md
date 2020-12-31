@@ -285,6 +285,24 @@ All the usual suspects are here, but it's important to note what's not here. You
 * **getIsExtentDynamic** - Returns true if the control will grow and shrink to fit its contents. Growth will happen in the direction of the last letter of the order mode.
 * **getOrderMode** - Returns the current order mode.
 
+## GuiChainCtrl
+Like the grid, this control focuses on positioning its children, but only in a single row. More importantly, this control will not change the extent of the children - only the position in one direction. This allows the children to be different sizes. It places its children in a single line vertically or horizontally.
+
+**Settings**
+* **ChildSpacing** - The distance between each child control. Keep in mind that additional space may come from the child's margin.
+* **IsVertical** - It true, the chain will be vertical. Otherwise, it will be horizontal.
+
+![GuiChainCtrl Direction Examples](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/GUI_Images/GuiChainCtrlDirection.png)
+
+**Profile Fields Used**
+The GuiChainCtrl renders itself as a normal GuiControl. So it can use margins, borders, padding, and text using all the normal settings.
+
+**Methods**
+You should note that you cannot change the direction once the control is created.
+* **setChildSpacing(%space)** - Sets the spacing used between children.
+* **getChildSpacing()** - Returns the spacing used between children.
+* **getIsVertical()** - Returns true if the chain is vertical, false otherwise.
+
 ## GuiExpandCtrl
 This is just like a standard GuiControl when in a "collapsed" state, but when it expands it grows to accommodate its children. Most controls clip off their children when they are outside their content area with some exceptions such as the GuiScrollCtrl. This control can actually switch between the two modes. The extent of the collapsed state is based on the initial extent given to the control. The extent of the expanded state is based on the size of the control's children. Note that only the extent of the control changes so children with a negative position will not be accommodated (i.e. the control only grows down and to the right).
 
