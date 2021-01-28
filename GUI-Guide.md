@@ -5,7 +5,7 @@ _Please note: This guide is a work in progress. The GUI system is large and docu
 
 # Overview
 
-All GUI controls inherit from a single object aptly called GuiControl. GuiControl inherits from SimGroup which means that it can hold other controls inside of it. Each control has a set of its own properties, such as position and extent, and a set of shared properties which are contained in a different object called a GuiControlProfile. Every control needs to have a profile. The profile contains values such as the fill color. So the obvious question is, why do it this way? There are several advantages. First, you could change the entire look of a control simply by giving it a different profile.  You could also change a value of a profile and immediately affect every control that uses it. So if all your buttons share a single button profile, you can change the button profile in one place and every button will change. This idea has been used with great success in other programming fields like web development where HTML and CSS fill the same roles as controls and profiles.
+All GUI controls inherit from a single object aptly called GuiControl. GuiControl inherits from SimGroup which means that it can hold other controls inside of it. Each control has a set of its own properties, such as position and extent, and a set of shared properties which are contained in a different object called a GuiControlProfile. Every control needs to have a profile. The profile contains values such as the fill color. So the obvious question is: why do it this way? There are several advantages. First, you could change the entire look of a control simply by giving it a different profile.  You could also change a value of a profile and immediately affect every control that uses it. So if all your buttons share a single button profile, you can change the button profile in one place and every button will change. This idea has been used with great success in other programming fields like web development where HTML and CSS fill the same roles as controls and profiles.
 
 Unfortunately, there is also a downside to doing it this way. Namely, the GuiControlProfile has a lot of fields and each control can pick and choose which values it will actually use. How will you know which fields of the profile will be used with each control? By reading this documentation of course!
 
@@ -67,7 +67,7 @@ Both of these properties take a string of code that will be evaluated at certain
 The Accelerator Key gives you an easy way to set a key that will activate the control. What that means exactly depends on the control. A button control for example will simulate a click. If another control absorbs a key press nothing will happen. This basically give you an easy way to build hot keys into your GUIs.
 
 ## GuiControlProfile
-This class is not actually a GuiControl. Instead it holds a handful of common values that each control uses to render itself. Here is a list of all of those properties. Most controls won't use all of these properties and you'll want to go the section for the control in question to see exactly which properties should be set for a control.
+As stated above, this class is not actually a GuiControl. Instead it holds a handful of common values that each control uses to render itself. Here is a list of all of those properties. Most controls won't use all of these properties and you'll want to go the section for the control in question to see exactly which properties should be set for a control.
 
 * **tab** - True if the tab key can be used to access the control.
 * **canKeyFocus** - True if the control can be given keyboard focus.
@@ -96,12 +96,17 @@ This class is not actually a GuiControl. Instead it holds a handful of common va
 * **numbersOnly** - The control should only allow numbers. Mostly useful with text edit controls.
 * **cursorColor** - The color of the blinking text cursor in text edit controls.
 
-* **bitmap** - The name of the bitmap file to use for the control. Typically you would start this string with a carrot (^) followed by the name of the module and then the file path to the image. Many controls break this image into multiple pieces based on a separator color. The separator color can be any color and is determined by the color of the top left pixel in the image. The number of and configuration of the bitmap pieces needed are highly dependent on the control. See the section below for the control you're interested in. If you want the control to render without a bitmap then don't set this entirely. Setting it to an empty string will result in an error.
-
 * **soundButtonDown** - A sound asset that should be played when a button is pressed down. Obviously, not all controls will use this.
 * **soundButtonOver** - A sound asset that should be played when the cursor enters a control.
 
-* **profileForChildren** - The profile to use with children elements of the control (such as the scroll bar on a popup menu). This is only used in very specific cases.
+### Rendering options
+There are three ways to render a control: assets, bitmaps, and default rendering. A profile defines which of these options will be used by its controls. If multiple ways are defined then the asset will be used first, followed by the bitmap, and finally default rendering. Every control has the option of using these three. Default rendering simply uses the fill color and border settings to render the control. You should note that even if you use ImageAssets or Bitmaps, border settings like margins will still apply. Additionally, padding and actual borders (even though they aren't visible) will still affect child and text placement.
+* **imageAsset** - ImageAssets are the preferred way to apply an image to a control because it uses the new Asset Manager to dynamically load and unload the image. Its the same system used to give images to Sprites and it's simpler to only learn one system. ImageAssets with multiple frames will use one frame for each of the four states (normal, highlight, selected, and not active). If an image asset doesn't have enough frames to cover a state, bitmaps or default rendering will be used instead for that state. If the image frame has nine frames or more, the engine will automatically switch to "skinning" mode which requires nine frames per state: four frames for corners, four frames that stretch for edges, and a center frame that it stretched to fill the middle. See the example in the bitmap section below. Just like assigning an asset to a Sprite, you state the module name and the asset name separated by a colon.
+* **bitmap** - The bitmap system uses images in the same way as the ImageAsset but it's older. Typically you would start this string with a carrot (^) followed by the name of the module and then the file path to the image. Many controls break this image into multiple pieces based on a separator color. The separator color can be any color and is determined by the color of the top left pixel in the image. Like the asset, frames are applied as one per state if there are less than nine and nine per state otherwise. Here's and example with a full thirty-six frames.
+
+![GuiButton Bitmap Example](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/GUI_Images/buttonBitmapExample.png)
+
+As you can see, each section is divided by a red line. The dividing color is determined by the top left pixel. The corner images will not be stretched. The other images will be stretched to fit the size of the button. If you want the control to use default rendering then don't set this entirely. Setting it to an empty string will result in an error.
 
 ## GuiBorderProfile
 These profiles can be assigned to a GuiControlProfile either as a default border profile that covers all sides, or as a profile that covers a specific side. This allows you to control the look of each side separately from the others. This also has variations for the different control states, allowing you to customize the way each control looks. The spacing used for borders mimics that of the CSS Box Model with margin on the outside, then borders, then padding and finally content.
@@ -137,7 +142,7 @@ The position and extent of the SceneWindow is also important. When the extent of
 The new bounds for the SceneWindow are passed into this callback. This is a space-separated string that contains positionX, positionY, width, and height.
 
 ## GuiButtonCtrl
-This is designed to be a button, but functionally it is the same as a basic GuiControl that interacts with the mouse or with touch. This is because the button can act as a container.
+This is designed to be a button, but functionally it is the same as a basic GuiControl that interacts with the mouse or with touch. This is because the button can also act as a container for children.
 
 **Settings**
 * **command** - The button evaluates the contents of the command string if the button is clicked or otherwise activated. If no command is given, the button instead will call the onAction() callback.
@@ -157,25 +162,21 @@ _Note: you can learn more about easing functions in the [Easing Guide](wiki/Easi
 * **onAction()** - Called if no command is set after calling onClick().
 
 **Profile Fields Used**
-* **FillColor and Border** - If no bitmap is given, the button is rendered in the same way as the GuiControl and uses fillColor and border settings to do that. However, unlike the GuiControl, the button will use the different states.
+* **Rendering** - This uses all standard rendering methods (ImageAsset, bitmap, and default rendering) in all four possible states.
 * **Tab** - True allows the button to be selected using the tab key.
 * **canKeyFocus** - Will receive keyboard inputs first if this is true and the button is interacted with.
 * **soundButtonDown and soundButtonOver** - These sounds will be played if useMouseEvents is set to true.
 * **align and vAlign** - This will determine how the text is aligned within the button.
-* **bitmap** - A bitmap can be used to render the display of the control. Note that the control will still use the border size to determine text placement. If the bitmap has text on it, then be sure to leave the text field blank. For the bitmap to work, **there must be a full 36 sections** to the bitmap (9 sections for each of the 4 button states). The button states in order are normal, highlight, selected, and disabled. Here is an example magnified x4.
-
-![GuiButton Bitmap Example](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/GUI_Images/buttonBitmapExample.png)
-
-As you can see, each section is divided by a red line. The dividing color is determined by the top left pixel. The corner images will not be stretched. The other images will be stretched to fit the size the button.
 
 **Methods**
+Easing only applies to default rendering.
 * **setFillColorHLEase(%ease, %time)** - Sets the ease function that is used to change the color to the highlight color. You can optionally set the time in milliseconds as well.
 * **setFillColorSLEase(%ease, %time)** - Sets the ease function that is used to change the color to the selected color. You can optionally set the time in milliseconds as well.
 * **getFillColorHLEaseFunction(), getFillColorSLEaseFunction()** - Returns the easing function used for the highlight and selected fill color transitions.
 * **getFillColorHLEaseTime(), getFillColorSLEaseTime()** - Returns the ease time used for the highlight and selected fill color transitions in milliseconds.
 
 ## GuiCheckBoxCtrl
-The checkbox inherits from GuiButtonCtrl. The information for that control still applies to the checkbox but it won't be repeated here. Checkboxes expand on basic buttons by allowing them to toggle on and off. With the right settings, the GuiCheckBoxCtrl could be made to look and work like a normal button with toggling.
+The checkbox inherits from GuiButtonCtrl. The information for that control still applies to the checkbox but it won't be repeated here. Checkboxes expand on basic buttons by allowing them to toggle on and off. Please note that easing functions available on the button's fill color will not be applied to checkboxes or radio buttons.
 
 **Settings**
 * **stateOn** - Set this to true to start the checkbox as checked.
@@ -187,9 +188,21 @@ The checkbox inherits from GuiButtonCtrl. The information for that control still
 **Callbacks** - Has the same callbacks as GuiButtonCtrl.
 
 **Profile Fields Used** - Uses the same fields as GuiButtonCtrl.
-* **bitmap** - A bitmap can be used to render the checkbox. The bitmap will only apply to the boxOffset and boxExtent. The checkbox requires a bitmap with **six frames**. The frames are off, on, off hover, on hover, off disabled, and on disabled. Here is an example magnified x4.
+* **imageAsset and bitmap** - An imageAsset or bitmap can be used to render the checkbox but it works a little differently than other controls. The texture will only apply to the boxOffset and boxExtent. The checkbox requires **eight frames**. The frames are off, off hover, off selected, off disabled, on, on hover, on selected, and on disabled. This is essentially the four standard states twice. It's also possible to use an image with nine frames per state which is **seventy-two frames**. Here is an example bitmap magnified x4.
 
 ![GuiButton Bitmap Example](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/GUI_Images/checkBoxExample.png)
+
+**Methods**
+* **setStateOn** - True to check the box. False to uncheck.
+* **getStateOn** - Returns the current state of the checkbox.
+* **setBoxOffset** - Takes the x and y offset of the checkbox.
+* **getBoxOffset** - Returns the x and y offset of the checkbox.
+* **setBoxExtent** - Takes the width and height of the checkbox. Remember the checkbox will not be drawn outside of the control's content area.
+* **getBoxExtent** - Returns the with and height of the checkbox.
+* **setTextOffset** - Takes the x and y offset of the text draw area.
+* **getTextOffset** - Returns the x and y offset of the text draw area.
+* **setTextExtent** - Takes the width and height of the text draw area. Remember the text will not be drawn outside of the control's content area.
+* **getTextExtent** - Returns the with and height of the text draw area.
 
 ## GuiRadioCtrl
 The radio button inherits from GuiCheckBoxCtrl so the information about that control applies to the radio button as well. Radio buttons stay on when clicked, but only one radio button in a group can be on at a time. Default rendering for radio buttons render them as circles instead of squares.
@@ -201,9 +214,12 @@ The radio button inherits from GuiCheckBoxCtrl so the information about that con
 
 **Profile Fields Used** - Uses the same fields as GuiButtonCtrl.
 * **border** - Since radio buttons are rendered as circles, they only have one border. As such, only the borderDefault value is used. The more specific settings, like borderLeft, are ignored.
-* **bitmap** - A bitmap can be used to render the radio buttons. The bitmap will only apply to the boxOffset and boxExtent. Like the checkbox, the radio button requires a bitmap with **six frames**. The frames are off, on, off hover, on hover, off disabled, and on disabled. Here is an example magnified x4.
+* **imageAsset and bitmap** - An imageAsset or bitmap can be used to render the radio buttons. The texture will only apply to the boxOffset and boxExtent. Like the checkbox, the radio button requires **eight frames**. The frames are off, off hover, off selected, off disabled, on, on hover, on selected, and on disabled. This is essentially the four standard states twice. It's also possible to use an image with nine frames per state which is **seventy-two frames**. Here is an example bitmap magnified x4.
 
 ![GuiButton Bitmap Example](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/GUI_Images/radioButtonExample.png)
+
+**Methods**
+The radio button inherits from the checkbox and button so it has the same methods.
 
 ## GuiTabBookCtrl
 Everybody knows how tabs work! This control adds tabs to the GUI system. The GuiTabBookCtrl is the main control that is responsible for keeping a list of "pages" and rendering tabs for them. Clicking on the tab switches to the page. Easy right? Tabs can be position on the top, bottom, left or right and have a wealth of rendering options.
@@ -215,7 +231,7 @@ Only a GuiTabPageCtrl can be added to the book as a child. To work as intended, 
 * **tabProfile** - This is a GuiContentProfile. In addition to the normal profile, which applies to the area behind the tabs, this profile is used to render the tabs themselves.
 * **minTabWidth** - This is the smallest a tab can shrink.
 
-**Profile Fields Used** - In case you missed it, this control has two profiles: profile and tabProfile! The normal profile's border and fill color is applied to the area behind the tabs. This allows you customize the background. Only the normal state is used so don't both setting the other states (i.e. set border but don't bother with borderHL). The tabs are rendered in the inner rect of the profile. So adding padding to the top border of the profile will add some space between the tabs and the top of the tab section. The tabProfile is applied to the tabs. This includes the fill color, font settings, and border settings with all states. Bitmaps cannot be used yet.
+**Profile Fields Used** - In case you missed it, this control has two profiles: profile and tabProfile! The normal profile's border and fill color is applied to the area behind the tabs. This allows you customize the background. Only the normal state is used so don't both setting the other states (i.e. set border but don't bother with borderHL). The tabs are rendered in the inner rect of the profile. So adding padding to the top border of the profile will add some space between the tabs and the top of the tab section. The tabProfile is applied to the tabs. This includes the fill color, font settings, and border settings with all states. Like other controls, imageAssets or bitmaps can also be used.
 
 **Methods**
 * **selectPage(%pageIndex)** - Selects the active tab by a zero-based index.
@@ -235,17 +251,17 @@ This control is a simple container with scrollbars if the contents happen to ove
 _Some quick terminology: The scrollbar has arrow buttons on either end of it. The moving part between the arrow buttons is called the thumb. The thumb moves along the track._
 
 **Settings**
-* **scrollBarThickness** - Determines the width or height of a scroll bar. Since the bar is controlled by profiles (more on that later) this represents the thickness of the entire scroll bar including any margin, border, and padding. The scrollbar may not render correctly if these three are greater than the thickness. The arrow buttons are always a perfect square based on the thickness and the thumb will be two times the thickness if constant thumb height is used. If a bitmap is used, then this value is overwritten by the width of the vertical track frame. Defaults to 16 pixels.
+* **scrollBarThickness** - Determines the width or height of a scroll bar. Since the bar is controlled by profiles (more on that later) this represents the thickness of the entire scroll bar including any margin, border, and padding. The scrollbar may not render correctly if these three are greater than the thickness. The arrow buttons are always a perfect square based on the thickness and the thumb will be two times the thickness if constant thumb height is used. If a texture is used, then this value is overwritten by the width of the vertical track frame. Defaults to 16 pixels.
 * **showArrowButtons** - If false the arrow buttons will be hidden entirely. Hiding arrow buttons is a common trend in modern applications, but some users prefer to have them available. Defaults to true.
 * **constantThumbHeight** - True if the thumb should be a constant size regardless of scroll area. Thumb will be twice the thickness in this case. If false then the scrollbar will reflect the size of the scroll area.
 * **hScrollBar and vScrollBar** - Determines if these bars are visible. Possible values are alwaysOn, alwaysOff, and dynamic. Dynamic scrollbars will only appear if the contents of the container overflow the content area. If always on and the children fit in the contents, then the bar will appear but will be disabled using the profiles' disabled states. Defaults to alwaysOn.
-* **thumbProfile** - This is the GuiContentProfile that will be applied to the thumb and arrow buttons. This profile is required unless there is a bitmap given.
-* **trackProfile** - This is the GuiContentProfile that will be applied to the track. This profile can be ignored if you prefer an invisible track. It will be ignored if a bitmap is given.
-* **arrowProfile** - This is the GuiContentProfile that will be applied to the arrow buttons. This profile is ignored if the arrow buttons are hidden using showArrowButtons. It is required otherwise, unless a bitmap is used.
-* **bitmap** - If a bitmap is supplied in the main profile, it will be used to render the scrollbar. The provided bitmap must have 39 frames which represent 13 parts of the scrollbar in 3 different states; normal, selected, and disabled. Notice that the highlight state normally used to show that a control has the mouse hovering over it is missing. This might be added at a later point. For now you'll have to use profiles if you want this behavior. The 3 states directly follow each other in the bitmap so for example, the first three frames should be the up arrow in the three states. The 13 parts of the scrollbar are the up arrow, down arrow, vbar top cap, vbar center, vbar bottom cap, vertical track, left arrow, right arrow, hbar left cap, hbar center, hbar right cap, horizontal track, and the corner.
+* **thumbProfile** - This is the GuiContentProfile that will be applied to the thumb and arrow buttons.
+* **trackProfile** - This is the GuiContentProfile that will be applied to the track. This profile can be ignored if you prefer an invisible track.
+* **arrowProfile** - This is the GuiContentProfile that will be applied to the arrow buttons. This profile is ignored if the arrow buttons are hidden using showArrowButtons. It is required otherwise.
 
 **Profile Fields Used**
 The scrollbar has four different profiles! The main profile applies to the body of the control and includes the margin, border, and padding in the normal state. Fonts and other states are ignored. The trackProfile uses the margin, border and padding of the normal and disabled states. The arrowProfile and thumbProfile both use the margin, border, and padding of all four states. Additionally, the arrowProfile uses the font colors of the four states to color the arrows which are drawn within the content of the arrow buttons.
+* **imageAsset and bitmap** - Since each part of the scroll control has its own profile, each of those profiles can choose to use any of the three forms of rendering available. You can feel free to mix and match as you need to create the perfect scrolling experience.
 
 **Methods**
 * **scrollToTop, scrollToBottom, scrollToLeft, scrollToRight, and scrollToPosition** - Allows you to change the position that the content area is scrolled to.
