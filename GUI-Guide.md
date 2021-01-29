@@ -338,3 +338,40 @@ This renders itself as a normal GuiControl. So it can use margins, borders, padd
 
 ## GuiPanelCtrl
 This is a special expand control that creates a child button the size of the collapsible region. The expand control is then built to expand and collapse when the button is clicked. Child controls should be placed below the button. The Profile assigned to a panel will be directly handed to the child button control so the control itself will ignore margins, borders and padding. Otherwise, the GuiPanelCtrl has the same methods and settings as the GuiExpandCtrl.
+
+## GuiSpriteCtrl
+This magic little control can directly load an ImageAsset or AnimationAsset without having to create a whole new profile for each one. As such it excels as an icon or still image in the GUI. Naturally, the ability to play an animation is also useful. It almost completely ignores the usual profile fields, except for the normal fill color, which it uses to change the color of the displayed image or animation. It will render child controls, but again, ignores margin, borders, and padding. The image will be stretched to fill the extent of the control.
+
+**Settings**
+* **Image** - An ImageAssetID that will be used by the control.
+* **Frame** - The zero-based frame that will be used with the ImageAsset.
+* **NameFrame** - The name of the frame to use with the ImageAsset.
+* **Animation** - The AnimationAssetID that will be used by the control.
+
+**Callbacks**
+* **onAnimationEnd** - This is called when a non-looping animation plays. The animation will pause on the last frame and this callback will fire. The AnimationAssetID that just finished playing will be passed to the callback incase you want to play it again.
+
+**Profile Fields Used**
+* **fillColor** - This will be blended with the image or animation. A solid white fillColor will leave the image unchanged.
+
+**Methods**
+* **isStaticFrameProvider()** - Returns true if using a static image and false if using an animation.
+* **isUsingNamedImageFrame()** - Returns true when using a named frame, false when using a numerical index.
+* **setImage(imageAssetID, frame)** - Sets the control image and optionally the frame.
+* **getImage()** - Gets current ImageAssetID.
+* **setImageFrame(frame)** - Sets the frame to use for the control.
+* **getImageFrame()** - Returns the numerical image frame.
+* **setNamedImageFrame(frame)** - Sets the image frame based on the frame name.
+* **getNamedImageFrame()** - Returns the current frame's name.
+* **setAnimation(animationAssetID)** - Sets the animation to the given assetID.
+* **getAnimation()** - Returns the assetID of the current animation.
+* **pauseAnimation(isPaused)** - Pass true to pass the animation and false to unpause it.
+* **stopAnimation()** - Stops the currently playing animation.
+* **setAnimationFrame(frame)** - Sets the current animation frame. This is not the same as the image frame. Frame count starts at zero.
+* **getAnimationFrame()** - Returns the current animation frame. This is not the same as the image frame. Frame count starts at zero.
+* **getAnimationImageFrame()** - Returns the image frame of the currently playing animation.
+* **getAnimationNamedImageFrame()** - Returns the named image frame of the currently playing animation.
+* **getAnimationTime()** - Returns the current animation time.
+* **getIsAnimationFinished()** - Returns true if the current animation has finished.
+* **setAnimationTimeScale(timeScale)** - Sets the time scale which changes the speed of the animation. A time scale of 1 is normal speed.
+* **getAnimationTimeScale()** - Returns the current animation time scale.
