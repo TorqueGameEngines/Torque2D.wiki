@@ -38,7 +38,7 @@ To pull changes from the GarageGames/Torque2D *development* branch into your dev
 ### Creating a new branch for a pull request
 To create a pull request you'll need to create a branch that is an exact copy of the GarageGames/development branch.  Then cherry pick your commits into this new branch before making the pull request.  Here's the steps you'll need (using GarageGames as the upstream).
 
-1. Create a new branch that is a duplicate of GG development branch `git checkout -b YOUR_NEW_BRANCH GarageGames/development`
+1. Create a new branch that is a duplicate of GG development branch `git checkout -b YOUR_NEW_BRANCH TorqueGameEngines/development`
 1. Cherry pick the commit that you want to create the pull request for `git cherry-pick SHA_OR_NAME_OF_COMMIT`. You can do this multiple times for multiple commits.
 1. Push the new branch to your remote fork `git push origin YOUR_NEW_BRANCH:YOUR_NEW_BRANCH`
 1. Switch back to your development branch `git checkout development`
