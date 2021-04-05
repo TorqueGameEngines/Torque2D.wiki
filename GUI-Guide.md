@@ -375,3 +375,32 @@ This magic little control can directly load an ImageAsset or AnimationAsset with
 * **getIsAnimationFinished()** - Returns true if the current animation has finished.
 * **setAnimationTimeScale(timeScale)** - Sets the time scale which changes the speed of the animation. A time scale of 1 is normal speed.
 * **getAnimationTimeScale()** - Returns the current animation time scale.
+
+## GuiWindowCtrl
+This control is a window. It has a title bar that allows the window to be moved and a series of buttons. Most features are optional and can be turned on and off. Child controls are rendered in the content of the window and there is no need to compensate the child's offset for the window's title bar.
+
+**Settings**
+* **CanMove, CanClose, CanMinimize, and CanMaximize** - When true, these allow a control to move (by dragging the title bar), close, minimize and maximize. When false, the respective buttons for these functions will be hidden.
+* **ResizeWidth and ResizeHeight** - When true, these allow the window to be resized in the applicable direction. In order for these to work though, the window content must have pixels on the right and bottom that don't contain children - otherwise the children will interact with the mouse instead of a the window. This is easiest to achieve with a margin/border/padding on the right/bottom of the content area.
+* **ResizeRightWidth and ResizeBottomHeight** - This is the gutter area that will be checked for resizing (if no children are found) along the right and bottom edges of the window. It defaults to 10.
+* **TitleHeight** - This is the height of the title bar area. It default to 20.
+* **ContentProfile** - This is the GuiContentProfile that will be applied to the content area of the window.
+* **CloseButtonProfile** - This is the GuiContentProfile that will be applied to the close button of the window.
+* **MinButtonProfile** - This is the GuiContentProfile that will be applied to the minimize button of the window.
+* **MaxButtonProfile** - This is the GuiContentProfile that will be applied to the maximize button of the window.
+* **LeftRightCursor** - This is the GuiCursor that will be used when resizing horizontally.
+* **UpDownCursor** - This is the GuiCursor that will be used when resizing vertically.
+* **NWSECursor** - This is the GuiCursor that will be used when resizing diagonally.
+
+**Callbacks**
+* **onMove** - This is called when the window completes a move (when the user releases the mouse).
+* **onMinimize** - This is called when the minimize button is clicked on a normal or maximized window.
+* **onMaximize** - This is called when the maximize button is clicked on a normal or miniminzed window.
+* **onRestore** - This is called when a minimized or maximized window is returned to the normal state.
+* **onResize** - This is called when resizing a window has been completed (when the user releases the mouse).
+
+**Profile Fields Used**
+The GuiWindowCtrl renders it's title bar using it standard Profile. It supports all the normal items with a few notable differences. The NA options of border and text will be applied when the window is minimized. The HL options will apply when the title bar is hovered and the SL options will apply when a child control of the window is the current target of key events. The content of the window has it's own profile (the ContentProfile) that controls the window content. The HL and NA states of the content profile will be ignored.
+
+**Methods**
+Although this may be expanded on in the future, there are currently only setter function for the profiles and cursors of the window.
