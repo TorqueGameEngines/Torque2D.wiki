@@ -406,7 +406,7 @@ The GuiWindowCtrl renders it's title bar using it standard Profile. It supports 
 Although this may be expanded on in the future, there are currently only setter function for the profiles and cursors of the window.
 
 ## GuiListBoxCtrl
-This control allows you to create a list with each item in it's own box. The main profile applies to each individual list item instead of to the whole list. Each item can also have a color assigned to it which will add a small color dot to the left of the text. The meaning of this color is up to you. The extent of this control is dynamic. It will extend vertically to fit its items. It's horizontal extent depends on FitParentWidth.
+This control allows you to create a list with each item in its own box. The main profile applies to each individual list item instead of to the whole list. Each item can also have a color assigned to it which will add a small color dot to the left of the text. The meaning of this color is up to you. The extent of this control is dynamic. It will extend vertically to fit its items. It's horizontal extent depends on FitParentWidth.
 
 **Settings**
 * **AllowMultipleSelections** - If true, the user can hold shift or ctrl to select multiple items. Methods that return the selected item will return the first item if multiple items are selected. Defaults to true.
