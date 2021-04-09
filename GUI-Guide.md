@@ -404,3 +404,43 @@ The GuiWindowCtrl renders it's title bar using it standard Profile. It supports 
 
 **Methods**
 Although this may be expanded on in the future, there are currently only setter function for the profiles and cursors of the window.
+
+## GuiListBoxCtrl
+This control allows you to create a list with each item in it's own box. The main profile applies to each individual list item instead of to the whole list. Each item can also have a color assigned to it which will add a small color dot to the left of the text. The meaning of this color is up to you. The extent of this control is dynamic. It will extend vertically to fit its items. It's horizontal extent depends on FitParentWidth.
+
+**Settings**
+* **AllowMultipleSelections** - If true, the user can hold shift or ctrl to select multiple items. Methods that return the selected item will return the first item if multiple items are selected. Defaults to true.
+* **FitParentWidth** - This value changes how the ListBox sets its horizontal extent. If this is true, then the ListBox will match the content area width of its parent. You will likely want the place the control at horizontal position zero if you use this. If false, the horizontal extent will expand or shrink to fit the widest item in the list.
+
+**Callbacks**
+All these callbacks pass the item index and item text as parameters.
+* **onSelect** - Called when an item is selected.
+* **onUnselect** - Called when an item is unselected. Not called when all selected items are cleared.
+* **onClick** - Called when an item is clicked after calling onSelect or onUnselect.
+* **onDoubleClick** - Called instead of onClick when an item is double clicked after calling onSelect or onUnselect.
+* **onTouchDragged** - Called when an item registers a drag event.
+
+**Profile Fields Used**
+The standard profile is used to render each item. The highlight state (HL) is used when an item is hovered. The select state (SL) is used when an item is selected. Finally, the disabled state (NA) is used when the control is not active.
+
+**Methods**
+* **setMultiSelection(isMultiSelect)** - Sets if multi-selction should be on or off.
+* **getMultiSelection()** - Returns true if multi-selection is turn on.
+* **clearItems()** - Removes all items from the ListBox.
+* **clearSelection()** - Unselects all items. Does not call the onUnselected callback.
+* **setSelected(index, [isSelected])** - Selects an item using the index. Optionally allows a bool to select or unselect the item.
+* **getitemCount()** - Returns the number of items.
+* **getSelCount()** - Returns the number of selected items.
+* **getSelectedItem()** - Returns the index of the first selected item or -1 if no items are selected.
+* **getSelectedItems()** - Returns a space-delimited list all selected item indexes or -1 if no items are selected.
+* **findItemText(itemText, caseSensitive)** - Returns a list of item indexes that matches a search string. Optionally allows a case-sensitive search or defaults to a case-insensitive search.
+* **setCurSel(index)** - Selects the item at the given index.
+* **setCurSelRange(start, [stop])** - Selects a range of items starting with the start index and going to the end or a stop index.
+* **addItem(text, [color])** - Adds a new item to the end of the list with the give text. Optionally allows a color dot to be assigned.
+* **setItemColor(index, color)** - Sets the color of the color dot used by an item. Colors, like other Gui colors, should be 3 or 4 space-delimited values of 0 to 255 (r/g/b/a).
+* **clearItemColor(index)** - Removes the color dot from an item.
+* **clearAllColor()** - Removes all color dots from all items.
+* **insertItem(index, text)** - Adds an item at a given index.
+* **deleteItem(index)** - Removes an item at a given index.
+* **getItemText(index)** - Returns the item text at a given index.
+* **setItemText(index)** - Sets the text at a given index.
