@@ -444,3 +444,41 @@ The standard profile is used to render each item. The highlight state (HL) is us
 * **deleteItem(index)** - Removes an item at a given index.
 * **getItemText(index)** - Returns the item text at a given index.
 * **setItemText(index)** - Sets the text at a given index.
+
+## GuiDragAndDropCtrl
+This handy utility control can be moved by the cursor for drag-and-drop behavior. It renders just like a standard GuiControl in the normal state. Much of its power comes from callbacks that allow script to implement custom behavior.
+
+_Please note: In versions of Torque2D before 4.0, this control was named GuiDragAndDropControl. The name was shorten to be consistent with other controls._
+
+**Settings**
+* **DeleteOnMouseUp** - If true, this control will self-destruct when the cursor button is released. This is useful when creating these controls programmatically.
+
+**Callbacks**
+Not all of these callbacks fire on the GuiDragAndDropCtrl itself. In some cases, the callback is fired on the target that the control is dropped on.
+* **onControlDragEnter()** - Called on a potential target control when the drag-and-drop control enters its space.
+* **onControlDragExit()** - Called on a potential target control when the drag-and-drop controls leaves its space.
+* **onControlDragged()** - Called on a potential target control when the drag-and-drop control passes through its space.
+* **onControlDropped()** - Called on a potential target control when a touch up event fire which releases the drag-and-drop control.
+
+**Profile Fields Used**
+Renders like a standard GuiControl. Uses only the normal state (no HL, SL, or NA). In many cases, you will probably use this as a wrapper and use an invisible profile but you could also render it like any other control if you so desire.
+
+**Methods**
+* **startDragging([x], [y])** - Starts dragging the control - essentially simulating a touch down event on the control. Optionally you can include an x and y offset to offset the cursor's position. These will default to (0, 0).
+
+## GuiProgressCtrl
+This controls displays a progress bar. It can smoothly animate from one state to another and it makes creative us of the profile states to display the different parts of the bar.
+
+**Settings**
+* **AnimationTime** - Each time you set the progress of the progress bar, it will smoothly animate to that position. The AnimationTime is the amount of time in milliseconds that it takes to perform this smooth animation. It defaults to 250 or a quarter of a second. You can set this to zero if you want the progress bar to instantly respond.
+
+**Profile Fields Used**
+The control renders the background of the progress bar using the normal state. This includes boarder, padding, and margins. The actual progress bar is rendered using the highlight state (HL) if the progress is incomplete. A complete progress bar is rendered using the selected state (SL). These two states are also used to render any text set to the progress bar. It's a bit unusual, but the FontColorHL and FontColorSL values are used but the normal FontColor is never used. The disabled state is also not used. Like other controls, you can use default rendering, bitmaps or assets to render the contents of the control.
+
+**Methods**
+* **setProgress(progress, time)** - Sets the current progress of the bar as a decimal value between 0 and 1. Optionally allows you to set the animation time.
+* **getProgress()** - Gets the current progress of the bar as a value between 0 and 1. This reflects the actual set progress regardless of the animation.
+* **getDisplayProgress()** - Gets the currently displayed progress. This may be different from the actual progress if the bar is in the middle of an animation.
+* **resetProgress()** - Returns the progress to zero.
+* **setAnimationTime(time)** - Sets the animation time in milliseconds.
+* **getAnimationTime()** - Gets the animation time in milliseconds.
