@@ -413,12 +413,13 @@ This control allows you to create a list with each item in its own box. The main
 * **FitParentWidth** - This value changes how the ListBox sets its horizontal extent. If this is true, then the ListBox will match the content area width of its parent. You will likely want the place the control at horizontal position zero if you use this. If false, the horizontal extent will expand or shrink to fit the widest item in the list.
 
 **Callbacks**
-All these callbacks pass the item index and item text as parameters.
+All these callbacks pass the item index, the item text, and the item ID as parameters.
 * **onSelect** - Called when an item is selected.
 * **onUnselect** - Called when an item is unselected. Not called when all selected items are cleared.
 * **onClick** - Called when an item is clicked after calling onSelect or onUnselect.
 * **onDoubleClick** - Called instead of onClick when an item is double clicked after calling onSelect or onUnselect.
 * **onTouchDragged** - Called when an item registers a drag event.
+* **onDeleteKey** - Called when the list box has key focus and the user presses the delete key.
 
 **Profile Fields Used**
 The standard profile is used to render each item. The highlight state (HL) is used when an item is hovered. The select state (SL) is used when an item is selected. Finally, the disabled state (NA) is used when the control is not active.
@@ -429,6 +430,12 @@ The standard profile is used to render each item. The highlight state (HL) is us
 * **clearItems()** - Removes all items from the ListBox.
 * **clearSelection()** - Unselects all items. Does not call the onUnselected callback.
 * **setSelected(index, [isSelected])** - Selects an item using the index. Optionally allows a bool to select or unselect the item.
+* **setItemID(index, ID)** - Sets the ID of the item at the given index.
+* **getItemID(index)** - Gets the ID of the item at the given index.
+* **findItemID(ID)** - Returns the item index of the first item that has the given ID.
+* **setItemActive(index)** - Activates the item at the given index.
+* **setItemInactive(index)** - Deactivates the item at the given index.
+* **getItemActive(index)** - Returns if an item is active at the given index.
 * **getitemCount()** - Returns the number of items.
 * **getSelCount()** - Returns the number of selected items.
 * **getSelectedItem()** - Returns the index of the first selected item or -1 if no items are selected.
@@ -437,6 +444,7 @@ The standard profile is used to render each item. The highlight state (HL) is us
 * **setCurSel(index)** - Selects the item at the given index.
 * **setCurSelRange(start, [stop])** - Selects a range of items starting with the start index and going to the end or a stop index.
 * **addItem(text, [color])** - Adds a new item to the end of the list with the give text. Optionally allows a color dot to be assigned.
+* **addItemWithID(text, ID)** - Adds a new item to the end of the list with the given text and ID.
 * **setItemColor(index, color)** - Sets the color of the color dot used by an item. Colors, like other Gui colors, should be 3 or 4 space-delimited values of 0 to 255 (r/g/b/a).
 * **clearItemColor(index)** - Removes the color dot from an item.
 * **clearAllColor()** - Removes all color dots from all items.
@@ -444,6 +452,33 @@ The standard profile is used to render each item. The highlight state (HL) is us
 * **deleteItem(index)** - Removes an item at a given index.
 * **getItemText(index)** - Returns the item text at a given index.
 * **setItemText(index)** - Sets the text at a given index.
+* **sortByAText([ascending])** - Sorts the list by the item text. An optional direction can be provided. True is ascending. False is descending.
+* **sortByID([ascending])** - Sorts the list by the item ID. An optional direction can be provided. True is ascending. False is descending.
+
+## GuiDropDownCtrl
+This control is a cross between a button, a list box and a scroll control and it can do many of the same things as all three of those controls. The result is a classic drop down control that shows a list of options when clicked.
+
+_Please note: In versions of Torque2D before 4.0, this control was called a GuiPopUpMenuCtrl. To gain consistency with the GuiListBoxCtrl, many of the console function have changed slightly as well._
+
+**Settings**
+* **All GuiButtonCtrl settings**
+* **MaxHeight** - The max height of the drop down in pixels.
+* **ScrollProfile, ThumbProfile, ArrowProfile, and TrackProfile** - The four profiles used by the scroll bar.
+* **ConstantThumbHeight** - If true, thumbs will not adjust to show how much space is visible.
+* **showArrowButtons** - If true, the scroll bar will include arrow buttons.
+* **ScrollBarThickness** - Thickness of the scrollbar in pixels.
+* **ListBoxProfile** - The profile used by each item in the list box that appears in the drop down.
+
+**Callbacks**
+* **All GuiButtonCtrl callbacks**
+* **All GuiListBoxCtrl callbacks**
+* **onOpen** - Called when the drop down opens.
+* **onClose** - Called after the drop down closes.
+
+**Methods**
+* **All GuiButtonCtrl methods**
+* **All GuiListBoxCtrl methods** - With the exception of the multiselect methods. The drop down can only select one item at a time.
+* **GetText()** - Simply returns the currently selected text.
 
 ## GuiDragAndDropCtrl
 This handy utility control can be moved by the cursor for drag-and-drop behavior. It renders just like a standard GuiControl in the normal state. Much of its power comes from callbacks that allow script to implement custom behavior.
