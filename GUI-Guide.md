@@ -340,19 +340,27 @@ This renders itself as a normal GuiControl. So it can use margins, borders, padd
 This is a special expand control that creates a child button the size of the collapsible region. The expand control is then built to expand and collapse when the button is clicked. Child controls should be placed below the button. The Profile assigned to a panel will be directly handed to the child button control so the control itself will ignore margins, borders and padding. Otherwise, the GuiPanelCtrl has the same methods and settings as the GuiExpandCtrl.
 
 ## GuiSpriteCtrl
-This magic little control can directly load an ImageAsset or AnimationAsset without having to create a whole new profile for each one. As such it excels as an icon or still image in the GUI. Naturally, the ability to play an animation is also useful. It almost completely ignores the usual profile fields, except for the normal fill color, which it uses to change the color of the displayed image or animation. It will render child controls, but again, ignores margin, borders, and padding. The image will be stretched to fill the extent of the control.
+This magic little control can directly load an ImageAsset, AnimationAsset, or Bitmap without having to create a whole new profile for each one. As such it excels as an icon or still image in the GUI. Naturally, the ability to play an animation is also useful. It also renders like a normal control behind the image using the normal state. You can use this to add margin, border, padding and a background color to the image. The image can be set to fill the entire content area or you can give it a size independent of the control. An image smaller than the content area will be positioned by the alignment and vertical alignment of the profile. You can further offset this position to get the image exactly where you want it. The image also has its own blend color. Finally you can control all of these over time with moveTo, growTo, and fadeTo methods. These allow you to animate the image and even take an optional easing function.
 
 **Settings**
 * **Image** - An ImageAssetID that will be used by the control.
 * **Frame** - The zero-based frame that will be used with the ImageAsset.
 * **NameFrame** - The name of the frame to use with the ImageAsset.
 * **Animation** - The AnimationAssetID that will be used by the control.
+* **Bitmap** - The path to the bitmap that will be used by the control. The control will use an asset over a bitmap if both are given.
+* **SingleFrameBitmap** - If true, the bitmap will be used entirely for a single frame. If false, the bitmap will be divided into frames using the color of the top left corner of the image.
+* **TileImage** - If true, the image will be tiled over the entire content area of the control. If false, only one copy of the image will be displayed.
+* **FullSize** - If true, the image will fill the content area of the control.
+* **ConstrainProportions** - If true, the aspect ratio of the image will be fixed. False will allow the image to be stretched.
+* **ImageSize** - The size of the image to display. Note that FullSize will override this size.
+* **PositionOffset** - The image will positioned by the alignment settings in the profile. This will allow you to offset it from its position. However, the image will not leave the bounds of the content area of the control.
+* **ImageColor** - This color will be blended with the image. Solid white will cause the image to appear as normal. Color values should be between 0 and 255.
 
 **Callbacks**
 * **onAnimationEnd** - This is called when a non-looping animation plays. The animation will pause on the last frame and this callback will fire. The AnimationAssetID that just finished playing will be passed to the callback incase you want to play it again.
 
 **Profile Fields Used**
-* **fillColor** - This will be blended with the image or animation. A solid white fillColor will leave the image unchanged.
+The control renders all profile fields in the normal state. The fill color will appear behind the image. Text is not rendered and font colors are not used. Additionally, alignment settings are used to position the image.
 
 **Methods**
 * **isStaticFrameProvider()** - Returns true if using a static image and false if using an animation.
@@ -375,6 +383,23 @@ This magic little control can directly load an ImageAsset or AnimationAsset with
 * **getIsAnimationFinished()** - Returns true if the current animation has finished.
 * **setAnimationTimeScale(timeScale)** - Sets the time scale which changes the speed of the animation. A time scale of 1 is normal speed.
 * **getAnimationTimeScale()** - Returns the current animation time scale.
+* **setPositionOffset(x/y)** - Sets the position offset of the image.
+* **getPositionOffset()** - Gets the position offset of the image.
+* **setImageSize(x/y)** - Sets the size of the image. This will be ignored if FullSize is set to true.
+* **getImageSize()** - Gets the size of the image.
+* **setImageColor(color)** - Sets the blend color of the image. Requires four space-separated values of 0 to 255.
+* **getImageColor()** - Returns the current blend color of the image.
+* **setSingleFrameBitmap(isSingle)** - Sets if the bitmap has just one frame or should be parsed using the color of the top left corner pixel.
+* **getSingleFrameBitmap()** - Returns if the bitmap is a single frame or not.
+* **setTileImage(isTiled)** - Sets if the image should be tiled.
+* **getTileImage()** - Gets if the image should be tiled.
+* **setFullSize(isFullSized)** - Sets if the image should fill all available space.
+* **getFullSize()** - Gets if the image should fill all available space.
+* **setConstrainProportions(isConstrained)** - Sets the image should maintain a fixed aspect ratio.
+* **getConstrainProportions()** - Gets the image should maintain a fixed aspect ratio.
+* **moveTo(x/y, time, [easingFunction])** - Changes the position offset over time with an optional easing function.
+* **growTo(x/y, time, [easingFunction])** - Changes the image size over time with an optional easing function.
+* **fadeTo(r/g/b/a, time, [easingFunction])** - Changes the image color over time with an optional easing function.
 
 ## GuiWindowCtrl
 This control is a window. It has a title bar that allows the window to be moved and a series of buttons. Most features are optional and can be turned on and off. Child controls are rendered in the content of the window and there is no need to compensate the child's offset for the window's title bar.
