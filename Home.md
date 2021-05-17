@@ -48,10 +48,10 @@
 * [Google+ Community Page](https://plus.google.com/u/0/communities/118124517940659501789)
 * [IRC](http://www.wsirc.com/?username=gg_newb_***&server=irc.maxgaming.net%3A6667&channel=%23garagegames&autojoin=false&color=%23FFFFFF&dark=false): irc.maxgaming.net#garagegames
 
-### TorqueScript 
+### TorqueScript
 
 * [TorqueScript Overview](wiki/TorqueScript-Overview)
-* [TorqueScript Reference](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/index.html) (Doxygen)
+* [TorqueScript Reference](http://torquegameengines.github.io/Torque2D/TorqueScriptDocs/html/index.html) (Doxygen)
     * [TorqueScript Syntax](https://github.com/TorqueGameEngines/Torque2D/wiki/TorqueScript-Syntax)
     * [Engine Functions](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/modules.html)
     * [Engine Classes](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/classes.html)

@@ -542,3 +542,46 @@ The control renders the background of the progress bar using the normal state. T
 * **resetProgress()** - Returns the progress to zero.
 * **setAnimationTime(time)** - Sets the animation time in milliseconds.
 * **getAnimationTime()** - Gets the animation time in milliseconds.
+
+## GuiMenuBarCtrl and GuiMenuItemCtrl
+As you might expect, these two controls create a menu bar. The menu bar automatically positions itself in the top of whatever container it is placed in. Menu items are the only children that can be placed in the menu bar and they can be nested to create sub-menus. The menu bar itself takes more profiles than any ctrl mentioned so far but its children, the menu items, don't take a profile at all. This is to keep you from having to place the same profile on each child.
+
+The menu bar comes with a host of features: hot keys, spacers, toggle options, radio options, sub-menus, hidden menus, disabled menus, and keyboard controls. Each of these is described below. In addition, it's possible to have more than one menu bar on the screen. For example, you may want several window controls, each with their own menu bar.
+
+**Settings for GuiMenuBarCtrl**
+* **Profile** - All controls use the profile. In this case, it is applied to the bar itself. Only the normal state is used.
+* **MenuProfile** - Used to display the menu item that appears on the menu bar itself.
+* **MenuItemProfile** - Used to display the menu items that appear inside a menu. It's worth noting that the SL state here mean "Spacing Line".
+* **MenuContentProfile** - Used for the menu that opens when an item on the menu bar is clicked on.
+* **BackgroundProfile** - Render's its normal state over the entire canvas behind the menu when the menu is open. Normally this transparent but you could do something else if you want.
+* **ThumbProfile, ArrowProfile, and TrackProfile** - The three profiles used by the scrollbar. You may notice that the profile used for the content of the scroll bar is missing. This is actually the same as the MenuContentProfile, it just has a different name here. Keep in mind that scrollbars will not appear unless there's not enough space between the menu and the bottom of the screen. Menus, unlike drop downs, will not open in the up direction. They need space below them to open.
+* **ConstantThumbHeight** - If true, thumbs will not adjust to show how much space is visible.
+* **showArrowButtons** - If true, the scroll bar will include arrow buttons.
+* **ScrollBarThickness** - Thickness of the scrollbar in pixels.
+* **Accelerator** - A key or key combination that selects the menu when pressed. On the menu bar, this defaults to Alt, but you can change it to fit your needs.
+
+![GuiMenuCtrl Example](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/GUI_Images/GuiMenuCtrlProfiles.png)
+
+**Settings for GuiMenuItemCtrl**
+* **Text** - The text that appears for the menu item. Setting this to a single dash "-" will cause the item to be a spacer.
+* **Accelerator** - A key or key combination that can be used to activate the command without opening the menu. This will be ignored for top-level menus, sub-menus and spacers. Accelerators should be the modifiers keys (such as alt, ctrl, and shift) separated by dashes "-" followed by a space and the actual hot key. So the classic Copy combination would be "Ctrl C". If you want to add a "shift" it would be written "Ctrl-Shift C". Also, when viewed on a Mac, Ctrl will automatically be converted to Cmd. So "Ctrl-Shift C" would become "Cmd-Shift C".
+* **Toggle** - If true, then this is a toggle menu item instead of a normal menu item.
+* **Radio** - If true, then this is a radio menu item instead of a normal menu item. When pressed, other radio items directly above or below this radio item will be turned off. Use spacer lines to separate different sets of radio buttons.
+* **IsOn** - True if a toggle or radio button should be on initially.
+* **Command** - The Command of an item is called when it is chosen on the menu or when a toggle or radio button is turned on.
+* **AltCommand** - This is called when a toggle or radio button is turned off. You're free to ignore this if you don't need it.
+
+**Callbacks**
+* **onOpen()** - Called on the menu bar when the menu first opens.
+* **onClose()** - Called on the menu bar when the menu closes.
+* **onAction()** - Called on the item when a menu is activated. This is only called if the Command is not set.
+
+**Profile Fields Used**
+* **Profile** - This displays the menu bar itself using the normal state only. You should also turn on canKeyFocus if you want to be able to use the arrow keys to navigate the menus.
+* **MenuProfile** - This is used to display the top level menus that appear on the menu bar. All four states are used.
+* **MenuItemProfile** - This is used to display the items that appear inside a menu. The normal state and hover state work as expected. The SL state stands for "Spacer Line" and is used to create a spacer by render with a content area with no height. The disabled state it shown when a menu item is not active.
+* **MenuContentProfile** - This is used to create a box that holds the menu items when a menu opens. Only the normal state is used.
+* **BackgroundProfile** - Displays its normal state over the entire canvas behind the menu when it's open.
+
+**Methods**
+Its worth noting that the menu items are just plain children of the menu bar. Since they inherit from SimSet (as do all GuiControls), adding a menu or changing their order can be accomplished in the same way as adding an item to a SimSet or changing the order of a SimSet. SimSets have methods like add(), remove() and BringToFront() that can all be used to manipulate your menus. [A full list of SimSet methods can be found here.](https://torquegameengines.github.io/Torque2D/TorqueScriptDocs/html/classSimSet.html)
