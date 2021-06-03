@@ -92,8 +92,6 @@ As stated above, this class is not actually a GuiControl. Instead it holds a han
 * **vAlign** - The vertical alignment of the font. Possible values are top, middle, or bottom.
 * **textOffset** - The offset of the text from the position that it would normally be rendered. This is typically applied after the text's position has been calculated. You should be careful not to move the text outside of the control or it will be clipped.
 
-* **returnTab** - True for certain controls will cause the return key to simulate a tab press.
-* **numbersOnly** - The control should only allow numbers. Mostly useful with text edit controls.
 * **cursorColor** - The color of the blinking text cursor in text edit controls.
 
 * **soundButtonDown** - A sound asset that should be played when a button is pressed down. Obviously, not all controls will use this.
@@ -221,6 +219,55 @@ The radio button inherits from GuiCheckBoxCtrl so the information about that con
 **Methods**
 The radio button inherits from the checkbox and button so it has the same methods.
 
+## GuiTextEditCtrl
+The text edit control in some ways is one of the most important controls available and packs a lot of punch in a small package. It has multiple input modes that can be used to ensure the data is correct. It has a wide array of commands and callbacks that can be used including validation.
+
+_Note: several features in the GuiTextEditCtrl have changed since versions before 4.0. Be sure to check this documentation for changes._
+
+**Settings**
+* **escapeCommand** - If set, this will be executed when the escape button is pressed.
+* **sinkAllKeyEvents** - If true, key events not used by this box will not go to other controls (such as  parent controls). This box will consume all events. Scary.
+* **password** - If true, this will be a password field and will hide its true value from sight.
+* **returnCausesTab** - If true, pressing return causes a tab event to go after.
+* **maxLength** - The number of characters that can be typed in the text box. Must be a value between 1 and 1024.
+* **inputMode** - The type of value that should be entered. Possible input modes are AllText, Number, Decimal, Alpha, and AlphaNumeric.
+
+**Callbacks**
+* **onValidate** - Called on Enter press or loss of focus. Should return true if the contents of the box are valid to continue execution.
+* **onTouchDown(%modifer, %point, %clickCount)** - Called when the mouse or a touch down event fires.
+* **onTouchDragged(%modifer, %point, %clickCount)** - Called when the mouse or a touch dragged event fires.
+* **onTouchUp(%modifer, %point, %clickCount)** - Called when the mouse or a touch up event fires.
+* **onTab(%tabBack)** - Called when a tab event is fired. The variable %tabBack will be true if the shift key is held.
+* **onReturn** - Called when the return key is pressed.
+* **onLoseFirstResponder(%isValid)** - Called when the box loses focus. Passes along the result from the validation callback.
+* **onDenied** - Called when a key press is denied because of the input type.
+
+**Commands**
+There are three code commands that are evaluated at different times. It is worth knowing when each fires.
+* **Command** - This code is called on every key stroke.
+* **AltCommand** - This is called when enter/return is pressed after the validate callback or when the control loses focus.
+* **EscapeCommand** - This is called when the escape key is pressed.
+
+**Profile Fields Used**
+The text edit box renders using the usual settings in the normal state. The HL state's colors are used for highlighted text. The SL state is used when the text edit box has the focus and NA is used when it is inactive. It also uses the cursor color setting for the cursor. And of course, the font, font colors, and alignment settings are used for the text.
+
+**Methods** - In addition to the methods below, the methods getValue() and setValue() can be used to retrieve and set the text.
+* **getText()** - Returns the text in the text edit box.
+* **getCursorPos()** - Returns the current position of the text cursor in the control, where 0 is at the beginning of the line, 1 is after the first letter, and so on.
+* **setCursorPos(%pos)** - Sets the cursor position.
+* **selectAllText()** - Highlights all the text in the box.
+* **validate()** - Calls the validation callback and returns true if the contents are deemed valid.
+* **setReturnCausesTab(%setting)** - Sets the flag for the return key to also cause a tab to the next control.
+* **getReturnCauseesTab()** - Gets if the return causes a tab flag is set.
+* **setSinkAllKeyEvents(%setting)** - Sets the flag for sinking or consuming all key events even if they were not used directly by the text box.
+* **getSinkAllKeyEvents()** - Gets if the sink all key events flag is set.
+* **setIsPassword(%setting)** - Sets if the text box is in password mode.
+* **getIsPassword()** - Returns true if the text box is in password mode.
+* **setMaxLength(%max)** - Sets the maximum number of characters that can be used in the text box. Must be a value between 1 and 1024.
+* **getMaxLength()** - Returns the current max length of the text box.
+* **setInputMode(%mode)** - Sets the current input mode. Doing so will cause characters that are not allowed in the mode to be removed from the box. Possible modes include AllText, Number, Decimal, Alpha, and AlphaNumeric.
+* **getInputMode()** - Returns the current input mode used by the text edit box.
+
 ## GuiTabBookCtrl
 Everybody knows how tabs work! This control adds tabs to the GUI system. The GuiTabBookCtrl is the main control that is responsible for keeping a list of "pages" and rendering tabs for them. Clicking on the tab switches to the page. Easy right? Tabs can be position on the top, bottom, left or right and have a wealth of rendering options.
 
@@ -274,7 +321,7 @@ This control renders just like a normal GuiControl, but its children are automat
 **Settings**
 * **CellSizeX and CellSizeY** - The extent of each child control. Children will be resized to match this given extent. How these values are interpreted depends on CellModeX/Y.
 * **CellSpacingX and CellSpacingY** - The distance between each cell horizontally and vertically. How these values are interpreted depends on CellModeX/Y. Keep in mind that child controls might have margins which may add additional space between them. The space will also not be applied to the edge of the GuiGridCtrl since you can use the control's padding for this.
-* **CellModeX and CellModeY** - The way that cells are sized and spaced. Possible values are absolute, variable, and percent. Absolute values interpret the cells' size and spacing as pixel amounts that will not change. Variable cell sizes will grow or shrink to fill available space but the spacing will be treated like absolute sizes. This is useful when there is a max column or row count given so that the cells can expand to fill the remaining space. Percent allows you to set the cell size and spacing as percentage values. This assumes the whole row or column represents 100%.
+* **CellModeX and CellModeY** - The way that cells are sized and spaced. Possible values are absolute, variable, and percent. Absolute values interpret the cells' size and spacing as pixel amounts that will not change. Variable cell sizes will be treated like minimum pixel values that can expand. This is useful when there is a max column or row count given so that the cells can expand to fill the remaining space. In the direction that the grid expands (determined by the last letter of the Order Mode), variable mode allows a child control to maintain it's own extent in that direction. Percent mode allows you to set the cell size and spacing as percentage values. This assumes the whole row or column represents 100%.
 * **MaxColCount and MaxRowCount** - Limits the number of columns and rows. A value of zero will allow the engine to automatically fit as many columns and rows as possible. Only one of these values will be used depending on the Order Mode.
 * **IsExtentDynamic** - If true, the control will resize itself in one direction, based on the child controls. Defaults to true.
 * **Order Mode** - This is the interesting setting. Order Mode allows you to change the way that the children are displayed. The default is Left to Right, Top to Bottom or LRTB for short. There are actually a full 8 different ways to list the child controls! They are: LRTB, RLTB, TBLR, TBRL, LRBT, RLBT, BTLR, BTRL. If the control can resize itself it will do so in the direction of the last letter.
