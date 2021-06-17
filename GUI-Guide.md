@@ -129,15 +129,109 @@ All controls inherit from the GuiControl. In most cases, the only reason to use 
 The GuiCanvas is a very special control that sits at the root of the GuiControl tree. There is only one canvas: a named variable aptly called "Canvas". This is initiated through createCanvas(). The canvas can then set a GuiControl as its content and show additional GuiControls as dialogs. Details of all the functions available to the canvas can be found in the Doxygen documentation. A simple review of the code shows that the canvas does not use a GuiControlProfile at all. Like other controls, it uses position and extent.
 
 ## SceneWindow
-This is the only GuiControl that doesn't start with "Gui" so you know it's special! As it turns out, the concept of the SceneWindow is extremely important to developing with T2D which is why is already covered in the [Getting Started Guide](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-7-creating-and-using-a-scenewindow). To summarize, the SceneWindow is a GuiControl that renders a Scene to the screen. The various functions of the SceneWindow are covered by the Doxygen documentation.
+This is the only GuiControl that doesn't start with "Gui" so you know it's special! As it turns out, the concept of the SceneWindow is extremely important to developing with T2D which is why it is already covered in the [Getting Started Guide](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-7-creating-and-using-a-scenewindow). To summarize, the SceneWindow is a GuiControl that renders a Scene to the screen.
 
-The SceneWindow uses its profile's font and fontColor to render metrics. The background of the metrics banner uses the fillColor.
+**Settings**
+* **lockMouse** - When true, mouse events will always go to the scene window.
+* **useWindowInputEvents** - If true, the scene window will fire off events like onTouchDown.
+* **useObjectInputEvents** - If true, individual objects in the scene such as sprites will be able to receive events like onTouchDown.
+* **useBackgroundColor** - If true, a solid color will be drawn behind the scene window as a background.
+* **backgroundColor** - A red/green/blue/alpha color to be used as a background. Unlike most colors in the gui system, this uses floating point color values between 0 and 1 much like sprites. Most colors in the gui system use integer colors between 0 and 255.
+* **constantThumbHeight** - If scroll bars are turned on, this will cause the thumbs to be a single size and not grow and shrink based on viewable area. Defaults to false.
+* **scrollBarThickness** - If scroll bars are turned on, this will determine the thickness of the bars in pixels. Defaults to 16 pixels.
+* **showArrowButtons** - If scroll bars are turned on, this will determine if arrow buttons appear at the ends of the track. Defaults to true.
 
+**Callbakcs**
+* **onExtentChanged(%newArea)** - Called when the size of the window in pixels has changed. Normally you should respond to this by adjusting your camera. See note below.
+* **TouchEvents** - All touch events are emitted by the scene window.
+
+**A Note On Camera Ratios**
 The position and extent of the SceneWindow is also important. When the extent of the SceneWindow changes, it will not adjust the camera area covering the scene. If the ratio of width to height for the scene does not match that of the camera then the image will appear stretched. To combat this, you should respond to the onExtentChange() callback and adjust the area of the camera to match the new extent.
 
     MySceneWindow::onExtentChange(%this, %bounds)
 
 The new bounds for the SceneWindow are passed into this callback. This is a space-separated string that contains positionX, positionY, width, and height.
+
+**Profile Fields Used**
+The scene window uses its profile's font and fontColor to render metrics. The background of the metrics banner uses the fillColor.
+
+**Methods**
+Brace yourself. There's a lot!
+* **getWindowExtents()** - Returns the window position and extent as four values.
+* **getScene()** - Returns the scene associated with this window.
+* **setScene(%scene)** - Sets the scene associated with this window.
+* **resetScene()** - Detaches the current scene from the scene window.
+* **setCameraPosition(%position)** - Sets the center of the window to focus on a given world position.
+* **getCameraPosition()** - Returns the world x and y position that is at the center of the camera.
+* **setCameraSize(%width, %height)** - Sets the width and height of the camera in world units. This is the size before zooming is applied.
+* **getcameraSize()** - Returns the width and height of the camera. Zooming is not applied.
+* **setCameraArea(%area)** - Sets the area of the camera using four values: the bottom left x and y and the width and height in world units. This is before applying zooming.
+* **getCameraArea()** - Returns four values: the bottom left x and y and the width and height in world units before zooming is applied.
+* **setCameraZoom(%zoom)** - The zoom should be a value greater than zero. Values between 0 and 1 will zoom out (objects on the scene will appear further away). Values greater than 1 will zoom in (objects will appear closer).
+* **getCameraZoom()** - Returns the current zoom.
+* **setCameraAngle(%angle)** - A value in degrees to rotate the camera. Please note that a rotated camera will not happily coexist with scrollbars since scrollbars ignore rotation.
+* **getCameraAngle()** - Returns the degree of rotation of the camera.
+* **getCameraWorldScale()** - Returns the world scale of the camera as two values: the width scale and height scale.
+* **getCameraRenderPosition()** - This will return the actual rendered position of the camera which will not always be exactly the same as the normal position.
+* **getCameraRenderScale()** - Similar to the world scale, this will return a more accurate value.
+* **setTargetCameraPosition(%x, %y)** - Sets the position that the camera will move when animating.
+* **getTargetCamreaPosition()** - Returns the current target camera position.
+* **setTargetCameraSize(%width, %height)** - Sets the size (before zoom) that the camera will animate to.
+* **getTargetCameraSize()** - Returns the target camera size.
+* **setTargetCameraArea(%area)** - Sets the target camera area that the camera will animate to.
+* **getTargetCameraArea()** - Gets the current target camera area.
+* **setTargetCameraZoom(%zoom)** - Sets the target camera zoom that the camera will animate to.
+* **getTargetCameraZoom()** - Returns the target camera zoom.
+* **setTargetCameraAngle(%angle)** - Sets the target angle in degrees that the camera will animate to.
+* **getTargetCameraAngle()** - Returns the target camera angle in degrees.
+* **setCameraInterpolationTime(%time)** - This sets the default time used to move the camera to its target settings. Time should be provided in floating point seconds. So a value of 1.5 is a second and a half.
+* **setCameraInterpolationMode(%mode)** - This sets the mode used to animate the camera to its target settings. Possible values are Linear and Sigmoid. Linear provides constant change over time while sigmoid provides a smoother start and stop.
+* **startCameraMove([%time])** - The camera will start moving toward its target settings. You can optionally provide a time in seconds if you don't want to use the default.
+* **stopCameraMove()** - The camera will stop moving toward its target settings.
+* **completeCameraMove()** - The camera will jump to its target settings.
+* **undoCameraMove([%time])** - The camera will return to the settings that it had before it most recently moved.
+* **getIsCameraMoving()** - Returns true if the camera is currently moving.
+* **getIsCameraMounted()** - Returns true if the camera is mounted.
+* **startCameraShake(%magnitude, %time)** - Shakes the camera by a magnitude in world units for a time in seconds.
+* **stopCameraShake()** - Ends a camera shake prematurely.
+* **mount(%obj, [%offset], [%force], [%sendToMount], [%mountAngle]) - Mounts the camera to a scene object.
+* **dismount()** - Dismounts the camera.
+* **setViewLimitOn(%left, %bottom, %right, %top)** - Sets the min and max values that the camera can view. View limits are also required if you plan to turn on scrollbars.
+* **setViewLimitOff()** - Turns off the view limit.
+* **clampCameraViewLimit()** - Ensures the view is within the view limits. Nothing will happen if the camera is mounted or moving.
+* **setShowScrollBar(%setting)** - If true and if view limits have been set, scroll bars will appear to scroll the available space. This does not work with mounting or camera rotation, but you can use camera animation and zooming.
+* **setMouseWheelScrolls(%setting)** - If true, and scrollbars are on, the mouse wheel will cause the vertical scroll bar to move up and down. If false, the window will receive the mouse wheel event instead. Holding the shift key will reverse this behavior. Try to be consistent in your game.
+* **setRenderGroups(%groups)** - Sets the groups you want to render.
+* **setRenderLayers(%layers)** - Sets the layers you want to render.
+* **setREnderMasks(%layerMask, %groupMask)** - Sets the layers and groups you want to render. You can learn more about this other tutorials on this site.
+* **getRenderLayerMask()** - Returns the layer mask for rendering.
+* **getRenderGroupMask()** - Returns the group mask for rendering.
+* **setBackgroundColor(%red, %green, %blue, %alpha)** - Sets the background color as floating point values between 0 and 1.
+* **getBackgroundColor()** - Returns the background color.
+* **setUseBackgroundColor(%setting)** - If true, the background color will be drawn behind the scene.
+* **getUseBackgroundColor()** - Returns if the background color is on.
+* **setUseWindowInputEvents(%setting)** - If true, the window will received input events.
+* **getUseWindowInputEvents()** - Returns if the window input events are on.
+* **setUseObjectInputEvents(%setting)** - If true, the objects in the scene will received input events.
+* **getUseObjectInputEvents()** - Returns if object input events are on.
+* **setObjectInputEventGroupFilter(%groupMask)** - Sets a filter for which objects will receive input events by group.
+* **setObjectInputEventLayerFilter(%layerMask)** - Sets a filter for which objects will receive input events by layer.
+* **setObjectInputEventFilter(%groupMask, %layerMask)** - Sets a filter for which objects will receive input events by group and layer.
+* **setObjectInputEventInvisibleFilter(%setting)** - Sets whether invisible objects should be filtered or not.
+* **addInputListener(%object)** - Adds an object as an input listener.
+* **removeInputListener(%object)** - Removes an object as an input listener.
+* **setLockMouse(%setting)** - If true, the mouse events (or touch events) will only be sent to this scene window.
+* **getLockMouse()** - Returns if mouse lock is on or not.
+* **setMousePosition(%x, %y)** - Sets the mouse at the position given.
+* **getMousePosition()** - Returns the position of the mouse.
+* **getWorldPoint(%windowPoint)** - Converts a point in window coordinates into world coordinates.
+* **getWindowPoint(%worldPoint)** - Converts a point in world coordinates into window coordinates.
+* **getCanvasPoint(%worldPoint)** - Converts a world point into a canvas point.
+* **getIsWindowPoint(%worldPoint)** - Returns true if the world point is inside the viewable camera.
+* **setAudioListener(%setting)** - If true, this window will be used in processing audio distance. Only one scene window should have this set to true at a time or crashes may occur.
+* **setThumbProfile(%profile)** - If you turn on scrolling, this sets the GuiControlProfile that will be used for the thumb.
+* **setTrackProfile(%profile)** - If you turn on scrolling, this sets the GuiControlProfile that will be used for the track.
+* **setArrowProfile(%profile)** - If you turn on scrolling, this sets the GuiControlProfile that will be used for the arrow buttons.
 
 ## GuiButtonCtrl
 This is designed to be a button, but functionally it is the same as a basic GuiControl that interacts with the mouse or with touch. This is because the button can also act as a container for children.
