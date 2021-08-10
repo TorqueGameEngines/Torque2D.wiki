@@ -1,32 +1,18 @@
-![Torque Logo](http://static.garagegames.com/static/pg/logokits/Torque-Logo_H.png)
+![Torque2D: Rocket Edition](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Home_images/T2DRocketEdition.png)
 
-**Torque 2D** is an extremely powerful, flexible, and fast open-source engine dedicated to 2D game development.  Used in hundreds of professional games, Torque 2D was developed as a cross platform solution supporting a wide variety of devices on Windows, OS X, Linux, iOS, Android, and web platforms. It includes an OpenGL batched rendering system, Box2D physics, the TorqueScript scripting language, audio, animation, asset management, a team-oriented modular project structure, and much more...  [read more...](http://www.garagegames.com/products/torque-2d)
-
-<table><tr>
-<td>
-<a href="http://www.youtube.com/watch?v=iuMj3ZISc44"><img src="https://raw.github.com/wiki/doodaddy64/Torque2D/Home_images/truckVideo.png"></a>
-</td>
-<td>
-<a href="http://www.youtube.com/watch?v=f7tEsMThYx8"><img src="https://raw.github.com/wiki/doodaddy64/Torque2D/Home_images/liveEdit.png"></a>
-</td>
-<td>
-<a href="http://www.youtube.com/watch?v=aJ7PDygUbyM"><img src="https://raw.github.com/wiki/doodaddy64/Torque2D/Home_images/particles.png"></a>
-</td>
-<td>
-<a href="http://www.youtube.com/watch?v=yOMqokOGGs8"><img src="https://raw.github.com/wiki/doodaddy64/Torque2D/Home_images/bouyancy.png"></a>
-</td>
-</tr></table>
+**Torque2D** is an extremely powerful, flexible, and fast open-source engine dedicated to 2D game development.  Used in hundreds of professional games, Torque2D was developed as a cross platform solution supporting a wide variety of devices on Windows, OS X, Linux, iOS, Android, and web platforms. It includes an OpenGL batched rendering system, Box2D physics, the TorqueScript scripting language, audio, animation, asset management, a team-oriented modular project structure, and much more...  [read more...](https://torque3d.org/torque2d/)
 
 ### Downloads
 * [Source](https://github.com/TorqueGameEngines/Torque2D)
 * [Binaries](https://github.com/TorqueGameEngines/Torque2D/releases) for Windows and Mac OSX
 
 ### Tutorials
+We are between versions 3.5 and 4.0 and some of these tutorials may have become outdated.
 
 * Getting Started with T2D
  * [Cloning the repository & working with Git](wiki/Cloning-the-repo-and-working-with-Git)
  * [Getting Started Guide](wiki/Getting-Started-Guide)
-* GUI
+* GUI - The Gui System in particlar has changed significantly with 4.0. Please see the [Gui Guide](wiki/Gui-Guide) for an updated explanation of how to use the Gui. We will leave these tutorial here for  now incase you find them helpful.
  * [Intro to the GUI: Part 1](wiki/Intro-to-the-GUI:-Part-1)
  * [Intro to the GUI: Part 2](wiki/Intro-to-the-GUI:-Part-2)
 * Basic Game Scripting
@@ -35,7 +21,7 @@
  * [Fill Battle Tutorial](wiki/Fill-Battle-Tutorial)
 * Networking
  * [Checkers Tutorial](wiki/Network-Tutorial)
-* Platform Development
+* Platform Development - These are also significantly outdated. Please proceed with caution.
  * [Android Development Guide](wiki/Android-Development-Guide)
  * [Linux Development Guide](wiki/Linux-Development-Guide)
  * [Web Deployment Guide](wiki/Web-Deployment-Guide)
@@ -43,21 +29,17 @@
 
 ### Community
 
-* [Beginner Forum](http://www.garagegames.com/community/forums/84)
-* [Professional Forum](http://www.garagegames.com/community/forums/85)
-* [Google+ Community Page](https://plus.google.com/u/0/communities/118124517940659501789)
-* [IRC](http://www.wsirc.com/?username=gg_newb_***&server=irc.maxgaming.net%3A6667&channel=%23garagegames&autojoin=false&color=%23FFFFFF&dark=false): irc.maxgaming.net#garagegames
+* [Torque Game Engines Forums](https://torque3d.org/forums/forum/26-general/)
+* [Torque Discord Channel](https://discord.com/invite/qdAZxT4)
 
 ### TorqueScript
 
 * [TorqueScript Overview](wiki/TorqueScript-Overview)
-* [TorqueScript Reference](http://torquegameengines.github.io/Torque2D/TorqueScriptDocs/html/index.html) (Doxygen)
-    * [TorqueScript Syntax](https://github.com/TorqueGameEngines/Torque2D/wiki/TorqueScript-Syntax)
-    * [Engine Functions](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/modules.html)
-    * [Engine Classes](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/classes.html)
+* [TorqueScript Syntax](https://github.com/TorqueGameEngines/Torque2D/wiki/TorqueScript-Syntax)
 
 ### Torque 2D Engine References
 
+* [Doxygen Engine Documentation](http://torquegameengines.github.io/Torque2D/TorqueScriptDocs/html/index.html)
 * [Animation](wiki/Animation-Guide)
 * [Asset Manager](wiki/Asset-Manager-Guide)
     * [All Assets](wiki/AssetBase-Guide)
@@ -93,5 +75,4 @@
 * [Contributing](wiki/Contributing)
 * [Pull Requests and Coding Standards](wiki/Pull-Requests-Coding-Standards)
 * [Steering Committee Charter](wiki/Steering-Committee-Charter)
-* [GarageGames Homepage](http://www.garagegames.com/)
-* [GarageGames Professional Services](http://services.garagegames.com/)
+* [Torque2D Homepage](https://torque3d.org/torque2d/)

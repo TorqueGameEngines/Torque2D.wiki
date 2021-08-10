@@ -4,6 +4,8 @@ All assets are known engine types that allow instances to be created at runtime.
 
 The SkeletonAsset directs the engine to specific files that are exported from skeletal animation programs. Currently the only program supported is Spine. For a SkeletonAsset to be valid, it must reference two exported files from Spine.
 
+_Please note that using Spine requires a valid Spine license. Because of this, Spine support has been moved to a separate branch named masterspine. You will have to use that code to use Spine._
+
 A SkeletonAsset is used in the engine through a "[SkeletonObject](SkeletonObject-Guide)".
 
 

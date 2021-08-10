@@ -1,7 +1,7 @@
 # Introduction
 The GUI system in T2D allows you build dialogs with controls to handle things like menus and in-game option screens. The system has been handed down from T3D and remains very similar to its roots. However, there are a few differences to using the GUI system in T2D. Most notably, it's easy to build your own user interfaces out of sprites. Doing so has some advantages, but a basic knowledge of the GUI system is still necessary to setting up a SceneWindow.  Because this topic is so expansive, we will start with an overview of how the GUI system works and them move on to the details of each control and how it can be used.
 
-_Please note: This guide is a work in progress. The GUI system is large and documenting it will take us some time. Please be patient. Also, this documentation applies to the latest version of the engine, currently in the development branch._
+_Please note: This documentation applies to version 4.0 and onward. Much of this information will not apply to previous versions of the engine._
 
 # Overview
 

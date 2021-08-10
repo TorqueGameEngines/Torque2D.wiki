@@ -4,6 +4,8 @@ All scene objects are known engine types that allow instances to be created at r
 
 A SkeletonObject uses the data from a [SkeletonAsset](SkeletonAsset-Guide), which in turn comes from a special skeletal animation program. Skeletal animation is a technique in which a character is represented in two parts: a surface representation used to draw the character (often called a skin) and a hierarchical set of interconnected bones (i.e. the skeleton) used to animate the skin.
 
+_Please note that SkeletonAssets are currently powered by Spine which requires a valid Spine license. Because of this, Spine support has been moved to a separate branch named masterspine. You will have to use that code to use Spine._
+
 ## TorqueScript Bindings
 
 * [SkeletonObject](https://github.com/TorqueGameEngines/Torque2D/blob/development/engine/source/2d/sceneobject/SkeletonObject_ScriptBinding.h)
