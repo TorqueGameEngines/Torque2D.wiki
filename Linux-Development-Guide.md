@@ -1,31 +1,47 @@
-### Introduction
+## Introduction
 
-This guide will show you the steps to setup your computer for Linux development. This information may slightly change during the development branch testing phase but this documentation is for people who want to start familiarizing themselves with the Linux platform early. The official release of Linux platform support will come with the master branch push of Torque 2D 3.0.
+This guide will show you how to build Torque2D on Linux. We offer a number of configurations in different directories. You'll need to run commands from one of the subsections below in one of these directories.
 
-### 32-bit Building
+|Configuration|Directory|
+|---|---|
+|Intel/x86 32-bit Linux|`engine/compilers/Make-32bit/`|
+|Intel/x64 64-bit Linux|`engine/compilers/Make-64bit/`|
 
-While 64-bit support in Torque 2D is available on several platforms, the Linux platform code has not been updated to enable 64-bit yet.
+We suggest using the Docker build option for simplicity. It requires the fewest changes to your computer's configuration, and is the most repeatable.
+### How to Build in Docker
+There are many different Linux distributions, and Linux developers are extremely opinionated about them. We test our builds on Ubuntu 20.04 which is a release supported through 2030. Whether you use Ubuntu or not on your personal Linux computer, we provide support for building in the supported Ubuntu environment on any Linux distribution that can use Docker. You can find instructions for setting up Docker in [the official Docker documentation](https://docs.docker.com/engine/install/), or in your distribution's documentation.
 
-If you run a 64-bit machine, you'll want to setup a build environment for building Torque 2D as a 32-bit program. A preferred method is to setup a chroot for this purpose and manage and access it easily.
+In addition to Docker, you'll need `make`, which is fairly universally available across distributions.
 
-For Debian-based users, here's a slightly old article about doing this here: http://help.ubuntu.com/community/DebootstrapChroot. Replace 'hardy' references with 'saucy' if you use Ubuntu, otherwise you can get this same information for Debian as well. Other distros can try something similar, or a bit more complex way is to setup something like VirtualBox, however that is more painful when you just want your chroot to be able to access the files in your home folder directly and easily.
+Once you have both installed, it should be as straightforward to build as changing to the working directory for the appropriate configuration, then running:
+```
+make
+```
 
-### How to Build
+If successful, the build system should deposit both a debug and a release binary in the root of the repository.
 
-First, you'll need the libraries below (if you're using a chroot like I explained above, make sure you are logged in as the root user in your chroot when installing the necessary packages).
+You will still need to install `libsdl`, `libxft`, and `libopenal` on the machine you intend to run the binary you're building on.
 
-1. build-essential
-2. libsdl-dev
-3. libxft-dev
-4. libopenal-dev
-5. nasm
+### How to Build x86 or x64 Outside of Docker
 
-Then, in a 32 bit environment, change directories to `engine/compilers/Make` and for a debug build run:
+First, you'll need the packages below. Their names may be different from distribution to distribution, these are the names of the relevant packages in Ubuntu.
+1. `build-essential`
+2. `libsdl-dev`
+3. `libxft-dev`
+4. `libopenal-dev`
+5. `nasm`
 
-    make -f Torque2D.makefile debug
+The `Dockerfile` in the appropriate build directory is a fairly procedural accounting of the steps needed to configure a machine to build for that configuration. If you're struggling, be sure to consult this file to see how the "official" build is set up.
 
+Then change to the appropriate working directory (listed in the table in the Introduction) and for a debug build run:
+```
+make debug
+```
 If you wish to compile a release build run:
+```
+make release
+```
 
-    make -f Torque2D.makefile release
+The build system, if successful, will deposit the appropriate binaries in the root of the repository.
 
-After you've compiled the 32-bit binary, you should be able to run it in a 64-bit environment.
+`make` will run single-threaded by default. You can suggest that it should take more processor cores to speed up the build by adding the `-j` argument. For instance, `make -j release` will run much faster than `make release`.
