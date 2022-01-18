@@ -67,7 +67,7 @@ Both of these properties take a string of code that will be evaluated at certain
 The Accelerator Key gives you an easy way to set a key that will activate the control. What that means exactly depends on the control. A button control for example will simulate a click. If another control absorbs a key press nothing will happen. This basically give you an easy way to build hot keys into your GUIs.
 
 ## GuiControlProfile
-As stated above, this class is not actually a GuiControl. Instead it holds a handful of common values that each control uses to render itself. Here is a list of all of those properties. Most controls won't use all of these properties and you'll want to go the section for the control in question to see exactly which properties should be set for a control.
+As stated above, this class is not actually a GuiControl. Instead it holds a handful of common values that each control uses to render itself. Here is a list of all of those properties. Most controls won't use all of these properties and you'll want to go the section for the control in question to see exactly which properties should be set for a control. Every control must have a profile. If no profile is provided the engine will search for a named profile of the form [GuiControlName - "Ctrl"]Profile. For example, for the GuiTextEditCtrl it will look for GuiTextEditProfile as a default profile if one is not provided. If it can't find a profile it will fall back to a named profile of GuiDefaultProfile. It is wise to have default profiles defined.
 
 * **tab** - True if the tab key can be used to access the control.
 * **canKeyFocus** - True if the control can be given keyboard focus.
@@ -78,6 +78,7 @@ As stated above, this class is not actually a GuiControl. Instead it holds a han
 * **fillColorHL** - The HL stands for HighLight. This color is typically used when a control is hovered over. There are variations for font colors and borders that match this as well.
 * **fillColorSL** - The SL stands for Selected. Use of this color is control specific.
 * **fillColorNA** - The NA stands for Not Active. This color is used for disabled controls.
+* **fillColorTextSL** - Used as the background color of selected text.
 
 * **borderDefault** - A GuiBorderProfile that is used for all four borders of a control. This can be overridden with more specific settings. See the next section for more details on a GuiBorderProfile.
 * **borderLeft, borderRight, borderTop, and borderBottom** - Profiles that can be used to override the borderDefault setting for a specific edge.
@@ -87,6 +88,7 @@ As stated above, this class is not actually a GuiControl. Instead it holds a han
 * **fontColor** - The color of the font.
 * **fontColorHL, fontColorSL, and fontColorNA** - The variant font colors for HighLight, Selected, and Not Active.
 * **fontColorLink and fontColorLinkHL** - As the name suggests, some controls use this to render links and HighLighted links.
+* **fontColorTextSL** - The color of the text when it is selected. This color should contrast with fillColorTextSL.
 * **fontCharset** - Possible values are: ANSI, SYMBOL, SHIFTJIS, HANGEUL, GB2312, CHINESEBIG5, OEM, JOHAB, HEBREW, ARABIC, GREEK, TURKISH, VIETNAMESE, THAI, EASTEUROPE, RUSSIAN, MAC, and BALTIC.
 * **align** - Handles how the font is aligned. Possible values are left, right, or center.
 * **vAlign** - The vertical alignment of the font. Possible values are top, middle, or bottom.
@@ -325,6 +327,7 @@ _Note: several features in the GuiTextEditCtrl have changed since versions befor
 * **returnCausesTab** - If true, pressing return causes a tab event to go after.
 * **maxLength** - The number of characters that can be typed in the text box. Must be a value between 1 and 1024.
 * **inputMode** - The type of value that should be entered. Possible input modes are AllText, Number, Decimal, Alpha, and AlphaNumeric.
+* **textWrap** - When text wrap is turned on, the text box because a multi-line text box. You should note that this has replaced the GuiMLTextEditCtrl from previous versions.
 
 **Callbacks**
 * **onValidate** - Called on Enter press or loss of focus. Should return true if the contents of the box are valid to continue execution.
@@ -334,7 +337,7 @@ _Note: several features in the GuiTextEditCtrl have changed since versions befor
 * **onTab(%tabBack)** - Called when a tab event is fired. The variable %tabBack will be true if the shift key is held.
 * **onReturn** - Called when the return key is pressed.
 * **onLoseFirstResponder(%isValid)** - Called when the box loses focus. Passes along the result from the validation callback.
-* **onDenied** - Called when a key press is denied because of the input type.
+* **onDenied** - Called when a key press is denied because of the input type. Consider playing a sound or giving the user some other feedback that the input was rejected.
 
 **Commands**
 There are three code commands that are evaluated at different times. It is worth knowing when each fires.
@@ -343,7 +346,7 @@ There are three code commands that are evaluated at different times. It is worth
 * **EscapeCommand** - This is called when the escape key is pressed.
 
 **Profile Fields Used**
-The text edit box renders using the usual settings in the normal state. The HL state's colors are used for highlighted text. The SL state is used when the text edit box has the focus and NA is used when it is inactive. It also uses the cursor color setting for the cursor. And of course, the font, font colors, and alignment settings are used for the text.
+The text edit box renders using the usual settings in the normal state. The HL state is used when the box is hovered. The SL state is used when the text edit box has the focus and NA is used when it is inactive. The fillColorTextSL and fontColorTextSL are used together when text is selected. It also uses the cursor color setting for the cursor. And of course, the font, font colors, and alignment settings are used for the text.
 
 **Methods** - In addition to the methods below, the methods getValue() and setValue() can be used to retrieve and set the text.
 * **getText()** - Returns the text in the text edit box.
@@ -352,7 +355,7 @@ The text edit box renders using the usual settings in the normal state. The HL s
 * **selectAllText()** - Highlights all the text in the box.
 * **validate()** - Calls the validation callback and returns true if the contents are deemed valid.
 * **setReturnCausesTab(%setting)** - Sets the flag for the return key to also cause a tab to the next control.
-* **getReturnCauseesTab()** - Gets if the return causes a tab flag is set.
+* **getReturnCausesTab()** - Gets if the return causes a tab flag is set.
 * **setSinkAllKeyEvents(%setting)** - Sets the flag for sinking or consuming all key events even if they were not used directly by the text box.
 * **getSinkAllKeyEvents()** - Gets if the sink all key events flag is set.
 * **setIsPassword(%setting)** - Sets if the text box is in password mode.
@@ -668,7 +671,7 @@ Renders like a standard GuiControl. Uses only the normal state (no HL, SL, or NA
 * **startDragging([x], [y])** - Starts dragging the control - essentially simulating a touch down event on the control. Optionally you can include an x and y offset to offset the cursor's position. These will default to (0, 0).
 
 ## GuiProgressCtrl
-This controls displays a progress bar. It can smoothly animate from one state to another and it makes creative us of the profile states to display the different parts of the bar.
+This controls displays a progress bar. It can smoothly animate from one state to another and it makes creative use of the profile states to display the different parts of the bar.
 
 **Settings**
 * **AnimationTime** - Each time you set the progress of the progress bar, it will smoothly animate to that position. The AnimationTime is the amount of time in milliseconds that it takes to perform this smooth animation. It defaults to 250 or a quarter of a second. You can set this to zero if you want the progress bar to instantly respond.
