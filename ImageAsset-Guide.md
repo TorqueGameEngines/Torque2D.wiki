@@ -62,7 +62,7 @@ Here's an example of the most basic form of an ImageAsset where only the mandato
 ```xml
 <ImageAsset
     AssetName="Gems"
-    ImageFile="Gems.png"	
+    ImageFile="Gems.png"
 />
 ```
 This would produce an asset known as "Gems" and produce a single texture from the image "Gems.png" which it expects to be located alongside where the XML ImageAsset file is.  There is no need to make the asset name match the image name but it can make keeping the relevant files together on disk easier with an alphabetic file sort.
@@ -79,7 +79,7 @@ You can refer to sub-folders here but using a format like:
 ```xml
 <ImageAsset
     AssetName="Gems"
-    ImageFile="artwork/Gems.png"	
+    ImageFile="artwork/Gems.png"
 />
 ```
 Do not use the "." to indicate the current folder as this is already implicitly assumed.  You can however use ".." to indicate a parent folder but it is highly discouraged to store artwork in parent folders.
@@ -88,7 +88,7 @@ When a valid image file is found, this is used when the asset is eventually requ
 
 For the image to be uploaded as a texture however it must be a power-of-two in size but Torque 2D will internally re-size it if this is not the case so that it can be uploaded.  Torque 2D will not modifie the image on the disk, it does this in-memory prior to uploading as a texture so the change is completely volatile.  It also has to do this whenever the asset is loaded from disk and so whilst the process is very fast, it does waste a little time but more importantly is wasted memory on the graphics card.  It also only adds extra space to the right and bottom of the image, it does not rescale or change the image in any way so this change is completely transparent but is done purely for the benefit of the graphics card.
 
-If you turn-on the "metrics" on your SceneWindow i.e. something like 'SandboxScene.setDebugOn("metrics")' and look at the category "Textures", you'll see several entries that show you metrics like how many textures are resident on the graphics card, their total estimated size in bytes, how much main memory is used with images loaded into (ImageAsset releases its bitmaps so no need to worry about that) and finally how much waste their is on textures resident on the graphics card.  Texture waste is the "space" that was created to resize the original image into a texture that was is a power-of-two in size.  If your image was already a power-of-two in size then it will produce no waste so that's the optimal case.
+If you turn-on the "metrics" on your SceneWindow i.e. something like 'SandboxScene.setDebugOn("metrics")' and look at the category "Textures", you'll see several entries that show you metrics like how many textures are resident on the graphics card, their total estimated size in bytes, how much main memory is used with images loaded into (ImageAsset releases its bitmaps so no need to worry about that) and finally how much waste there is on textures resident on the graphics card.  Texture waste is the "space" that was created to resize the original image into a texture that was is a power-of-two in size.  If your image was already a power-of-two in size then it will produce no waste so that's the optimal case.
 
 Torque 2D does not perform any packing of textures like legacy Torque 2D.  This was a major cause of performance and memory issues in that product, especially on lower-end devices.  All those problems have been removed.  Texture packing and ensuring that the images loaded are now in the hands of artists and other content pipeline products.
 
@@ -262,7 +262,7 @@ The ImageAsset has an internal list of frames.  It's this internal list that you
 %asset.addExplicitCell( 10, 0, 30, 15, "circle" );
 %asset.addExplicitCell( 40, 60, 23, 10, "triangle" );
 
-// Save it as an asset definition to be used by the asset system. 
+// Save it as an asset definition to be used by the asset system.
 TamlWrite( %asset, "stuff.asset.taml" );
 ```
 The "addExplicitCell" call (as can be seen in the documentation) takes the following arguments:

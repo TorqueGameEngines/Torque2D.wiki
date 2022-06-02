@@ -54,11 +54,14 @@ As the name suggests, true will cause the control to be rendered. False will cau
 ### TooltipProfile, HoverTime, TooltipWidth, and Tooltip
 Every control can have a tool tip. These four fields control how that tip works. The HoverTime determines how long the cursor should "hover" over a control before the tip appears (1000 = 1 second) and the width is used to determine how wide the tip is in pixels. The field Tooltip is the actual text of the tip. The TooltipProfile is another GuiControlProfile that is used to determine the look of the tip. If this is not set it will fall back to the profile for the control. It uses the profile's font, fontSize, fillColor, fontColor, and border settings.
 
+### Text and TextID
+The text of a control can appear in different places depending on the control. For example, the button control will place the text on the button. The plain GuiControl can render text now, both single line and wrapped. The textID finds the text in the localization system and sets the text. You should only need one of these. Not all controls render their text.
+
+### TextWrap and TextExtend
+These two flags impact the way text is rendered and are most useful when you want to display text in a plain GuiControl. When TextWrap is set to true, the text in a control (not every control) will wrap to the another line when it exceeds the horizontal space for text. You probably don't really need it explained. TextExtend causes a GuiControl to increase its extent dynamically to fit its text. The GuiControl will shrink too, so use MinExtent to prevent this if you want. This is most useful inside of a GuiChainCtrl which repositions children based on their extent.
+
 ## Less Common Properties
 There are some properties that are inherited from the GuiControl but aren't always used. These properties are more specific in their function.
-
-### Text and TextID
-The text of a control can appear in different places depending on the control. For example, the button control will place the text on the button. The textID finds the text in the localization system and sets the text. You should only need one of these. Not all controls render their text.
 
 ### Command and AltCommand
 Both of these properties take a string of code that will be evaluated at certain points. For example, the GuiButtonCtrl calls the command when it is clicked. Most controls don't use both command and altCommand. Generally, the command is code that is called during the use of the control, whereas altCommand is called when the control is done being used. But there are no hard rules here! Just two commands that each control can use as they see fit. See the detailed section below for each control to see which command you should set.
@@ -66,13 +69,15 @@ Both of these properties take a string of code that will be evaluated at certain
 ### Accelerator
 The Accelerator Key gives you an easy way to set a key that will activate the control. What that means exactly depends on the control. A button control for example will simulate a click. If another control absorbs a key press nothing will happen. This basically give you an easy way to build hot keys into your GUIs.
 
+### UseInput
+This powerful field can prevent a control and all of its children from receiving any input. When input occurs, say for example a mouse click, the engine first checks to see if any control is in focus (referred to as the first responder). If no control is in focus, the engine then looks down through the tree of GuiControls until it reaches a control with no children - or at least no children with the clicked point inside of them. The engine then passes the event to this inner-most control. The control can then consume the event or let the event "bubble up" to its parent. If UseInput is set to false, it removes the control and it's children from this process. Normally you will not need to change this.
+
 ## GuiControlProfile
 As stated above, this class is not actually a GuiControl. Instead it holds a handful of common values that each control uses to render itself. Here is a list of all of those properties. Most controls won't use all of these properties and you'll want to go the section for the control in question to see exactly which properties should be set for a control. Every control must have a profile. If no profile is provided the engine will search for a named profile of the form [GuiControlName - "Ctrl"]Profile. For example, for the GuiTextEditCtrl it will look for GuiTextEditProfile as a default profile if one is not provided. If it can't find a profile it will fall back to a named profile of GuiDefaultProfile. It is wise to have default profiles defined.
 
 * **tab** - True if the tab key can be used to access the control.
 * **canKeyFocus** - True if the control can be given keyboard focus.
 * **mouseOverSelected** - True if a control becomes "selected" when the mouse is over it.
-* **useInput** - True means that it will consume events and pass them on to any children that also useInput. False means that it will ignore events, preventing them from reaching its children and allowing the parent to consume them instead.
 
 * **fillColor** - Normally this is used for the background of the control.
 * **fillColorHL** - The HL stands for HighLight. This color is typically used when a control is hovered over. There are variations for font colors and borders that match this as well.
@@ -108,6 +113,9 @@ There are three ways to render a control: assets, bitmaps, and default rendering
 
 As you can see, each section is divided by a red line. The dividing color is determined by the top left pixel. The corner images will not be stretched. The other images will be stretched to fit the size of the button. If you want the control to use default rendering then don't set this entirely. Setting it to an empty string will result in an error.
 
+### Overriding the Profiles
+There are a handful of times when you can override the profile directly in the control. These are generally connected to the text. First, you can set the align and vAlign properties directly on the control to override text positioning. Next, you can adjust the font size with the FontSizeAdjust value. This setting is multipled by the fontSize on the profile to get the actual font size. So if the profile has a font size of 12, you could set the FontSizeAdjust to 0.75 and the control would display with a font size of 9 (because 12 * 0.75 = 9). Last, you can directly override the font color of the profile. Simply add the FontColor to the control and then turn on the OverrideFontColor flag. You can revert to using the profile's color by turning the flag back off.
+
 ## GuiBorderProfile
 These profiles can be assigned to a GuiControlProfile either as a default border profile that covers all sides, or as a profile that covers a specific side. This allows you to control the look of each side separately from the others. This also has variations for the different control states, allowing you to customize the way each control looks. The spacing used for borders mimics that of the CSS Box Model with margin on the outside, then borders, then padding and finally content.
 * **margin, marginHL, marginSL, and marginNA** - An integer state the size of the margin with state variations. The area of the visible control will be decreased by the size of the margin. Although nothing is rendered to the margin, it is still part of the control. So a button rendered with a margin of 10 will have an area 10 pixels deep around it that can still be clicked as part of the button. Because of this, you should use small margins for effect and use position and extent if you want to shrink and relocate the control.
@@ -123,7 +131,7 @@ Occasionally in this guide, the content or inner rect of a control will be refer
 Up to this point, we've covered in a general way how the Gui system works. This section will take an in depth look at each control. These are grouped with similar controls together. The most important controls come first.
 
 ## GuiControl
-All controls inherit from the GuiControl. In most cases, the only reason to use the GuiControl directly is as a container to hold other controls or to display single lines of text. The GuiControl renders using the standard fillColor and border settings. If you add text to the GuiControl then it will be rendered in the content section of the control. Here is an example of a plain GuiControl rendered over the Truck Toy.
+All controls inherit from the GuiControl. In most cases, the only reason to use the GuiControl directly is as a container to hold other controls or to display text. The GuiControl renders using the standard fillColor and border settings. If you add text to the GuiControl then it will be rendered in the content section of the control. Here is an example of a plain GuiControl rendered over the Truck Toy.
 
 ![GuiControl Example](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/GUI_Images/GuiControl.png)
 
@@ -342,7 +350,8 @@ _Note: several features in the GuiTextEditCtrl have changed since versions befor
 **Commands**
 There are three code commands that are evaluated at different times. It is worth knowing when each fires.
 * **Command** - This code is called on every key stroke.
-* **AltCommand** - This is called when enter/return is pressed after the validate callback or when the control loses focus.
+* **AltCommand** - This is called when the control loses focus.
+* **ReturnCommand** - This is called when enter/return is pressed after the validate callback.
 * **EscapeCommand** - This is called when the escape key is pressed.
 
 **Profile Fields Used**
