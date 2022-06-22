@@ -1,4 +1,4 @@
-_Easing is only available in version 4.0 which is currently only available in the development branch._
+_Easing is available starting in 4.0._
 
 # Introduction
 Easing functions take a linear progression and change it to a non-linear one. This allows animations or changes in color to appear smooth by slowing as they approach their target value. Easing is (or will be) available for any number of changes that could happen throughout the engine. Easing functions can also be accessed by you directly to make a smooth custom animation of some kind. Easing can be used in any case where a value is changing to another value. For example, an object moving from one point to another, a sound changing volume over time, or even tiles that are gradually more blue as they are closer to a blue light. In every case the names of the easing functions are the same.
