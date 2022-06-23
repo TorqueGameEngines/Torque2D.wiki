@@ -227,7 +227,7 @@ This is by far the most powerful and flexible method as it lends itself well to 
 
 By default, explicit mode is "false".  Setting it to "true" however is only an indication of explicit mode, you still need to specify the frames themselves.
 
-There are two ways to discuss how this is one and both are covered now.
+There are two ways to discuss how this is done and both are covered now.
 
 ## ImageAsset API
 
@@ -304,7 +304,7 @@ Here's an example of the ImageAsset TAML XML format using the same example above
         <Cell Offset="10 0" Width="30" Height="15" RegionName="circle"/>
         <Cell Offset="40 60" Width="23" Height="10" RegionName="triangle"/>
     </ImageAsset.Cells>
-/>
+</ImageAsset>
 ```
 
 As you can see, the ImageAsset uses a custom property of "Cells" (this is TAML custom formatting) which contains an unlimited number of "Cell" XML elements where each relates to an individual cell (frame).
