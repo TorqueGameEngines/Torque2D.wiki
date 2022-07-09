@@ -508,9 +508,10 @@ This magic little control can directly load an ImageAsset, AnimationAsset, or Bi
 * **SingleFrameBitmap** - If true, the bitmap will be used entirely for a single frame. If false, the bitmap will be divided into frames using the color of the top left corner of the image.
 * **TileImage** - If true, the image will be tiled over the entire content area of the control. If false, only one copy of the image will be displayed.
 * **FullSize** - If true, the image will fill the content area of the control.
+* **ClampImage** - If true, the image will be forced to stay inside the content area of the control. If false, the image can overflow the content area, although it will still be cut off outside of the content area. This defaults to true.
 * **ConstrainProportions** - If true, the aspect ratio of the image will be fixed. False will allow the image to be stretched.
 * **ImageSize** - The size of the image to display. Note that FullSize will override this size.
-* **PositionOffset** - The image will positioned by the alignment settings in the profile. This will allow you to offset it from its position. However, the image will not leave the bounds of the content area of the control.
+* **PositionOffset** - The image will positioned by the alignment settings in the profile. This will allow you to offset it from its position. However, the image will not leave the bounds of the content area of the control unless clampImage is set to false.
 * **ImageColor** - This color will be blended with the image. Solid white will cause the image to appear as normal. Color values should be between 0 and 255.
 
 **Callbacks**
@@ -552,6 +553,8 @@ The control renders all profile fields in the normal state. The fill color will 
 * **getTileImage()** - Gets if the image should be tiled.
 * **setFullSize(isFullSized)** - Sets if the image should fill all available space.
 * **getFullSize()** - Gets if the image should fill all available space.
+* **setClampImage(isClamped)** - Sets if the image can overflow content area.
+* **getClampImage()** - Gets if the image can overflow the content area.
 * **setConstrainProportions(isConstrained)** - Sets the image should maintain a fixed aspect ratio.
 * **getConstrainProportions()** - Gets the image should maintain a fixed aspect ratio.
 * **moveTo(x/y, time, [easingFunction])** - Changes the position offset over time with an optional easing function.
@@ -575,14 +578,15 @@ This control is a window. It has a title bar that allows the window to be moved 
 * **NWSECursor** - This is the GuiCursor that will be used when resizing diagonally.
 
 **Callbacks**
+* **onClose** - This is called when the window close button is pressed. Closing behavior is not automatic so you must handle this event if the window has a close button.
 * **onMove** - This is called when the window completes a move (when the user releases the mouse).
 * **onMinimize** - This is called when the minimize button is clicked on a normal or maximized window.
-* **onMaximize** - This is called when the maximize button is clicked on a normal or miniminzed window.
+* **onMaximize** - This is called when the maximize button is clicked on a normal or minimized window.
 * **onRestore** - This is called when a minimized or maximized window is returned to the normal state.
 * **onResize** - This is called when resizing a window has been completed (when the user releases the mouse).
 
 **Profile Fields Used**
-The GuiWindowCtrl renders it's title bar using it standard Profile. It supports all the normal items with a few notable differences. The NA options of border and text will be applied when the window is minimized. The HL options will apply when the title bar is hovered and the SL options will apply when a child control of the window is the current target of key events. The content of the window has it's own profile (the ContentProfile) that controls the window content. The HL and NA states of the content profile will be ignored.
+The GuiWindowCtrl renders it's title bar using its standard Profile. It supports all the normal items with a few notable differences. The NA options of border and text will be applied when the window is minimized. The HL options will apply when the title bar is hovered and the SL options will apply when a child control of the window is the current target of key events. The content of the window has it's own profile (the ContentProfile) that controls the window content. The HL and NA states of the content profile will be ignored.
 
 **Methods**
 Although this may be expanded on in the future, there are currently only setter function for the profiles and cursors of the window.
