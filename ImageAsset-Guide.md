@@ -4,6 +4,8 @@ All assets are known engine types that allow instances to be created at runtime.
 
 The ImageAsset provides a way to refer to a single image file and produce logical frames that represent areas within the image itself.  It can represent a single frame or an unlimited number of frames.  Each frame is referenced in one of two ways: either using a zero-based index (implicit mode) or by giving each frame a unique name (explicit mode).
 
+As of version 4.0 ea3, the ImageAsset can also layer other images over the original image. Each additional layer can use a basic blending color and positioning. You can learn more below.
+
 For an ImageAsset to be valid, it must contain at least a single frame i.e. frame #0.
 
 ## TorqueScript Bindings
@@ -20,40 +22,43 @@ The ImageAsset type exposes the following fields in addition to those it inherit
     * getImageFile()
 * **CellCountX**
     * setCellCountX(integer)
-    * getCellCountX():
+    * getCellCountX()
 * **CellCountY**
     * setCellCountY(integer)
-    * getCellCountY():
+    * getCellCountY()
 * **CellWidth**
     * setCellWidth(integer)
-    * getCellWidth():
+    * getCellWidth()
 * **CellHeight**
     * setCellHeight(integer)
-    * getCellHeight():
+    * getCellHeight()
 * **CellStrideX**
     * setCellStrideX(integer)
-    * getCellStrideX():
+    * getCellStrideX()
 * **CellStrideY**
     * setCellStrideY(integer)
-    * getCellStrideY():
+    * getCellStrideY()
 * **CellOffsetX**
     * setCellOffsetX(integer)
-    * getCellOffsetX():
+    * getCellOffsetX()
 * **CellOffsetY**
     * setCellOffsetY(integer)
-    * getCellOffsetY():
+    * getCellOffsetY()
 * **CellRowOrder**
     * setCellRowOrder(true/false)
-    * getCellRowOrder():
+    * getCellRowOrder()
 * **FilterMode**
     * setFilterMode(filterMode)
-    * getFilterMode():
+    * getFilterMode()
 * **Force16bit**
     * setForce16Bit(true/false)
-    * getForce16Bit():
+    * getForce16Bit()
 * **ExplicitMode**
     * setExplicitMode(true/false)
-    * getExplicitMode():
+    * getExplicitMode()
+* **BlendColor** - Note: only applies when using layers.
+	* setBlendColor(red/green/blue/alpha)
+	* getBlendColor()
 
 In the list above, only "ImageFile" is mandatory, all others are completely optional.
 
@@ -227,9 +232,13 @@ This is by far the most powerful and flexible method as it lends itself well to 
 
 By default, explicit mode is "false".  Setting it to "true" however is only an indication of explicit mode, you still need to specify the frames themselves.
 
-There are two ways to discuss how this is done and both are covered now.
+There are two ways to discuss how this is done and both are covered below.
 
-## ImageAsset API
+### BlendColor (red/green/blue/alpha)
+
+Similar to sprites, the blend color is a string with four values between 0 and 1 separated by spaces. The blend color only applies to images that are using layers. If there's only one texture in the asset then you can simply set the blend color on the sprite that uses it. You can read more about layers in the appropriate section below.
+
+## Explicit Cell Mode
 
 The following methods are available to configure the explicit cells:
 
@@ -275,7 +284,7 @@ The "addExplicitCell" call (as can be seen in the documentation) takes the follo
 
 These are the vital parameters of any cell.  The "cellOffsetX" and "cellOffsetY" specify the position of the cell top-left relative to the image top-left i.e. the X/Y offset from the top-left of the image.  The "cellWidth" and "cellHeight" obviously specify the width and height of that cell. The "regionName" defines the name of the frame, which can then be used when assigning an image frame to an object like a Sprite.
 
-If no "regionName" is specified, it will automatically be assigned a frame number as its name. If all cells are unnamed, the order of these cells in the list is the order in which frame numbers will be allocated i.e the first unnamed cell will be frame#0, the second frame#1 etc. If you have a mix of named and unnamed cells, the unnamed cells are given a "frame number" name which correspondes to its position in the index list. It is highly recommended if you start naming cells, that all cells in the asset are given a name.
+If no "regionName" is specified, it will automatically be assigned a frame number as its name. If all cells are unnamed, the order of these cells in the list is the order in which frame numbers will be allocated i.e the first unnamed cell will be frame#0, the second frame#1 etc. If you have a mix of named and unnamed cells, the unnamed cells are given a "frame number" name which corresponds to its position in the index list. It is highly recommended if you start naming cells, that all cells in the asset are given a name.
 
 You can have as many cells as you wish, they can overlap, the same cell regions can be specified more than once without issue if it helps.  In other words, you are free to do what you like.
 
@@ -318,6 +327,67 @@ When reading in a TAML file, the "Offset" field can be specified as shown in the
 ```xml
 <Cell OffsetX="0" OffsetY="0" Width="10" Height="20" RegionName="square"/>
 ```
+
+## Image layers
+
+Layers are a recently added feature that allow you to stack images into a single texture. This is similar in practice to creating a CompositeSprite with a custom layout, but there are a few key differences. First, the composite sprite will draw each image individually but the layered texture will draw all the images onto a single bitmap after which only a single draw command will be used to draw the texture. A composite sprite also can't be faded in and out but a sprite using a layered texture can. Composite sprites can also be made out of both still images and animation but a layered texture can only be a still image (which can then be used in an animation if you want).
+
+So there are some key differences to be aware of, but the most important thing to know is that drawing the texture is expensive. Redrawing a layered texture is done in memory, by looping through all the bits and combining them, as opposed to doing it with the graphics card. This is fine for small images with few layers, but it can become time consuming for large images with lots of layers. So you should only be building textures when the game is loading - not during a level! Along those same lines, if you have several changes to make to the layers of a texture, you should postpone redrawing the image until you are done. The API is designed to allow you to do this.
+
+Now let's look at a concrete example of a pirate flag taken from hit game *Pirate Code* (perhaps one of the greatest games of all time). The pirate flag is made of three layers: a base flag, a "pattern", and an "emblem". Each layer needs to have a blend color that can be applied to it to create different flags and each image has 16 frames that can be animated to make a flag that waves in the wind. Before layered textures, each layer would have to have its own animation and be placed over each other in a composite sprite. Then the animations would have to be carefully synced to give the illusion of a single flag. Here's what the three images would look like with a black background added.
+
+![Flag Layers](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/ImageAsset_Images/flaglayers.png)
+
+To configure our flag with a layered texture we'd start with a baseFlag texture created in the normal way from the first texture. We can then use any of the following calls to create and manage the layers.
+
+* addLayer(imageFile, position, blendColor, [doRedraw])
+* insertLayer(index, imageFile, position, blendColor, [doRedraw])
+* removeLayer(index, [doRedraw])
+* moveLayerForward(index, [doRedraw])
+* moveLayerBackward(index, [doRedraw])
+* moveLayerToFront(index, [doRedraw])
+* moveLayerToBack(index, [doRedraw])
+* setLayerImage(index, image, [doRedraw])
+* setLayerPosition(index, position, [doRedraw])
+* setLayerBlendColor(index, blendColor, [doRedraw])
+* getLayerImage(index)
+* getLayerPosition(index)
+* getLayerBlendColor(index)
+* forceRedraw()
+
+The index starts with one, which is a little unusual in programming, but that's because the base image uses layer zero. Each call ends with an optional doRedraw value that defaults to true. If you pass in false, then the texture will not update. If you plan on to make multiple calls you should wait until the last call to redraw the texture. In the case of our example, we just need to call addLayer() twice to create the pattern and the emblem. Since all the images are white, we can use the blendColors to set the colors for our flag. Here's an example of what we end up with.
+
+![Pirate Flag Example](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/ImageAsset_Images/pirateFlag.png)
+
+This image can now be used in animations or static sprites as if it were a single image on the disk. And should our pirates decide that blue is better than red, then we can change their flag with a single API call.
+
+## TAML Format
+Similar to explicit cells, layers can be defined in TAML. Here's the TAML for our pirate flag.
+
+```xml
+<ImageAsset
+    AssetName="pirateFlag"
+    ImageFile="flagBase.png"
+    BlendColor="0.2 0.2 0.2 1"
+    CellWidth="200"
+    CellCountX="4"
+    CellStrideX="200"
+    CellHeight="140"
+    CellCountY="4"
+    CellStrideY="140">
+    <ImageAsset.ImageLayers>
+        <ImageLayer
+            ImageFile="flagJackPattern.png"
+            Position="0 0"
+            BlendColor="0.6 0 0 1" />
+        <ImageLayer
+            ImageFile="skullAndCrossbones.png"
+            Position="0 0"
+            BlendColor="0.95 0.95 0.95 1" />
+    </ImageAsset.ImageLayers>
+</ImageAsset>
+```
+The images are layered over the image from top to bottom. So the bottom most image will appear in the front, in this case, the skull and crossbones. The position is one part we haven't talked about much. It offsets the layer from the top left corner. Positive values for y move the layer down. Negative values for x and y are allowed.
 
 ## Additional API
 
