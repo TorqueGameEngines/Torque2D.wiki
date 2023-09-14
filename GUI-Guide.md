@@ -1,7 +1,7 @@
 # Introduction
-The GUI system in T2D allows you build dialogs with controls to handle things like menus and in-game option screens. The system has been handed down from T3D and remains very similar to its roots. However, there are a few differences to using the GUI system in T2D. Most notably, it's easy to build your own user interfaces out of sprites. Doing so has some advantages, but a basic knowledge of the GUI system is still necessary to setting up a SceneWindow.  Because this topic is so expansive, we will start with an overview of how the GUI system works and them move on to the details of each control and how it can be used.
+The GUI system in T2D allows you build dialogs with controls to handle things like menus and in-game option screens. The system has been handed down from T3D but has seen a lot of changes over the past few years. Even if you plan to build your user interfaces directly out of sprites, a basic knowledge of the GUI system is still necessary to setting up a SceneWindow. Because this topic is so expansive, we will start with an overview of how the GUI system works and them move on to the details of each control and how it can be used.
 
-_Please note: This documentation applies to version 4.0 and onward. Much of this information will not apply to previous versions of the engine._
+_Please note: This documentation applies to version 4.0 (including early access versions of 4.0) and onward. Much of this information will not apply to previous versions of the engine._
 
 # Overview
 
@@ -44,6 +44,7 @@ Here's where things get confusing. These settings determine how a control is rep
 2. Relative: The control will maintain the same position and extent to its parent. So if the parent doubles in size so will the control. Also the distance between the edges will double. Basically this matches zooming in and out on the GUI.
 3. Left/Top and Right/Bottom: Any change to the parent's size will be applied to the distance between the control and the specified edge which effectively anchors the control to the opposite edge.
 4. Width/Height: These settings allow the only extent of the control to change. So the control will remain the same number of pixels from the edges of its parent. This is kind of like anchoring the control to both edges.
+5. Fill: This is new experimental option that attempts to have the control fill the entire content area of its parent. This will likely become a heavily used option in the future but may be a little unstable for now.
 
 ### Profile
 This is the GuiControlProfile that the control will use. The profile holds a lot of information on how a control should look and can be quickly swapped to change the entire look of a control. See below for more.
@@ -55,10 +56,13 @@ As the name suggests, true will cause the control to be rendered. False will cau
 Every control can have a tool tip. These four fields control how that tip works. The HoverTime determines how long the cursor should "hover" over a control before the tip appears (1000 = 1 second) and the width is used to determine how wide the tip is in pixels. The field Tooltip is the actual text of the tip. The TooltipProfile is another GuiControlProfile that is used to determine the look of the tip. If this is not set it will fall back to the profile for the control. It uses the profile's font, fontSize, fillColor, fontColor, and border settings.
 
 ### Text and TextID
-The text of a control can appear in different places depending on the control. For example, the button control will place the text on the button. The plain GuiControl can render text now, both single line and wrapped. The textID finds the text in the localization system and sets the text. You should only need one of these. Not all controls render their text.
+The text of a control can appear in different places depending on the control. For example, the button control will place the text on the button. The plain GuiControl can render text as well, both single line and wrapped. The textID finds the text in the localization system and sets the text. You should only need one of these. Not all controls render their text.
 
 ### TextWrap and TextExtend
-These two flags impact the way text is rendered and are most useful when you want to display text in a plain GuiControl. When TextWrap is set to true, the text in a control (not every control) will wrap to the another line when it exceeds the horizontal space for text. You probably don't really need it explained. TextExtend causes a GuiControl to increase its extent dynamically to fit its text. The GuiControl will shrink too, so use MinExtent to prevent this if you want. This is most useful inside of a GuiChainCtrl which repositions children based on their extent.
+These two flags impact the way text is rendered and are most useful when you want to display text in a plain GuiControl. When TextWrap is set to true, the text in a control (not every control) will wrap to the another line when it exceeds the horizontal space for text. TextExtend causes a GuiControl to increase its extent dynamically to fit its text. The GuiControl will shrink too, so use MinExtent to prevent this if you want. This is most useful inside of a GuiChainCtrl which repositions children based on their extent.
+
+### UseInput
+This powerful field can prevent a control and all of its children from receiving any input. When input occurs, say for example a mouse click, the engine first checks to see if any control is in focus (referred to as the first responder). If no control is in focus, the engine then looks down through the tree of GuiControls until it reaches a control with no children - or at least no children with the clicked point inside of them. The engine then passes the event to this inner-most control. The control can then consume the event or let the event "bubble up" to its parent. If UseInput is set to false, it removes the control and it's children from this process. Normally you will not need to change this.
 
 ## Less Common Properties
 There are some properties that are inherited from the GuiControl but aren't always used. These properties are more specific in their function.
@@ -69,15 +73,11 @@ Both of these properties take a string of code that will be evaluated at certain
 ### Accelerator
 The Accelerator Key gives you an easy way to set a key that will activate the control. What that means exactly depends on the control. A button control for example will simulate a click. If another control absorbs a key press nothing will happen. This basically give you an easy way to build hot keys into your GUIs.
 
-### UseInput
-This powerful field can prevent a control and all of its children from receiving any input. When input occurs, say for example a mouse click, the engine first checks to see if any control is in focus (referred to as the first responder). If no control is in focus, the engine then looks down through the tree of GuiControls until it reaches a control with no children - or at least no children with the clicked point inside of them. The engine then passes the event to this inner-most control. The control can then consume the event or let the event "bubble up" to its parent. If UseInput is set to false, it removes the control and it's children from this process. Normally you will not need to change this.
-
 ## GuiControlProfile
 As stated above, this class is not actually a GuiControl. Instead it holds a handful of common values that each control uses to render itself. Here is a list of all of those properties. Most controls won't use all of these properties and you'll want to go the section for the control in question to see exactly which properties should be set for a control. Every control must have a profile. If no profile is provided the engine will search for a named profile of the form [GuiControlName - "Ctrl"]Profile. For example, for the GuiTextEditCtrl it will look for GuiTextEditProfile as a default profile if one is not provided. If it can't find a profile it will fall back to a named profile of GuiDefaultProfile. It is wise to have default profiles defined.
 
 * **tab** - True if the tab key can be used to access the control.
-* **canKeyFocus** - True if the control can be given keyboard focus.
-* **mouseOverSelected** - True if a control becomes "selected" when the mouse is over it.
+* **canKeyFocus** - True if the control can be given keyboard focus. Note that some controls, like the Text Edit control, will be completely useless without this set to true.
 
 * **fillColor** - Normally this is used for the background of the control.
 * **fillColorHL** - The HL stands for HighLight. This color is typically used when a control is hovered over. There are variations for font colors and borders that match this as well.
@@ -99,15 +99,12 @@ As stated above, this class is not actually a GuiControl. Instead it holds a han
 * **vAlign** - The vertical alignment of the font. Possible values are top, middle, or bottom.
 * **textOffset** - The offset of the text from the position that it would normally be rendered. This is typically applied after the text's position has been calculated. You should be careful not to move the text outside of the control or it will be clipped.
 
-* **cursorColor** - The color of the blinking text cursor in text edit controls.
-
-* **soundButtonDown** - A sound asset that should be played when a button is pressed down. Obviously, not all controls will use this.
-* **soundButtonOver** - A sound asset that should be played when the cursor enters a control.
+* **cursorColor** - The color of the blinking text cursor in text edit controls. This is also used to highlight certain controls that have gained focus through tabbing. For example, checkboxes and dropdown boxes are outlined in this color when tabbed to.
 
 ### Rendering options
 There are three ways to render a control: assets, bitmaps, and default rendering. A profile defines which of these options will be used by its controls. If multiple ways are defined then the asset will be used first, followed by the bitmap, and finally default rendering. Every control has the option of using these three. Default rendering simply uses the fill color and border settings to render the control. You should note that even if you use ImageAssets or Bitmaps, border settings like margins will still apply. Additionally, padding and actual borders (even though they aren't visible) will still affect child and text placement.
-* **imageAsset** - ImageAssets are the preferred way to apply an image to a control because it uses the new Asset Manager to dynamically load and unload the image. Its the same system used to give images to Sprites and it's simpler to only learn one system. ImageAssets with multiple frames will use one frame for each of the four states (normal, highlight, selected, and not active). If an image asset doesn't have enough frames to cover a state, bitmaps or default rendering will be used instead for that state. If the image frame has nine frames or more, the engine will automatically switch to "skinning" mode which requires nine frames per state: four frames for corners, four frames that stretch for edges, and a center frame that it stretched to fill the middle. See the example in the bitmap section below. Just like assigning an asset to a Sprite, you state the module name and the asset name separated by a colon.
-* **bitmap** - The bitmap system uses images in the same way as the ImageAsset but it's older. Typically you would start this string with a carrot (^) followed by the name of the module and then the file path to the image. Many controls break this image into multiple pieces based on a separator color. The separator color can be any color and is determined by the color of the top left pixel in the image. Like the asset, frames are applied as one per state if there are less than nine and nine per state otherwise. Here's and example with a full thirty-six frames.
+* **imageAsset** - ImageAssets are the preferred way to apply an image to a control because it uses the new Asset Manager to dynamically load and unload the image. Its the same system used to give images to Sprites and it's simpler to only learn one system. ImageAssets with multiple frames will use one frame for each of the four states (normal, highlight, selected, and not active). If an image asset doesn't have enough frames to cover a state, bitmaps or default rendering will be used instead for that state. If the image frame has nine frames or more, the engine will automatically switch to "skinning" mode which requires nine frames per state: four frames for corners, four frames that stretch for edges, and a center frame that is stretched to fill the middle. See the example in the bitmap section below. Just like assigning an asset to a Sprite, you state the module name and the asset name separated by a colon.
+* **bitmap** - The bitmap system uses images in the same way as the ImageAsset but it's older. Typically you would start this string with a carrot (^) followed by the name of the module and then the file path to the image. Many controls break this image into multiple pieces based on a separator color. The separator color can be any color and is determined by the color of the top left pixel in the image. Like the asset, frames are applied as one per state if there are less than nine and nine per state otherwise. Here's an example with a full thirty-six frames.
 
 ![GuiButton Bitmap Example](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/GUI_Images/buttonBitmapExample.png)
 
@@ -129,7 +126,7 @@ These profiles can be assigned to a GuiControlProfile either as a default border
 * **underfill** - True if the control's fillColor should appear under the border. This really only matters if you decide to use partially transparent colors for your border.
 
 ### Content or the Inner Rect
-Occasionally in this guide, the content or inner rect of a control will be referred to. This means the area of the control after applying the margin, border, and padding for all sides. Both text and child controls are positioned with in the inner rect. So placing a child control at (0,0) will place the top left corner in the top left corner of the content. In most cases, you will want the inner rect to remain unchanged by the state variations. So for example, if you have a margin of 1 in the normal state and a margin of 0 when the control is hovered, then you should offset the change with a 1 pixel increase in border or padding when the control is hovered. This will keep text from moving around when the control changes states and keep child controls resizing in a consistent way.
+Occasionally in this guide, the content or inner rect of a control will be referred to. This means the area of the control after applying the margin, border, and padding for all sides. Both text and child controls are positioned within the inner rect. So placing a child control at (0,0) will place the top left corner in the top left corner of the content. In most cases, you will want the inner rect to remain unchanged by the state variations. So for example, if you have a margin of 1 in the normal state and a margin of 0 when the control is hovered, then you should offset the change with a 1 pixel increase in border or padding when the control is hovered. This will keep text from moving around when the control changes states and keep child controls resizing in a consistent way. Child controls assume the size of the content will not change between states.
 
 # List of Controls
 Up to this point, we've covered in a general way how the Gui system works. This section will take an in depth look at each control. These are grouped with similar controls together. The most important controls come first.
@@ -248,7 +245,7 @@ Brace yourself. There's a lot!
 * **setArrowProfile(%profile)** - If you turn on scrolling, this sets the GuiControlProfile that will be used for the arrow buttons.
 
 ## GuiButtonCtrl
-This is designed to be a button, but functionally it is the same as a basic GuiControl that interacts with the mouse or with touch. This is because the button can also act as a container for children.
+This is designed to be a button, but functionally it is the same as a basic GuiControl that interacts with the mouse or with touch. This is because the button can also act as a container for children. Buttons also support easing for the fill color during default rendering. Easing will likely expand to other controls in the future.
 
 **Settings**
 * **command** - The button evaluates the contents of the command string if the button is clicked or otherwise activated. If no command is given, the button instead will call the onAction() callback.
@@ -271,7 +268,6 @@ _Note: you can learn more about easing functions in the [Easing Guide](wiki/Easi
 * **Rendering** - This uses all standard rendering methods (ImageAsset, bitmap, and default rendering) in all four possible states.
 * **Tab** - True allows the button to be selected using the tab key.
 * **canKeyFocus** - Will receive keyboard inputs first if this is true and the button is interacted with.
-* **soundButtonDown and soundButtonOver** - These sounds will be played if useMouseEvents is set to true.
 * **align and vAlign** - This will determine how the text is aligned within the button.
 
 **Methods**
@@ -379,9 +375,9 @@ The text edit box renders using the usual settings in the normal state. The HL s
 * **getInputMode()** - Returns the current input mode used by the text edit box.
 
 ## GuiTabBookCtrl
-Everybody knows how tabs work! This control adds tabs to the GUI system. The GuiTabBookCtrl is the main control that is responsible for keeping a list of "pages" and rendering tabs for them. Clicking on the tab switches to the page. Easy right? Tabs can be position on the top, bottom, left or right and have a wealth of rendering options.
+The GuiTabBookCtrl is the main control that is responsible for keeping a list of "pages" and rendering tabs for them. Clicking on the tab switches to the page. Tabs can be positioned on the top, bottom, left or right and have a wealth of rendering options.
 
-Only a GuiTabPageCtrl can be added to the book as a child. To work as intended, the page should have the same extent as the book and be positioned at (0,0). The page and its contents will then be resized to fit the page area when the page is added to the book. For this reason, it is important that the contents of the page are added before the page is added to the book.
+Only a GuiTabPageCtrl can be added to the book as a child. To work as intended, the page should have the same extent as the book and be positioned at (0,0). The page and its contents will then be resized to fit the page area when the page is added to the book. For this reason, it is important that the contents of the page are added before the page is added to the book if possible.
 
 **Settings**
 * **tabPosition** - The location of the tabs. Possible values are top, bottom, left or right.
@@ -746,3 +742,100 @@ The menu bar comes with a host of features: hot keys, spacers, toggle options, r
 
 **Methods**
 Its worth noting that the menu items are just plain children of the menu bar. Since they inherit from SimSet (as do all GuiControls), adding a menu or changing their order can be accomplished in the same way as adding an item to a SimSet or changing the order of a SimSet. SimSets have methods like add(), remove() and BringToFront() that can all be used to manipulate your menus. [A full list of SimSet methods can be found here.](https://torquegameengines.github.io/Torque2D/TorqueScriptDocs/html/classSimSet.html)
+
+## GuiColorPickerCtrl
+The color picker is a low-level control that allows you to construct more complicated color controls. It has multiple modes offering a lot of functionality. The down side is that it is complicated. If you want something simplier you should see the color popup below. Also note that the color picker and popup both use decimal values to define a color since this allows for more percision than integer values.
+
+**Settings**
+* **BaseColor** - The displayed color when in pallet or blend mode. Use values between 0 and 1.0.
+* **PickColor** - The selected color that has been picked from the control. Again uses values between 0 and 1.0.
+* **DisplayMode** - Possible values include: Pallet, HorizColor, VertColor, HorizBrightnessColor, VertBrightnessColor, BlendColor, HorizAlpha, VertAlpha, and Dropper.
+* **ActionOnMove** - If true, onAction is called anytime the pickColor changes.
+* **ShowSelector** - If true, the selector will be visible. This excludes Pallet and Dropper mode.
+* **SelectorProfile** - The profile used to render the selector. The values used by the selector differ greatly from other controls. The selector is a ring and uses the normal state at rest, the highlight state when hovered, and the selected state when moving. The color of the ring is based on fill color from these three states and the border is drawn around the outside edge of the ring. The default or top margin + 1 is used to determin the radius of the hole in the center of the ring. The default or top padding is used to determine the thickness of the ring.
+
+**Callbacks**
+* **onAction** - The onAction callback is used when the pick color changes (if ActionOnMove is true) or when the dropper selects a color.
+* **onTouch...** - The various onTouch events also work for the picker.
+
+**Profile Fields Used**
+First, it is worth noting that this control will render nothing when in Dropper mode (since the point is to capture the color of whatever is under it). It will also not apply margins, border or padding. When in any other mode, the color picker will render as any control and then render its color box over the content area. When chosing one of the alpha modes, the color picker will render a checker pattern under the transparent portions. The color picker will also render text using all the same profile settings as a regular gui control.
+
+**Methods**
+* **getSelectorPos()** - Returns the position of the selector in space-separated coordinates.
+* **getSelectorPosForColor(red, green, blue, alpha)** - Returns the position of the given color. Values should be between 0 and 1.0.
+* **setSelectorPos(x/y)** - Sets the selector to the given position.
+* **updateColor()** - Forces the color picker to update.
+
+## GuiColorPopupCtrl
+The color popup uses several color pickers to build a working user interface to choose a color with. It takes very little configuration to get a color popup to work. The popup is a button that displays a color. When clicked, it open up standard color picker overlay where the user can select a color. It can optionally include transparency.
+
+**Settings**
+* **BackgroundProfile** - Displays its normal state over the entire canvas behind the popup when it's open.
+* **popupProfile** - Used to render the box that pops up.
+* **pickerProfile** - A profile given to the various color pickers that are used by the popup.
+* **selectorProfile** - A profile used by the color selectors.
+* **BaseColor** - The color that sets the hue of the popup. Should be a color that uses 0 to 1.0.
+* **PopupSize** - The extent of the popup when it opens.
+* **barHeight** - The height given to the color hue bar and optionally the alpha bar under the main color picker.
+* **showAlphaBar** - If true, the color picker will include an alpha bar to adjust transparency.
+
+**Callbacks**
+* **onOpen()** - Called when the popup opens.
+* **onClose()** - Called when the popup closes.
+
+**Profile Fields Used**
+The popup renders as a normal gui control using all the expected values. It then renders the solid selected color over content area.
+
+**Methods**
+* **openColorPopup()** - Opens the popup.
+* **closeColorPopup()** - Closes the popup.
+* **setBackgroundProfile(profile)** - Set the background profile.
+* **setPopupProfile(profile)** - Set the popup profile.
+* **setPickerProfile(profile)** - Set the picker profile.
+* **setSelectorProfile(profile)** - Set the selector profile.
+* **getColorF()** - Returns the currently selected color with values as decimals between 0 and 1.0.
+* **getColorI()** - Returns the currently selected color with values as integers between 0 and 255.
+
+## GuiTreeViewCtrl
+The tree view displays the contents of a Sim Set or file system. This control is mostly intended for internal use with T2D's editors, but you are welcome to use it in a game if it makes sense. The TreeView inherits from the ListBoxCtrl and will have all of the features of the list box as a result.
+
+_Please note: This control was rewitten for Torque2D 4.0 Early Access 3.0. As such, its fields, methods and behaviors are different and older code will likely need to be updated to work as intended._
+
+**Callbacks**
+* **onClick(%obj)** - Called when a line is clicked in the tree. Includes the object that the line represents.
+* **onDoubleClick(%obj)** - Called when a line is double-clicked in the tree. Includes the object that the line represents.
+* **onGetObjectText(%obj)** - Called when the tree is about to generate the text for an object. If text is returned it is used instead.
+
+**Profile Fields Used**
+Like the ListBoxCtrl, each line of the tree is rendered using the profile. A triangle and focus line is drawn using the reverse of the fill state (between normal state and selected state).
+
+**Methods**
+* **inspect(%obj)** - The object to set as the root of the tree. This should be a SimGroup.
+* **uninspect()** - Uninspects the current root of the tree.
+* **refresh()** - Rebuilds the tree. Useful if you changed the contents of the tree.
+* **setItemOpen(%index)** - Sets if an item is open based on the given zero-based index.
+* **getItemOpen(%index)** - Returns true if the item based on the given index is open.
+* **getItemParent(%index)** - Returns the index of the parent of the given item.
+* **refreshItemText(%index)** - Causes the tree to update the text of the given item. Use the onGetObjectText callback to directly change the text.
+
+## GuiFrameSetCtrl
+The frame set is a powerful, complex control that breaks a space up into specific frames that can be adjusted in size using a bar between them. This is common behavior in many apps today and greatly improves the user experience. If a window is a direct child of a frame set then it can be dragged out into a floating window by the user. It can then be placed into a new frame if desired or placed into an exsiting frame to form a tab book. When a control is added as a child to the frame set, the frame set tries to add it to the first empty frame available starting with the left-top-most empty frame.
+
+**Settings**
+* **DividerThickness** - The thickness of the divider between frames.
+* **DropButtonProfile** - The profile used for the buttons the display when dragging a window in front of a GuiFrameSet.
+* **LeftRightCursor** - The GuiCursor that should be used when moving a divider left and right.
+* **UpDownCursor** - The GuiCursor that should be used when moving a divider up and down.
+* **TabBookProfile** - The profile given to tab books when one is created.
+* **TabProfile** - The profile given to tabs when a tab book is created.
+* **TabPageProfile** - The profile give to a tab page when a tab book is created.
+
+**Profile Fields Used**
+The GuiFrameSetCtrl only uses its profile to render the dividers between frames. However, it does not apply margins.
+
+**Methods**
+* **createVerticalSplit(%frameID)** - Splits the given frame so that there is a top frame and a bottom frame. The new IDs for these frame are returned as a pair with the top frame first.
+* **createHorizontalSplit(%frameID)** - Splits the given frame so that there is a left frame and a right frame. The new IDs for these frame are returned as a pair with the left frame first.
+* **anchorFrame(%frameID)** - In a pair a frames, one must always be anchored. An achored frame tries to maintain its size when a parent resizes. This sets a frame to anchored based on the frameID.
+* **setFrameSize(%frameID, %size)** - Sets the width or height of a given frame.
