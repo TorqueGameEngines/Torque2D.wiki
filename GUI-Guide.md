@@ -633,7 +633,7 @@ The standard profile is used to render each item. The highlight state (HL) is us
 * **insertItem(index, text)** - Adds an item at a given index.
 * **deleteItem(index)** - Removes an item at a given index.
 * **getItemText(index)** - Returns the item text at a given index.
-* **setItemText(index)** - Sets the text at a given index.
+* **setItemText(index, text)** - Sets the text at a given index.
 * **sortByAText([ascending])** - Sorts the list by the item text. An optional direction can be provided. True is ascending. False is descending.
 * **sortByID([ascending])** - Sorts the list by the item ID. An optional direction can be provided. True is ascending. False is descending.
 
