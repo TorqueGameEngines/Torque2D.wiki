@@ -8,15 +8,21 @@ The stock Torque 2D repository includes dozens of folders and thousands of files
 
 | Folder | Description |
 |:------|:-------------|
-| ![Root_Directory](http://static.garagegames.com/static/upload/emp-44571/Root_directory.jpeg) | This is your Torque 2D root directory. From here, you can navigate through the rest of the SDK. Most importantly, the Torque 2D application is located in this directory. |
-| ![Engine_Directory](http://static.garagegames.com/static/upload/emp-44571/Engine_directory.jpeg) | A large portion of the Torque 2D SDK is kept in the engine directory. The libraries, compiler projects, and source files that allow you to build the Torque 2D engine are located here. |
-| ![Engine_Bin_directory](http://static.garagegames.com/static/upload/emp-44571/Engine_Bin_Directory.jpeg) | The bin folder contains the binaries (utility programs) used by the engine for compiling. It is not likely that you will need to dive into these folders for your game's development. Bison, Flex, PHP, and Nasm are code-generating tools designed to aid in compiler development. |
-| ![Engine_Compilers_Directory](http://static.garagegames.com/static/upload/emp-44571/Engine_Compilers_Directory.jpeg) | The compilers directory is where all source projects should exist. Currently, we only have projects for Visual Studio and Xcode. More will be added over time. |
-| ![Engine_Lib_Directory](http://static.garagegames.com/static/upload/emp-44571/Engine_lib_directory.jpeg) | The lib directory contains all of the 3rd party libraries Torque 2D utilizes. Each SDK has a specific function, such as lpng and ljpeg for image loading |
-| ![Engine_Source_Directory](http://static.garagegames.com/static/upload/emp-44571/Engine_Source_Directory.jpeg) | This directory contains all of the source code that makes up Torque 2D. The major systems are organized into separate folders, with each sub-directory pointing to more specific modules. For example, classes related to Sprites will be in the 2D folder |
-| ![Modules_Directory](http://static.garagegames.com/static/upload/emp-44571/Modules_Directory.jpeg) | This directory contains all the stock modules that ship with Torque 2D. It contains many example "toys" that showcase the the engine's features |
-| ![Tools_Directory](http://static.garagegames.com/static/upload/emp-44571/Tools_Directory.jpeg) | Miscellaneous utilities and plugins that are not directly integrated in the engine. For example, an exporter for TexturePacker |
-| `Note: Based on a fresh clone` | `Subject to change as the repository is updated` |
+| *(repository root)* | The top of the Torque2D SDK. The built engine executable (`Torque2D.exe` / `Torque2D_DEBUG.exe`, or the platform equivalent) is written here and **must be run from here** so it can load `main.cs` and the script/asset trees. The CMake generator scripts (`generate-vs2022.bat`, `generate-xcode.command`, `build-linux.sh`, …) also live here. See **[Building from Source](Building)**. |
+| `engine/` | The C++ engine: its source code, third-party libraries, and build inputs. |
+| `engine/source/` | All of the engine source, organized by system — e.g. `2d/` (Sprites, Scene, assets), `graphics/`, `audio/`, `gui/`, `console/`, and the `platform*/` back-ends. Classes related to Sprites, for example, live under `2d/`. |
+| `engine/lib/` | The third-party libraries the engine uses (lpng, ljpeg, libogg/libvorbis, zlib, freetype, …), built as static libraries by CMake. |
+| `engine/compilers/` | Platform build shells kept alongside CMake: `android-studio` (a Gradle project that drives CMake via the NDK), `Xcode_iOS` and `emscripten` (reference recipes), and `cmake-modules`. The old Visual Studio / Xcode / Makefile projects have been **removed** — CMake replaces them. |
+| `engine/bin/` | Code-generation tools used during the build (Bison, Flex, NASM, etc.). You rarely need to touch these. |
+| `cmake/` | The CMake build definition: the explicit engine source lists (`EngineSources.cmake`, `PlatformSources.cmake`) and the per-platform build notes. |
+| `editor/` | The in-engine tools (Project Manager, Asset Manager, GUI Editor), written in TorqueScript. |
+| `library/` | Reusable, importable modules (`AppCore`, `ArtPack`, `Audio`, `ScreenFade`, …) you can pull into a project. |
+| `toybox/` | The stock example "toy" modules that showcase the engine's features. |
+| `tutorials/` | The module(s) used by the wiki tutorials. |
+| `tools/` | Miscellaneous utilities and plugins not built into the engine (e.g. a TexturePacker exporter, Doxygen config, CMake helpers). |
+| *(sample projects)* | `space/` and `test/` contain a `BlankGame` starting point; `images/` holds repository images. |
+
+> Based on a fresh clone; subject to change as the repository is updated. (Generated `build/` directories appear once you configure a CMake build.)
 
 # File Descriptions
 * .asset.taml - A TAML file containing an Asset definition. Can be edited using any XML or text editor.

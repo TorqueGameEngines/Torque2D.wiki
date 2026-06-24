@@ -1,0 +1,4 @@
+# Local-only working files — NOT wiki pages. GitHub publishes every root *.md as
+# a public wiki page, so these helper docs must never be committed to master.
+CLAUDE.md
+WIKI-AUDIT.md

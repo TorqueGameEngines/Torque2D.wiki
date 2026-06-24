@@ -11,6 +11,7 @@ We are between versions 3.5 and 4.0 and some of these tutorials may have become 
 
 * Getting Started with T2D
  * [Cloning the repository & working with Git](wiki/Cloning-the-repo-and-working-with-Git)
+ * [Building from Source](wiki/Building)
  * [Getting Started Guide](wiki/Getting-Started-Guide)
 * GUI - The Gui System in particlar has changed significantly with 4.0. Please see the [Gui Guide](wiki/Gui-Guide) for an updated explanation of how to use the Gui. We will leave these tutorial here for  now incase you find them helpful.
  * [Intro to the GUI: Part 1](wiki/Intro-to-the-GUI:-Part-1)
@@ -21,10 +22,8 @@ We are between versions 3.5 and 4.0 and some of these tutorials may have become 
  * [Fill Battle Tutorial](wiki/Fill-Battle-Tutorial)
 * Networking
  * [Checkers Tutorial](wiki/Network-Tutorial)
-* Platform Development - These are also significantly outdated. Please proceed with caution.
- * [Android Development Guide](wiki/Android-Development-Guide)
- * [Linux Development Guide](wiki/Linux-Development-Guide)
- * [Web Deployment Guide](wiki/Web-Deployment-Guide)
+* Platform Development - building for every platform (Windows, macOS, Linux, Android, iOS) is now covered in one place:
+ * [Building from Source](wiki/Building)
 * [Video Tutorials](http://www.youtube.com/playlist?list=PL2qcFH6DaIoeVS8PH8ouXcOKULMRvVzoW)
 
 ### Community

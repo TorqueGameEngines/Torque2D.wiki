@@ -128,24 +128,16 @@ https://github.com/TorqueGameEngines/Torque2D/wiki/Cloning-the-repo-and-working-
 
 # Chapter 2. Compiling the engine
 
-Here's the good news : In most cases, the engine compiles out of the box, without requiring any additional libraries or setup.
+Torque2D builds with **CMake**, which is the single source of truth for every platform: you generate a project for your toolchain from the root `CMakeLists.txt`, then build it. The full, per-platform instructions (Windows, macOS, Linux, Android, iOS) live on their own page:
 
-Simply navigate to *T2D\engine\compilers* and load up the solution file for your preferred compiler.
+### ➡️ See **[Building from Source](Building)** for the complete, up-to-date build steps.
 
-* Compile the Release version if you want optimal performance  
+In short:
 
-* Compile the Debug version if you want the engine to provide some additional information as it runs as well as the possibility to step through code using breakpoints.
-  
-Note that the Debug version will run much slower than the Release version, especially when it comes to physics.
+* Build the **Release** version for optimal performance, or the **Debug** version (`Torque2D_DEBUG`) for additional runtime info and the ability to step through code with breakpoints. Debug runs noticeably slower, especially physics.
+* The build writes the executable to the **repository root**, next to `main.cs` — run it from there so it can find the script and asset trees.
 
-Compiling either version will create the appropriate executable file in your T2D directory.
-
-> UPDATE: This has been fixed in the development branch! 
-> If you're using the Master branch, MacOSX will require the Vorbis libraries to compile. You can install them manually or using [HomeBrew](http://brew.sh/) which is easier.  If you have HomeBrew then just run this command in the terminal and you'll be set to go!
-
-    brew install libogg libvorbis --universal
-
-> Installing HomeBrew can also be done with a single command and is definitely the fastest way to get around this speed bump.
+> The rest of this guide (the project/module walkthrough below) predates 4.0 in places and is being modernized separately; follow the **[Building from Source](Building)** page for anything build-related.
 
 # Chapter 3. Project Planning and Basic Preparations
 
