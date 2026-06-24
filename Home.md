@@ -51,6 +51,7 @@ We are between versions 3.5 and 4.0 and some of these tutorials may have become 
     * [Behavior Connections](wiki/Behavior-Connections)
 * [Blending Modes](wiki/Blending-Guide)
 * [Input](wiki/Input-Guide)
+* [Math](wiki/Math-Guide)
 * [Physics](wiki/Physics-Guide)
     * [Joints](wiki/Joints-Guide)
 * [Project Directory Structure](wiki/Directory-Structure)
