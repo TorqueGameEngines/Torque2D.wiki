@@ -62,6 +62,7 @@ We are between versions 3.5 and 4.0 and some of these tutorials may have become 
 * Scene Objects
     * [CompositeSprite](wiki/CompositeSprite-Guide)
     * [ImageFont](wiki/ImageFont-Guide)
+    * [LightObject](wiki/Light-Object-Guide)
     * [ParticlePlayer](wiki/ParticlePlayer-Guide)
     * [SceneObject](wiki/SceneObject-Guide)
     * [Scroller](wiki/Scroller-Guide)
