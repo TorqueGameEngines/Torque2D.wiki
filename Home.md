@@ -46,6 +46,7 @@ We are between versions 3.5 and 4.0 and some of these tutorials may have become 
     * [Audio Asset](wiki/AudioAsset-Guide)
     * [Image Asset](wiki/ImageAsset-Guide)
     * [Particle Asset](wiki/ParticleAsset-Guide)
+    * [Skeleton Asset](wiki/SkeletonAsset-Guide) (Spine — masterspine branch)
 * [Batch Rendering](wiki/Batch-Rendering-Guide)
 * Behaviors
     * [Behavior Connections](wiki/Behavior-Connections)
@@ -67,6 +68,7 @@ We are between versions 3.5 and 4.0 and some of these tutorials may have become 
     * [SceneObject](wiki/SceneObject-Guide)
     * [Scroller](wiki/Scroller-Guide)
     * [ShapeVector](wiki/ShapeVector-Guide)
+    * [SkeletonObject](wiki/SkeletonObject-Guide) (Spine — masterspine branch)
     * [Sprite](wiki/Sprite-Guide)
     * [Trigger](wiki/Trigger-Guide)
 * [TAML](wiki/Taml-Guide)
