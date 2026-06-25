@@ -72,7 +72,15 @@ MyScene.pickCircle("10 10", 5);
 
 // Find objects in scene group 3 within an 6x8 meter area at coordinates 10, 10. Pick mode is aabb.
 MyScene.pickArea("10 10", "6 8", 3, "", "aabb");
+
+// Find objects a ray crosses, from 0,0 to 20,20 (returns a list of object IDs).
+MyScene.pickRay("0 0", "20 20");
+
+// Like pickRay, but returns full collision detail for each object instead of just IDs.
+MyScene.pickRayCollision("0 0", "20 20");
 ```
+
+`pickPoint`, `pickCircle`, `pickArea`, and `pickRay` each return a space-separated list of object IDs and accept optional `sceneGroupMask`, `sceneLayerMask`, and `pickMode` (`any`, `aabb`, `oobb`, or `collision`) arguments. `pickRayCollision` instead returns a block of collision detail for every object whose collision shape the ray crosses — object ID, contact point, normal, ray fraction, and shape index.
 
 **Debug Options**
 

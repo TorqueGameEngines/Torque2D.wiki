@@ -78,3 +78,14 @@ Sets the sprite texture flipping status for each axis.
 ### getFlip()
 
 Gets the flip status for each axis.
+
+### Complex (per-corner) color
+
+A Sprite can blend a different color at each of its four corners, producing a gradient across the sprite face. Turn on "complex color" mode, then set the corner colors (each given as space-separated `red green blue alpha`). The methods below control it:
+
+* **setUseComplexColor(bool)** — Enables or disables complex (per-corner) color for the sprite.
+* **getUseComplexColor()** — Returns whether complex color is currently enabled.
+* **setComplexColor(topLeft, topRight, bottomRight, bottomLeft)** — Sets all four corner colors at once; each argument is a `red green blue alpha` color.
+* **getComplexColor(cornerID)** — Returns a single corner's color as `red green blue alpha`. `cornerID` is 1–4.
+* **fadeToComplex(cornerID, targetColor, rate)** — Fades corner `cornerID` (1–4) toward `targetColor` (a `red green blue alpha` value) at `rate` color units per second. Returns whether the fade started; the corner keeps changing until it reaches the target or the fade is cancelled.
+* **fadeToTimeComplex(cornerID, targetColor, time)** — Same as `fadeToComplex`, but reaches the target over `time` milliseconds instead of at a fixed rate.

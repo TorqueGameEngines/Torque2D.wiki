@@ -6,7 +6,7 @@ The TextSprite provides a complete solution for displaying text within a Scene. 
 
 # TorqueScript Bindings
 
-* TextSprite
+* [TextSprite](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/TextSprite_ScriptBinding.h)
 * [SceneObject](https://github.com/TorqueGameEngines/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject_ScriptBinding.h)
 
 # Exposed Fields

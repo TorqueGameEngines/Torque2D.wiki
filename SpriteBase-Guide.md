@@ -18,6 +18,9 @@ The SpriteBase type exposes the following fields in addition to those it inherit
 * **Frame**
  * setImageFrame(int)
  * getImageFrame()
+* **NamedFrame**
+ * setNamedImageFrame(frame)
+ * getNamedImageFrame()
 * **Animation**
  * playAnimation(animationAssetId)
  * getAnimation()
@@ -38,6 +41,14 @@ Sets the object derived from SpriteBase to use the specified image frame.
 
 ```cpp
 %object.Frame = 1;
+```
+
+### NamedFrame (string)
+
+When the ImageAsset uses named cells (explicit/named mode), selects the frame by its name rather than its numeric index. The object must be a static frame provider (i.e. not currently playing an animation).
+
+```cpp
+%object.NamedFrame = "doorOpen";
 ```
 
 ### Animation (animationAssetId)

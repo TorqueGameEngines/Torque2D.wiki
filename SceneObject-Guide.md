@@ -65,7 +65,7 @@ The SceneObject type exposes the following fields in addition to those it inheri
 * **Visible**
  * setVisible (bool) / getVisible
 * **BlendMode**
- * getBlendMode (bool) / getBlendMode
+ * setBlendMode (bool) / getBlendMode
 * **SrcBlendFactor**
  * setSrcBlendFactor (enum) / getSrcBlendFactor
 * **DstBlendFactor**

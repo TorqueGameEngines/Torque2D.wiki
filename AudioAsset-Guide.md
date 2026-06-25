@@ -14,7 +14,7 @@ For an AudioAsset to be valid, it must contain an audio file in the WAV format w
 
 The AudioAsset type exposes the following fields in addition to those it inherits. Shown are the equivalent methods available that perform the same action in setting and getting the respective field:
 
->Note: these methods are only available in C++, there are currently no TorqueScript bindings.
+>Note: AudioAsset exposes no callable script **methods** — the `setX`/`getX` names listed below are the underlying C++ accessors. From TorqueScript you use these as **persistent fields** instead: set them by field assignment (e.g. `%asset.Volume = 0.8;`) or declare them in the asset's `.asset.taml` file (see the examples below).
 
 * **AudioFile**
  * setAudioFile(string)
