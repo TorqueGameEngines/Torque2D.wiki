@@ -22,8 +22,9 @@ We are between versions 3.5 and 4.0 and some of these tutorials may have become 
  * [Fill Battle Tutorial](wiki/Fill-Battle-Tutorial)
 * Networking
  * [Checkers Tutorial](wiki/Network-Tutorial)
-* Platform Development - building for every platform (Windows, macOS, Linux, Android, iOS) is now covered in one place:
+* Platform Development - building for every platform (Windows, macOS, Linux, Android, iOS, Web) is now covered in one place:
  * [Building from Source](wiki/Building)
+ * [Web Deployment Guide](wiki/Web-Deployment-Guide)
 * [Video Tutorials](http://www.youtube.com/playlist?list=PL2qcFH6DaIoeVS8PH8ouXcOKULMRvVzoW)
 
 ### Community

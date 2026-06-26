@@ -25,7 +25,7 @@ Multi-config generators (Visual Studio, Xcode) pick the configuration at build t
 | Linux | `./build-linux.sh` | one-shot (configures **and** compiles) |
 | Android | open `engine/compilers/android-studio` | `./gradlew assembleDebug` |
 | iOS | `cmake … -DCMAKE_SYSTEM_NAME=iOS …` | `cmake --build build/ios --config Debug` |
-| Web | — | not yet available (migration in progress) |
+| Web | `./generate-emscripten.sh` (needs emsdk) | `cmake --build build/emscripten -j`, then serve over HTTP |
 
 ---
 
@@ -101,9 +101,9 @@ The simplest path is to open the **`engine/compilers/android-studio`** folder as
 
 For now the build targets **arm64-v8a only** — it's the one ABI we ship prebuilt FreeType and OpenAL for. The APK builds today; actually running it on a device (engine startup, loading assets out of the APK, and GLES rendering) is still being verified.
 
-## iOS (arm64 simulator)
+## iOS (arm64)
 
-iOS is the least finished platform: it **builds and links** today, but running in the Simulator (and bundling the asset tree into the app) is still being worked out — so treat this as a "compiles cleanly" milestone rather than a play-your-game one. You'll need the full **Xcode** app and CMake.
+iOS **builds, runs, and is verified** on both the simulator and a real device (arm64) — the editor renders, the GUI scale is correct, and touch input works. You'll need the full **Xcode** app and CMake.
 
 Generate and build for the simulator like this:
 ```
@@ -113,11 +113,30 @@ cmake -S . -B build/ios -G Xcode -DCMAKE_SYSTEM_NAME=iOS \
 cmake --build build/ios --config Debug
 ```
 
-For a real device instead of the simulator, drop the `-DCMAKE_OSX_SYSROOT=iphonesimulator` line, set your Apple development team, and enable code signing.
+For a real device instead of the simulator, use `./generate-xcode-ios-device.command` (it configures with `-DCMAKE_OSX_SYSROOT=iphoneos`). Supply your signing identity either with `-DTORQUE_IOS_TEAM=<10-char team id>` or by picking the team in Xcode's **Signing & Capabilities** tab; a free Apple ID works for running on your own device. The maintainer reference `cmake/BUILD-PLATFORM-NOTES.md` in the engine repo has the full device-signing notes.
 
-## Web (Emscripten)
+## Web (Emscripten / WebAssembly)
 
-**Not yet available.** The Emscripten / WebAssembly target is being migrated to the CMake build and cannot be produced from the current setup yet. This page will be updated when it lands.
+The Web target builds and runs in-browser. It needs the **Emscripten SDK (emsdk)**; everything else goes through the same CMake build. Full walkthrough and limitations are in the **[Web Deployment Guide](Web-Deployment-Guide)** — the short version:
+
+1. Install and activate emsdk once, then activate it in your shell:
+   ```
+   git clone https://github.com/emscripten-core/emsdk
+   cd emsdk && ./emsdk install latest && ./emsdk activate latest
+   source ./emsdk_env.sh        # emsdk_env.bat on Windows cmd
+   ```
+2. From the repo root, configure with the helper (it runs `emcmake`), then build. A `make` program must be on your PATH.
+   ```
+   ./generate-emscripten.sh                 # = emcmake cmake -S . -B build/emscripten -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug
+   cmake --build build/emscripten -j
+   ```
+3. Run it by serving the output over **HTTP** (a browser won't load it from `file://`):
+   ```
+   cd build/emscripten && python -m http.server 8000
+   # then open http://localhost:8000/Torque2D_DEBUG.html
+   ```
+
+The bundle is `Torque2D_DEBUG.{html,js,wasm,data}` in `build/emscripten` (it stays there — it's a web bundle, not run from the repo root like the desktop builds). Verified with **emsdk 6.0.1**.
 
 ---
 
