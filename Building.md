@@ -99,7 +99,7 @@ On Android the engine is built as a shared library (`libtorque2d.so`) and bundle
 
 The simplest path is to open the **`engine/compilers/android-studio`** folder as a project in Android Studio and press Run. From a terminal, that same folder builds with `./gradlew assembleDebug`.
 
-For now the build targets **arm64-v8a only** — it's the one ABI we ship prebuilt FreeType and OpenAL for. The APK builds today; actually running it on a device (engine startup, loading assets out of the APK, and GLES rendering) is still being verified.
+For now the build targets **arm64-v8a only** — it's the one ABI we ship prebuilt FreeType and OpenAL for. The APK **builds and runs**: it's been verified on a real device (a Pixel 7 Pro on Android 13) — the engine starts up, loads its assets out of the APK, brings up OpenGL ES, and the editor renders with text. The only known gap is that a few stylized editor heading fonts render blank (see the [Android Development Guide](Android-Development-Guide) for the details); your normal UI text is fine.
 
 ## iOS (arm64)
 
