@@ -124,6 +124,8 @@ OpenAL automatically performs automatic culling of sounds which should not be he
 ### Multiple Sounds
 By default, the OpenAL implementation will detect how many audio sources can be played at the same time.  The default is 16 but this depends on the audio hardware.
 
+When every voice is in use and a new sound needs to play, the engine culls (stops) the quietest sound currently playing to free a voice.  This is usually harmless for short effects, but a *looping* sound that gets culled restarts from the beginning when it is given a voice again — so in a busy scene your background music can jump back to the start.  To protect a sound from this, mark it with the [Priority](AudioAsset-Guide#priority-bool) field: a priority sound is only culled when every other playing sound is also a priority sound.  Music is the typical case.
+
 Also, loading all sounds at once will cause framerate stutters, even if they are preloaded. One way to solve this is by spreading out the creation code for your objects by 20-50 milliseconds by using scheduling functions.  You might also consider using a non-animated loading screen.
 
 Having multiple sounds at maximum volume (1.0) directly in front of the listener will cause distortion.

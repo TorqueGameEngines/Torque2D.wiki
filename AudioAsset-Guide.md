@@ -31,6 +31,9 @@ The AudioAsset type exposes the following fields in addition to those it inherit
 * **Streaming**
  * setStreaming(bool)
  * getStreaming()
+* **Priority**
+ * setPriority(bool)
+ * getPriority()
 
 In the list above, only "AudioFile" is mandatory, all others are completely optional. Here's an example of the most basic form of an AudioAsset where only the mandatory field "AudioFile" is specified:
 
@@ -93,5 +96,21 @@ To stream the audio file from the disk instead of loading the entire file into m
  AssetName="level1Music"
  AudioFile="TD_Medieval_GameplayAudio.wav"
  Streaming="true"
+/>
+```
+
+### Priority (bool)
+
+Only so many sounds can play at once — see [Multiple Sounds](Audio-Guide#multiple-sounds) in the Audio Guide (the default limit is 16). When that limit is reached and a new sound needs a voice, the engine stops ("culls") the quietest sound that is currently playing to make room. A quiet, non-positional looping sound such as background music is an easy target, and a *looping* sound that gets culled restarts from the beginning the next time a voice frees up — so a busy scene can make your music jump back to the start mid-track.
+
+Set this field to "true" to protect a sound from that: a priority sound is only culled when *every* other playing sound is also a priority sound. Background music is the usual case.
+
+```xml
+<AudioAsset
+ AssetName="level1Music"
+ AudioFile="TD_Medieval_GameplayAudio.wav"
+ Looping="true"
+ Streaming="true"
+ Priority="true"
 />
 ```
