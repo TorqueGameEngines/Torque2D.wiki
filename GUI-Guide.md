@@ -3,6 +3,27 @@ The GUI system in T2D allows you build dialogs with controls to handle things li
 
 _Please note: This documentation applies to version 4.0 (including early access versions of 4.0) and onward. Much of this information will not apply to previous versions of the engine._
 
+## Who this guide is for
+
+This guide is about **building GUIs by hand, in script**. Every control is covered here: what it does, which fields you set, which callbacks it sends you, and which parts of a profile it actually uses. If you like typing out your screens, or you want to know exactly what a control is doing under the hood, you're in the right place.
+
+There is another way to do it. Torque2D 4.0 ships with a **GUI Editor** where you drag controls onto a canvas, drag them around until they look right, and save the result. It will write the file for you. Most people will get a screen finished faster that way, and you can always open the saved file and keep working on it by hand — it's the same file either way.
+
+**→ [Gui Editor Guide](Gui-Editor-Guide)**
+
+### A word about themes
+
+You'll see the word **theme** in the editor and in some example files. A theme is a bundle of ready-made profiles, borders, and cursors that gives a whole screen a matching look, so you don't have to invent a fill color for every button you make. Themes are really built *for* the editor — it creates them, edits them, and puts the right one on each control as you drop it.
+
+If you're hand-coding, **you don't need a theme at all.** You can write your own profiles exactly as this guide describes and never think about it again. That's what the rest of this page assumes.
+
+If you do want to use one by hand, the short version is: a theme is an object that owns a pile of profiles, and you fetch one out of it and assign it like any other profile.
+
+    %profile = %theme.getProfile("Button");
+    %myButton.setProfile(%profile);
+
+Themes, how they're made and what's in them, are covered in the [Gui Editor Guide](Gui-Editor-Guide).
+
 # Overview
 
 All GUI controls inherit from a single object aptly called GuiControl. GuiControl inherits from SimGroup which means that it can hold other controls inside of it. Each control has a set of its own properties, such as position and extent, and a set of shared properties which are contained in a different object called a GuiControlProfile. Every control needs to have a profile. The profile contains values such as the fill color. So the obvious question is: why do it this way? There are several advantages. First, you could change the entire look of a control simply by giving it a different profile.  You could also change a value of a profile and immediately affect every control that uses it. So if all your buttons share a single button profile, you can change the button profile in one place and every button will change. This idea has been used with great success in other programming fields like web development where HTML and CSS fill the same roles as controls and profiles.
@@ -38,13 +59,45 @@ This is the position of the top left corner of the control with (0,0) being the 
 This is the width and height of the control. The extent will change automatically when its parent's extent changes based on the values of HorizSizing and VertSizing which are covered next. There's also a callback when the extent changes called onExtentChange(). It is important for SceneWindows to catch this to adjust their camera ratio. More on that in the SceneWindow section below. As you would expect, MinExtent is the smallest possible extent.
 
 ### HorizSizing and VertSizing
-Here's where things get confusing. These settings determine how a control is repositioned and resized when its parent is resized. This is based on its related size/position when it is added to its parent. The possible options are center, relative, left/top, right/bottom, and width/height.
+These two settings answer one question: **when the parent gets bigger or smaller, what happens to this control?** You set them once, and from then on the control looks after itself. HorizSizing handles left-and-right, VertSizing handles up-and-down, and you can pick a different option for each.
 
-1. Center: The control will stay centered in its containing parent. The extent of the object will not change - only the position.
-2. Relative: The control will maintain the same position and extent to its parent. So if the parent doubles in size so will the control. Also the distance between the edges will double. Basically this matches zooming in and out on the GUI.
-3. Left/Top and Right/Bottom: Any change to the parent's size will be applied to the distance between the control and the specified edge which effectively anchors the control to the opposite edge.
-4. Width/Height: These settings allow the only extent of the control to change. So the control will remain the same number of pixels from the edges of its parent. This is kind of like anchoring the control to both edges.
-5. Fill: This is new experimental option that attempts to have the control fill the entire content area of its parent. This will likely become a heavily used option in the future but may be a little unstable for now.
+Each option is named after the thing that *stays put*. Here they are:
+
+| HorizSizing | VertSizing | What stays put |
+| --- | --- | --- |
+| `anchorLeft` | `anchorTop` | That edge. The control keeps its size and hugs the left (or top). |
+| `anchorRight` | `anchorBottom` | That edge. The control keeps its size and hugs the right (or bottom). |
+| `width` | `height` | Both edges. The control stretches, staying the same distance from each side. |
+| `center` | `center` | Neither edge. The control keeps its size and stays in the middle. |
+| `scale` | `scale` | Nothing. Everything grows and shrinks together, like zooming a picture. |
+| `fill` | `fill` | Nothing. The control takes up the parent's whole content area. |
+
+A few notes on the ones that trip people up:
+
+* **`anchorLeft` and `anchorRight` are the everyday choices.** A button in the top-left corner of a window wants `anchorLeft` / `anchorTop`. A Close button in the bottom-right wants `anchorRight` / `anchorBottom`. The control never changes size — it just stays where you put it.
+* **`width` and `height` stretch the control.** A text field that should always run the full width of a dialog, with a 10 pixel gap on each side, wants `width`. Both gaps stay 10 pixels no matter how wide the dialog gets.
+* **`scale` scales everything**, including the gaps. Double the parent and the control doubles too. This is great for a whole screen that should zoom to fit, and usually wrong for a single button (you'll get a giant button).
+* **`fill` is the easy one.** If a control is the only thing inside a window or a panel and should simply take up all of it, use `fill` for both. You don't have to work out any numbers.
+
+One thing to watch with `fill`: inside a **scroll control**, it only works on an axis that isn't scrolling. That makes sense if you think about it — if the content can scroll downward forever, there's no "whole height" to fill. So a tall list inside a scroller usually wants `fill` across and `anchorTop` down. If you set `fill` on an axis that scrolls, the control will quietly ignore it.
+
+#### The older names
+
+Before 4.0 Early Access 3 these options were called `left`, `right`, `top`, `bottom` and `relative`, and they were named backwards — `right` actually pinned the **left** edge, and `left` pinned the **right** one. It caught out just about everybody, so the names were changed to say what they do.
+
+**Your old files and scripts still work.** The engine still understands every one of the old names, so nothing you've already written needs touching:
+
+| Old name | New name |
+| --- | --- |
+| `right` | `anchorLeft` |
+| `left` | `anchorRight` |
+| `bottom` | `anchorTop` |
+| `top` | `anchorBottom` |
+| `relative` | `scale` |
+
+`center`, `width`, `height` and `fill` never changed.
+
+The one thing to know is that files are now **saved** with the new names. So if you save a GUI with 4.0 Early Access 3 and then open it in an older build of the engine, that older build won't recognize `anchorLeft` and your sizing will come out wrong. It only matters if you're moving files backwards to an older engine.
 
 ### Profile
 This is the GuiControlProfile that the control will use. The profile holds a lot of information on how a control should look and can be quickly swapped to change the entire look of a control. See below for more.
@@ -135,6 +188,23 @@ Up to this point, we've covered in a general way how the Gui system works. This 
 All controls inherit from the GuiControl and it is extremely useful both as a container and for displaying text. The GuiControl renders using the standard fillColor and border settings. If you add text to the GuiControl then it will be rendered in the content section of the control. Here is an example of a plain GuiControl rendered over the Truck Toy.
 
 ![GuiControl Example](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/GUI_Images/GuiControl.png)
+
+**Methods**
+These are on every control, since everything inherits from GuiControl. A few of them are new in 4.0 Early Access 3 and solve problems that used to be genuinely puzzling.
+
+* **applySizing()** - Applies the control's HorizSizing and VertSizing right now, against the parent's current size.
+
+    This is the fix for *"I set my sizing to `fill` (or `center`) in script and nothing happened."* Sizing flags are normally only looked at when the parent gets resized, so setting one just sits there until something else moves. That's fine for the options that describe what to do about a *change* in size, but `fill` and `center` describe where a control should always be, so they look broken until something jostles the layout. Call this and they take effect immediately. It does nothing if the control has no parent yet.
+
+* **childrenReordered()** - Tells the control that the order of its children has changed, so a container that arranges its children — a chain, a grid, a frame set — puts them in their new places.
+
+    Adding and removing children already sorts itself out. This is for when you've kept the *same* children and just shuffled them, with reorderChild() or one of the SimSet ordering methods. Those change the order quietly, so you have to say so afterwards.
+
+* **pullIntoView()** - If the control has ended up completely outside its parent, this brings it back where you can see it. Returns true if it had to move anything. Useful after you've moved a control into a smaller container and it's vanished.
+
+* **rendersChildren()** - Returns true if this control actually draws its children. Most do. Some, like a text edit, never will, so putting children inside them just hides them.
+
+* **canBeChildOf(%parent)** - Asks whether it makes sense for this control to live inside the given one. Nearly everything says yes; a tab page only says yes to a tab book. Note this is a *question*, not a rule — add() will still put a control wherever you tell it to, so this is for checking before you do something rather than for stopping yourself.
 
 ## GuiCanvas
 The GuiCanvas is a very special control that sits at the root of the GuiControl tree. There is only one canvas: a named variable aptly called "Canvas". This is initiated through createCanvas(). The canvas can then set a GuiControl as its content and show additional GuiControls as dialogs. Details of all the functions available to the canvas can be found in the Doxygen documentation. A simple review of the code shows that the canvas does not use a GuiControlProfile at all. Like other controls, it uses position and extent.
@@ -246,6 +316,10 @@ Brace yourself. There's a lot!
 
 ## GuiButtonCtrl
 This is designed to be a button, but functionally it is the same as a basic GuiControl that interacts with the mouse or with touch. This is because the button can also act as a container for children. Buttons also support easing for the fill color during default rendering. Easing will likely expand to other controls in the future.
+
+The button's caption is the **Text** field it inherits from GuiControl. A button you don't give any Text to is simply blank — which is what you want when the picture on the button *is* the label, like an arrow or a keyboard key.
+
+_A note if you're upgrading: buttons used to start out with the word "Button" on them, and there was no way to get rid of it. A blank caption is saved as "no caption at all", and reading that back put "Button" straight back on. So blank buttons wouldn't stay blank. Buttons now start with no caption, which also means check boxes and radio buttons — which take their text from the button — no longer say "Button" when you forget to name them._
 
 **Settings**
 * **command** - The button evaluates the contents of the command string if the button is clicked or otherwise activated. If no command is given, the button instead will call the onAction() callback.
@@ -389,6 +463,9 @@ Only a GuiTabPageCtrl can be added to the book as a child. To work as intended, 
 **Methods**
 * **selectPage(%pageIndex)** - Selects the active tab by a zero-based index.
 * **selectPageName(%pageName)** - Selects the active tab by the name that appears on the tab. This is the text or textID field inherited from GuiControl.
+* **addPage()** - Adds a fresh page to the end of the book and gives it a tab. Saves you building a GuiTabPageCtrl yourself and getting its position and extent right, which is fiddly. The new page is empty and ready for you to add children to.
+
+_A note if you're upgrading: a tab book with no pages in it used to render as nothing at all — not even an empty tab strip — which made it look like the control was broken when really it was just empty. It now draws its strip either way, so an empty book looks empty instead of looking missing._
 
 ## GuiTabPageCtrl
 The only possible child control of the tab book above. The GuiTabPageCtrl is basically a special container. It's profile is used to render the page section of the tab book when the page is active. The page should be set to use the entire area of the book and will be resized as needed. The text set on this control will be used in its matching tab. Here's an image to recap how the book and page work together.
@@ -400,6 +477,10 @@ The only possible child control of the tab book above. The GuiTabPageCtrl is bas
 
 ## GuiScrollCtrl
 This control is a simple container with scrollbars if the contents happen to overflow the container. The control's profile will be applied like other controls with margin on the outside, then the border, and last the padding. The actual scrollbars will appear between the border and the padding and the padding will appear within the scrolled area between the child controls and the border. Child controls should always be placed at positive coordinates. The scrollable area will not extend to the left or top past zero.
+
+**The scrollbar takes up room now.** A child that sizes itself against the scroll control — anything using `fill`, `width` or `height` — is measured against the space that's actually left over once a visible scrollbar has had its share. Before Early Access 3 the child was handed the full width, bar and all, so the last part of it was drawn underneath the bar and cut off. If you had text in that spot you'd see it end in a chopped-off letter. You don't need to do anything about this; it just works now.
+
+The rule for `fill` inside a scroller is worth repeating from the sizing section above: **you can fill an axis that isn't scrolling.** If your vertical bar is on and your horizontal bar is `alwaysOff`, then `fill` across is fine and `fill` down is not — there's no fixed height to fill when the content can keep going. Setting it on a scrolling axis is quietly ignored rather than breaking anything.
 
 _Some quick terminology: The scrollbar has arrow buttons on either end of it. The moving part between the arrow buttons is called the thumb. The thumb moves along the track._
 
@@ -594,6 +675,26 @@ This control allows you to create a list with each item in its own box. The main
 * **AllowMultipleSelections** - If true, the user can hold shift or ctrl to select multiple items. Methods that return the selected item will return the first item if multiple items are selected. Defaults to true.
 * **FitParentWidth** - This value changes how the ListBox sets its horizontal extent. If this is true, then the ListBox will match the content area width of its parent. You will likely want the place the control at horizontal position zero if you use this. If false, the horizontal extent will expand or shrink to fit the widest item in the list.
 
+**Saving a list's items**
+Items used to live only in memory — you added them with addItem() every time your GUI woke up, and a list saved to a file came back empty. As of 4.0 Early Access 3, a list box **saves its items along with everything else**, so a difficulty picker or a language menu can just be part of the file.
+
+In a TAML file the items sit inside the control like this:
+
+    <GuiListBoxCtrl
+        Position="10 10"
+        Extent="120 90"
+        FitParentWidth="true">
+        <GuiListBoxCtrl.Items>
+            <Item Text="Easy" Id="10" />
+            <Item Text="Normal" Id="20" Selected="true" />
+            <Item Text="Hard" Id="30" Active="false" Color="255 0 0 255" />
+        </GuiListBoxCtrl.Items>
+    </GuiListBoxCtrl>
+
+Only **Text** is required. Leave the others off and they take their normal defaults, so a plain list is just a row of Text values. **Id** is your own number for the row, **Selected** starts the row selected, **Active** set to false grays it out, and **Color** puts a small colored dot beside the text.
+
+You can still add items in script whenever you like — nothing about addItem() has changed. This just means you don't *have* to.
+
 **Callbacks**
 All these callbacks pass the item index, the item text, and the item ID as parameters.
 * **onSelect** - Called when an item is selected.
@@ -636,6 +737,8 @@ The standard profile is used to render each item. The highlight state (HL) is us
 * **setItemText(index, text)** - Sets the text at a given index.
 * **sortByAText([ascending])** - Sorts the list by the item text. An optional direction can be provided. True is ascending. False is descending.
 * **sortByID([ascending])** - Sorts the list by the item ID. An optional direction can be provided. True is ascending. False is descending.
+* **getItemList()** - Returns the whole list — every row with its ID, color and state — as a single string. You aren't meant to read this string yourself, just hold on to it.
+* **setItemList(list)** - Throws away every row and rebuilds the list from a string you got out of getItemList(). Handy for saving a list off, swapping it for another, and putting the first one back. It's also forgiving if you want to write one by hand: each line is a row, and anything you leave off takes its default, so `"Easy\nNormal\nHard"` gives you three plain rows.
 
 ## GuiDropDownCtrl
 This control is a cross between a button, a list box and a scroll control and it can do many of the same things as all three of those controls. The result is a classic drop down control that shows a list of options when clicked.
@@ -651,6 +754,15 @@ _Please note: In versions of Torque2D before 4.0, this control was called a GuiP
 * **ScrollBarThickness** - Thickness of the scrollbar in pixels.
 * **ListBoxProfile** - The profile used by each item in the list box that appears in the drop down.
 
+**Saving a drop down's items**
+Just like the list box above, a drop down now **saves its items** with the rest of the control, so the choices can live in the file instead of being added in script every time. The shape is the same, with the control's own name on the node:
+
+    <GuiDropDownCtrl.Items>
+        <Item Text="Red" Id="10" />
+        <Item Text="Green" Id="20" />
+        <Item Text="Blue" Id="30" />
+    </GuiDropDownCtrl.Items>
+
 **Callbacks**
 * **All GuiButtonCtrl callbacks**
 * **All GuiListBoxCtrl callbacks**
@@ -661,6 +773,7 @@ _Please note: In versions of Torque2D before 4.0, this control was called a GuiP
 * **All GuiButtonCtrl methods**
 * **All GuiListBoxCtrl methods** - With the exception of the multiselect methods. The drop down can only select one item at a time.
 * **GetText()** - Simply returns the currently selected text.
+* **getItemList() and setItemList(list)** - Work exactly as they do on the list box above. Note that GetText() answers with the *selected* item, so it's not the way to read a drop down's Text field.
 
 ## GuiDragAndDropCtrl
 This handy utility control can be moved by the cursor for drag-and-drop behavior. It renders just like a standard GuiControl in the normal state. Much of its power comes from callbacks that allow script to implement custom behavior.
@@ -802,10 +915,16 @@ The tree view displays the contents of a Sim Set or file system. This control is
 
 _Please note: This control was rewitten for Torque2D 4.0 Early Access 3.0. As such, its fields, methods and behaviors are different and older code will likely need to be updated to work as intended._
 
+**Settings**
+* **IndentSize** - How many pixels each level of depth steps in by. Leave it at 0 and the tree uses its own row height, which is what it has always done. Set it to something smaller — 12 works well — if your tree gets deep and you're running out of room for the text.
+* **IconImage** - An image asset whose frames are used as little pictures on each row. Set this if you want icons; leave it off and rows are just a triangle and some text.
+* **IconSize** - How big to draw those icons, in pixels. The art is never blown up larger than it really is, so if you point this at 16 pixel art and ask for 32, you'll still get 16.
+
 **Callbacks**
 * **onClick(%obj)** - Called when a line is clicked in the tree. Includes the object that the line represents.
 * **onDoubleClick(%obj)** - Called when a line is double-clicked in the tree. Includes the object that the line represents.
 * **onGetObjectText(%obj)** - Called when the tree is about to generate the text for an object. If text is returned it is used instead.
+* **onGetItemIcon(%obj)** - Called when the tree wants to know which picture to draw on a row. Return the frame number you want from IconImage. This is only called if you've set IconImage, and it's how you give different kinds of object different icons.
 
 **Profile Fields Used**
 Like the ListBoxCtrl, each line of the tree is rendered using the profile. A triangle and focus line is drawn using the reverse of the fill state (between normal state and selected state).
@@ -818,6 +937,8 @@ Like the ListBoxCtrl, each line of the tree is rendered using the profile. A tri
 * **getItemOpen(%index)** - Returns true if the item based on the given index is open.
 * **getItemParent(%index)** - Returns the index of the parent of the given item.
 * **refreshItemText(%index)** - Causes the tree to update the text of the given item. Use the onGetObjectText callback to directly change the text.
+* **refreshItem(%index)** - Refreshes a whole row — its text and its icon. Use this instead of refreshItemText if the row's picture might have changed too.
+* **getItemIcon(%index)** - Returns the frame number currently being drawn on the given row.
 
 ## GuiFrameSetCtrl
 The frame set is a powerful, complex control that breaks a space up into specific frames that can be adjusted in size using a bar between them. This is common behavior in many apps today and greatly improves the user experience. If a window is a direct child of a frame set then it can be dragged out into a floating window by the user. It can then be placed into a new frame if desired or placed into an exsiting frame to form a tab book. When a control is added as a child to the frame set, the frame set tries to add it to the first empty frame available starting with the left-top-most empty frame.
@@ -839,3 +960,7 @@ The GuiFrameSetCtrl only uses its profile to render the dividers between frames.
 * **createHorizontalSplit(%frameID)** - Splits the given frame so that there is a left frame and a right frame. The new IDs for these frame are returned as a pair with the left frame first.
 * **anchorFrame(%frameID)** - In a pair a frames, one must always be anchored. An achored frame tries to maintain its size when a parent resizes. This sets a frame to anchored based on the frameID.
 * **setFrameSize(%frameID, %size)** - Sets the width or height of a given frame.
+* **getFrameLayout()** - Returns the whole arrangement — every split, how big each frame is, and which control is sitting in it — as a single string. Like the list box's getItemList(), you aren't meant to read it, just keep it.
+* **setFrameLayout(%layout)** - Rebuilds the arrangement from a string you got out of getFrameLayout() and lays the children out again.
+
+_Why you'd want those two: a frame set throws a frame away when the control inside it is removed. So if you take a control out and put it back, you don't get your layout back — the frame is gone. Grabbing the layout first with getFrameLayout() and restoring it afterwards is how you put things back the way they were. If the saved layout mentions a control that isn't there anymore, that frame just comes back empty._

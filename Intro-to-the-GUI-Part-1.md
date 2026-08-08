@@ -228,6 +228,8 @@ Remember the difference between the two and all is well:
 * GuiProfiles will want to load only image files. 
 * 2 new GuiControls: GuiImageButtonCtrl and GuiSpriteCtrl were introduced in T2D MIT and use the asset system. They will require the image file as well as an asset definition file. Additionally, when using these 2 objects be sure to declare the location, file extension, recursive option, and dependancy if necessary within the module.taml of the module you are working with.
 
+> **Out of date as of 4.0 Early Access 3:** GuiImageButtonCtrl no longer exists. It was there to put a different picture on a button for each of its four states, and a profile's imageAsset already does exactly that — so an ordinary GuiButtonCtrl wearing a four frame image does the same job. See the [GUI Guide](GUI-Guide) for how imageAsset works. GuiSpriteCtrl is unchanged.
+
 **Review**
 
 Your directory should now look the same as the directory at the end of Section 3 above with images added within the correct subfolders. A final image of the directory here was purposefully not included so that you don't rely upon it when placing the image files. It is good practice to remember where your assets are declared and where they should go. The only files we have added in this section are image files or the relevant .asset.taml files.

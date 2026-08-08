@@ -52,6 +52,8 @@ We are between versions 3.5 and 4.0 and some of these tutorials may have become 
 * Behaviors
     * [Behavior Connections](wiki/Behavior-Connections)
 * [Blending Modes](wiki/Blending-Guide)
+* [GUI](wiki/GUI-Guide) — building screens in script, and every control explained
+    * [Gui Editor](wiki/Gui-Editor-Guide) — building screens by dragging, plus themes and the Profile Editor
 * [Input](wiki/Input-Guide)
 * [Math](wiki/Math-Guide)
 * [Physics](wiki/Physics-Guide)
