@@ -250,6 +250,13 @@ The following methods are available to configure the explicit cells:
 * getExplicitCellCount()
 * getExplicitCellWidth()
 * getExplicitCellHeight()
+* getExplicitCellOffset()
+* getExplicitCellName()
+* getExplicitCellIndex()
+
+The last two are the pair that connect an image to an animation built on it: "getExplicitCellName()" takes a cell index and returns what that cell is called, and "getExplicitCellIndex()" takes a name and returns the cell's index, or -1 if no cell answers to it.
+
+Both of these answer whether or not explicit mode is currently on, because the cells outlive the mode.  The methods that *change* the cells still require it.
 
 Without going into detail on each of these calls as the relevant information can be found in the script-binding referenced at the top of this document (also in the automatically produced reference documentation), an overview of this process can be shown.
 
@@ -284,13 +291,21 @@ The "addExplicitCell" call (as can be seen in the documentation) takes the follo
 
 These are the vital parameters of any cell.  The "cellOffsetX" and "cellOffsetY" specify the position of the cell top-left relative to the image top-left i.e. the X/Y offset from the top-left of the image.  The "cellWidth" and "cellHeight" obviously specify the width and height of that cell. The "regionName" defines the name of the frame, which can then be used when assigning an image frame to an object like a Sprite.
 
-If no "regionName" is specified, it will automatically be assigned a frame number as its name. If all cells are unnamed, the order of these cells in the list is the order in which frame numbers will be allocated i.e the first unnamed cell will be frame#0, the second frame#1 etc. If you have a mix of named and unnamed cells, the unnamed cells are given a "frame number" name which corresponds to its position in the index list. It is highly recommended if you start naming cells, that all cells in the asset are given a name.
+If no "regionName" is specified, one is assigned for you, so that every cell of an explicit image can always be addressed by name.  The name is "Frame" followed by the cell's own index - so a set of cells with no names at all comes out as "Frame0", "Frame1", "Frame2" and so on, matching the index shown beside each cell in the Asset Manager.
+
+If that name is already taken by another cell, the next free one is used instead.  So in a list where "Frame2" already belongs to a named cell, the unnamed cell at index 2 becomes "Frame3".  This is not an unusual case: deleting a cell from the middle of a list renumbers every cell after it, so the names and the indices stop lining up as soon as you edit.
+
+A cell that already has a name is never renamed, since any animation naming that cell would stop finding it.
+
+It is still worth naming your cells yourself if they mean anything - "head" and "torso" survive a re-cut in a way that "Frame3" only technically does.
 
 You can have as many cells as you wish, they can overlap, the same cell regions can be specified more than once without issue if it helps.  In other words, you are free to do what you like.
 
 You can use the "insertExplicitCell()" to insert a cell into an existing list and "removeExplicitCell()" to remove a cell from the list.
 
-You **must** remember to set explicit mode to "true" prior to saving the asset otherwise the explicit cell details won't be saved.
+The explicit cells are saved whenever there are any, whether or not explicit mode is on at the time.  The cells are authored data and outlive the mode being switched off, so turning it off and on again gets them back - and any animation naming those cells keeps working.
+
+> **Changed in 4.0.**  Saving used to write the cells only while explicit mode was "true", so saving with it switched off deleted every cell in the file permanently.  You no longer have to remember to switch it back on before saving.  As a consequence a file now records ExplicitMode explicitly whenever it has cells, so that a file with cells and the mode off is read back that way; a file written before this, which has cells and says nothing, is still read as explicit mode on.
 
 ### TAML Format
 
