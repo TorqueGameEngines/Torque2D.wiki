@@ -38,7 +38,8 @@ Torque2D 4.0 "Rocket Edition" is in **Early Access 4**. The engine guides below 
 
 ### Torque 2D Engine References
 
-* [Doxygen Engine Documentation](http://torquegameengines.github.io/Torque2D/TorqueScriptDocs/html/index.html)
+* [TorqueScript Reference](https://torquegameengines.github.io/Torque2D/TorqueScriptDocs/html/index.html) - every script class, method and function, generated from the engine source
+* [Engine Reference](https://torquegameengines.github.io/Torque2D/Torque2DDocs/html/index.html) - the C++ engine, for anyone working on Torque2D itself
 * [Animation](wiki/Animation-Guide)
 * [Asset Manager](wiki/Asset-Manager-Guide)
     * [All Assets](wiki/AssetBase-Guide)
