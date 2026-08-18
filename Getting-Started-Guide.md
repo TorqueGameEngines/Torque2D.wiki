@@ -697,7 +697,7 @@ GameScene.setDebugOn("fps");
 
 A frame counter appears in the corner. The world is running. There is nothing in it yet.
 
-### The three layers, outermost first
+### The three containers, outermost first
 
 This is the arrangement that confuses everyone, so here it is in the only order that works.
 
@@ -781,10 +781,91 @@ Now add one line to `Level::onAdd`, just before `Canvas.setContent`:
 
 Close the project, open it again. Your drawing is in the middle of your world.
 
+### Now put something behind him
+
+Your hero is standing on nothing. Draw a background — one wide picture, a whole screenful — and
+save it into `sprites/` as `background.png`.
+
+Make an image asset from it exactly as you did for the hero: **File → New Asset → Image Asset…**,
+choose the file, press **Create**. The same three boxes, and no surprises this time.
+
+Now put it in the world. Add this line **underneath** your hero line:
+
+```cpp
+    GameScene.add(new Sprite() { Image = "CoinCaptureGame:background"; Size = "60 45"; });
+```
+
+`Size = "60 45"` is not a guess. Step 6 said `setCameraSize(60, 45)`, so a sprite sixty units wide
+and forty-five tall is exactly one screenful — it fills the view and stops.
+
+Close the project, open it again. **Your hero is gone.**
+
+### Scene layers, and why he vanished
+
+He was not deleted. He is behind the background.
+
+Both sprites went into the world at the same depth, so the engine fell back on the only other
+thing it had to go on: which one was made last. The background was made last, so the background
+draws in front — and it is exactly the size of the screen, so it covers him completely.
+
+**A scene has thirty-two layers, numbered 0 to 31, and every object sits on one.** The engine
+draws layer 31 first and layer 0 last, which means:
+
+- **A bigger number is further back.** Layer 31 is the far distance; layer 0 is pressed up
+  against the glass.
+- **Everything starts on layer 0** unless you say otherwise — which is why your two sprites ended
+  up fighting over the same depth.
+
+Send the background to the back:
+
+```cpp
+    GameScene.add(new Sprite()
+    {
+        Image = "CoinCaptureGame:background";
+        Size = "60 45";
+        SceneLayer = 30;    // a big number is a long way back
+    });
+```
+
+Open it again. Hero on top of background, which is what you wanted a minute ago.
+
+> **The lesson is not "backgrounds need a layer".** It is that two objects on the same layer are
+> ordered by *which was created last*, and that is a miserable thing to depend on. It works right
+> up until something is created in a different order — a coin picked up and replaced, a level
+> built by a loop that runs the other way — and then things draw in front of other things for no
+> reason you can see. Anything whose depth you actually care about belongs on a layer of its own.
+
+Two smaller things while you are here:
+
+- **The background cannot be touched.** It has no collision shape, so your hero walks over it
+  rather than into it. Nothing in Torque2D collides until you give it a shape by hand — step 8
+  does that for the hero, step 10 for the coins and blocks.
+- **Layers are depth, not grouping.** Two objects sharing a layer are at the same distance from
+  the camera and nothing more.
+
+> **In PlanetX.** The same idea, with the numbers given names. `scripts/level.cs` opens with:
+>
+> ```cpp
+> $PlanetX::TileLayer   = 30;
+> $PlanetX::EntityLayer = 20;
+> $PlanetX::BulletLayer = 12;
+> $PlanetX::EffectLayer = 10;
+> ```
+>
+> Terrain at the back, the spaceman and the aliens in front of it, bullets in front of them,
+> explosions in front of everything. None of those numbers is an engine rule — they are four
+> choices made once and then used everywhere, so that no file has to remember what `30` meant.
+> Your game is small enough to write `30` with a comment beside it. When it stops being small, do
+> what PlanetX did.
+
+Hold on to that picture for step 12. The title screen wants a background too, and yours is
+already an asset.
+
 ### Assets, and asset ids
 
-You did not write a file path anywhere. You wrote **`CoinCaptureGame:hero`**, and that is how art
-is referred to everywhere in Torque2D: **`ModuleId:AssetName`**.
+You did not write a file path anywhere. You wrote **`CoinCaptureGame:hero`** and
+**`CoinCaptureGame:background`**, and that is how art is referred to everywhere in Torque2D:
+**`ModuleId:AssetName`**.
 
 What actually happened is that the dialog wrote a small file called `hero.image.taml` next to your
 PNG. That file is the **asset** — it says which picture to use and how to treat it. The PNG is
@@ -1481,8 +1562,10 @@ Press **Ctrl + ~** and pick the **Gui Editor** tab.
 
 > **[SCREENSHOT: the Gui Editor with the CoinCapture title screen open — 1280px wide]**
 
-Drag a sprite control onto the canvas for a background, and three buttons on top of it. Type their
-captions. Then, for the first one, find **Command** in the properties pane and type:
+Drag a **sprite control** onto the canvas for a background, and three buttons on top of it. Set the
+sprite's **Image** to `CoinCaptureGame:background` — the same picture that is already sitting behind
+your hero, earning its keep a second time. Type the buttons' captions. Then, for the first one, find
+**Command** in the properties pane and type:
 
 ```
 CoinCaptureGame.startGame();
@@ -1490,6 +1573,14 @@ CoinCaptureGame.startGame();
 
 Give the root control a name while you are there — the name field is at the top of the properties
 pane — and save with **Ctrl + S** as **TAML**, into `CoinCaptureGame/gui/titleGui.gui.taml`.
+
+> **Find `ClampImage` on that sprite and turn it off.** It is on by default, and on means an image
+> bigger than the control gets pinned to the top-left corner — you see the top-left corner of your
+> picture, blown up, with the rest cropped off the right and the bottom. Turned off, the control
+> centers the image instead and trims the overflow evenly from both sides, which is what you want
+> from a background almost every time. This is not a rule you have to remember so much as a symptom
+> to recognize: **a background that looks wrongly zoomed and shoved into a corner is `ClampImage`.**
+> PlanetX's title screen is a `GuiSpriteCtrl` with `clampImage="false"` for exactly this reason.
 
 That is as much of the Gui Editor as this guide is going to teach you, because the
 **[Gui Editor Guide](Gui-Editor-Guide)** is current, thorough and written for you. This step's job
