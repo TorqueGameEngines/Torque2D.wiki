@@ -222,14 +222,22 @@ it for the rest of the guide.
 ### What it has already been telling you
 
 Most of the screen is the log, and PlanetX has been writing to it since you started. Scroll
-back and you will find lines like these:
+back to where the level began and you will find this:
 
 ```
-PlanetX: level seed 481233
-PlanetX: terrain built in 92 ms
-PlanetX: 47 bugs spawned
-PlanetX: level 1 started - 168 scene objects
+PlanetX: difficulty for level 1 - hp 3 speed 7 damage 10 threshold 0.699999988
+PlanetX: level seed 117650
+PlanetX: terrain built in 529 ms
+PlanetX: objectives 100.169853 apart
+PlanetX: 52 bugs spawned
+PlanetX: 3 brutes spawned
+PlanetX: level 1 started - 111 scene objects
 ```
+
+**Your numbers will not be these**, and that is the point of the second line. Every level is
+built from a fresh random seed, so the seed, how long the terrain took, how far apart the rocket
+and the crystal landed, how many aliens turned up and how many objects that adds up to are
+different every single time you press START. Only the shape of the block stays put.
 
 None of that is the engine talking. Those lines are in PlanetX's own script files, put there by
 whoever wrote them so they could see what their game was doing. You will be adding lines
@@ -622,7 +630,7 @@ live, and importing modules from the library.
 
 ## Step 6 — A world you can see
 
-Open `CoinCapture/CoinCaptureGame/game.cs`. It is nine lines and it is the whole blank game.
+Open `CoinCapture/CoinCaptureGame/game.cs`. It is fourteen lines and it is the whole blank game.
 Replace it with this:
 
 ```cpp
@@ -757,8 +765,6 @@ That folder already exists, and **where you put it matters** — more on that in
 Now press **Ctrl + ~** and pick the **Asset Manager** tab. This is the **Asset Manager editor**,
 and it is where the content of your game gets made.
 
-> **[SCREENSHOT: the Asset Manager editor's library with the new hero image asset — 1280px wide]**
-
 Go to **File → New Asset → Image Asset…**
 
 > **[SCREENSHOT: the New Image Asset dialog with hero.png chosen — 1280px wide]**
@@ -772,6 +778,8 @@ Three boxes:
   your game module; a picture on your desktop belongs to nothing, and Create stays greyed out.
 
 Press **Create**. The asset appears in the library on the left.
+
+> **[SCREENSHOT: the Asset Manager editor's library with the new hero image asset — 1280px wide]**
 
 Now add one line to `Level::onAdd`, just before `Canvas.setContent`:
 
@@ -1437,6 +1445,8 @@ Then **File → New Asset → Animation Asset…**:
 - **Target Folder** — leave it. It offers the folder your image is in, which is `sprites`, which
   your module already declares for `animation.taml`.
 - **Asset Name** — `heroWalk`.
+- **Target Module** — works itself out from the folder, exactly as it did for the image, and you
+  cannot type in it.
 
 > **[SCREENSHOT: the animation editor — palette, stage and timeline — 1280px wide]**
 
