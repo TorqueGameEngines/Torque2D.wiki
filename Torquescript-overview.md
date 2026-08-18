@@ -83,9 +83,11 @@ Anything else works too. **Notepad++** and **Sublime Text** are both fine, and i
 already building the engine you will have **Visual Studio** or **Xcode** open anyway, either
 of which can edit script perfectly well.
 
-There is no debugger for TorqueScript in 4.0. The tool you will actually lean on is the
-**in-engine console**, opened with **Ctrl + Tilde (~)**, where you can inspect objects, call
-methods and `echo` values while the game runs.
+The tool you will actually lean on is the **in-engine console**, opened with **Ctrl + Tilde
+(~)**, where you can inspect objects, call methods and `echo` values while the game runs. See
+the [Console Guide](Console-Guide). A remote script debugger is built in too, but it needs a
+client at the other end and the IDE that provided one is gone, so the console is what most
+people use.
 
 ## Where to go next
 

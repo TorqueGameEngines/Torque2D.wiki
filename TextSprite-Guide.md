@@ -61,7 +61,7 @@ Sets the FontAsset that contains the bitmap font. This must be given in the form
 %font.Font = "ToyAssets:ArialFont";
 ```
 
-For more information on creating an appropriate asset, see the [FontAsset](FontAsset-Guide) guide and further down in the [Additional Information](TextSprite-Guide#fontasset) section.
+For more information on creating an appropriate asset, see the [FontAsset Guide](FontAsset-Guide).
 
 ### Text (string)
 

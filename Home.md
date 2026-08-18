@@ -34,6 +34,7 @@ Torque2D 4.0 "Rocket Edition" is in **Early Access 4**. The engine guides below 
 * [TorqueScript Overview](wiki/Torquescript-overview)
 * [TorqueScript Syntax](https://github.com/TorqueGameEngines/Torque2D/wiki/TorqueScript-Syntax)
 * [Callbacks](wiki/Callback-Guide) — every script hook the engine will call
+* [Console](wiki/Console-Guide) - the command line into your running game
 
 ### Torque 2D Engine References
 
@@ -56,6 +57,8 @@ Torque2D 4.0 "Rocket Edition" is in **Early Access 4**. The engine guides below 
 * [Easing](wiki/Easing-Guide)
 * [GUI](wiki/GUI-Guide) — building screens in script, and every control explained
     * [Gui Editor](wiki/Gui-Editor-Guide) — building screens by dragging, plus themes and the Profile Editor
+* [Project Manager](wiki/Project-Manager-Guide) — starting a project, and the modules it is built from
+* [Asset Manager Editor](wiki/Asset-Manager-Editor-Guide) - making images, animations, particles, fonts and sounds
 * [Input](wiki/Input-Guide)
 * [Math](wiki/Math-Guide)
 * [Noise Generation](wiki/Noise-Generation-Guide)
