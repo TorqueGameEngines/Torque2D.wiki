@@ -23,6 +23,11 @@ The SpriteBase type exposes the following fields in addition to those it inherit
  * getNamedImageFrame()
 * **Animation**
  * playAnimation(animationAssetId)
+
+> **It is `playAnimation` here, but `setAnimation` on a [GuiSpriteCtrl](GUI-Guide#guispritectrl).**
+> The scene object and the GUI control name this differently, so code copied from one to the
+> other fails with an unknown-command warning rather than anything that points at the cause.
+
  * getAnimation()
 
 The following is a complete description of each of these fields.

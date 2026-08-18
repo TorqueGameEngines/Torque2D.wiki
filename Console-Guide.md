@@ -23,13 +23,23 @@ The bottom of the screen is a text box you type into. Everything above it is the
 
 # Running things
 
-Type an expression and press **Enter**. The console echoes what it ran, prefixed with `==>`,
-then whatever the result was:
+Type an expression and press **Enter**. The console echoes what it ran, prefixed with
+`==>`, then anything the line printed:
 
 ```
-==> echo(1 + 1);
+==>echo(1 + 1);
 2
 ```
+
+**Wrap what you want to see in `echo()`.** The console runs your line but throws the result
+away, so a bare expression prints nothing at all:
+
+```
+==>MyHero.getName();
+```
+
+That is the whole output — no error, no value, just the echo of what you typed. It ran
+fine; nobody asked for the answer. `echo(MyHero.getName());` prints it.
 
 Two conveniences worth knowing, because they make the console feel unlike a script file:
 

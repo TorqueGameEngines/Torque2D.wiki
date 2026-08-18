@@ -1,1521 +1,1900 @@
-This guide will take you through the basics of Torque 2d MIT : from obtaining the engine to distributing your work.
+Torque2D is a game engine for making 2D games. This guide takes you from downloading it to
+having a game of your own running on your computer — your art, your character, moving under
+your keys, colliding with things you placed, with a title screen you made in front of it and a
+HUD you built on top of it.
 
-This guide is meant for beginners. We will cover basic TorqueScript techniques as well as provide a brief overview of all the concepts that are required to master Torque2D.
+You do not need to know how to program. You will be writing code before the end of the first
+hour, but every line of it does something you can see.
 
-By the end of this guide, you will have created a functional but simple game and you should be familiar with all of the important Torque2D systems.
+_This guide covers version 4.0 Early Access 4._
 
-> **Please note that this guide is based on the master branch of the Torque 2D MIT engine as of **01/05/14**. The development branch is updated frequently and might contain new functionality which might make the code of this current guide generate errors.**
+> **[SCREENSHOT: the finished game — hero, coins, blocks and the coin counter — 1280px wide]**
 
-- This guide will **NOT** go over the specifics of working with the source code and the different compilers.
-- This guide will **NOT** explain every possible use of each system. 
-- This guide will **NOT** explain how to publishing your game to the App store or on other software portals
+# How the guide is arranged
 
-For in-depth articles on each system, consult the project's wiki, which is constantly being updated by the Torque 2D MIT steering committee.
-You can find the wiki here : https://github.com/TorqueGameEngines/Torque2D/wiki
+It comes in two halves, and the split is deliberate.
 
-**What you need**
+**Act 1 — change a game that already works.** Torque2D ships with a finished game called
+**PlanetX**. You play it, change it, break it on purpose, and then add a feature to it. You
+never sit in front of an empty file wondering what goes in it. By the end of act 1 you have
+written about fifteen lines of code and all fifteen did something you can see.
 
-- A version of git, which can be obtained from https://help.github.com/articles/set-up-git. Make sure you follow the instructions on this download page to properly setup your copy of git.
+**Act 2 — build one of your own.** A new project, from nothing to something playable. Every
+step in act 2 has a matching file in PlanetX doing the grown-up version of the same job, and
+each step ends by naming it. The demo becomes your worked solution — permanently, long after
+you have finished the guide.
 
-- If you are working on Windows, you can use Microsoft Visual Studio 2010 or 2012. The Express edition of Visual Studio is free to use and is more than enough for working with T2D.
+Work through it in order. Each step ends with something on screen, so if a step does not
+produce what it says it should, stop and sort that out before moving on. That is much easier
+than finding out three steps later.
 
-- If you are working on Mac or wish to deploy your game to the iOS platform, you will need to obtain Xcode version 4.5.3 or higher, which you can obtain from https://developer.apple.com/technologies/tools/.
+# What this guide does not do
 
-- TorqueScript is plain text, so any editor works. Visual Studio Code with a TorqueScript extension is the usual choice; see the [TorqueScript Overview](Torquescript-overview) for the options.
+- **It does not teach C++, or ask you to compile anything.** The download is a finished
+  program. If you *want* to build the engine from its source code, that is
+  [Building](Building), and nothing else here depends on it.
+- **It does not teach git.** You will edit the demo directly. If you wreck it beyond repair,
+  download it again.
+- **It is not a reference.** There is no table here listing every field of anything. When you
+  need one, the guide points at the page that has it.
+- **It does not cover everything.** Networking, joints, ropes, terrain, saving player
+  preferences and a dozen other things are all in the engine and all have their own pages.
+  None of them is needed for a first game.
 
+# What you need
 
-### **The Schema File**
+- **A computer running Windows or macOS.** Linux works, but there is no ready-made download
+  for it — you build it yourself, which is [Building](Building).
+- **A text editor.** Game code in Torque2D is plain text. Notepad or TextEdit will do it;
+  something with syntax highlighting, like Visual Studio Code, is nicer.
+- **About four hours**, which you do not have to spend in one sitting. Act 1 is roughly an
+  hour of it.
+- **Some art**, eventually — for act 2 you will want a few PNG files. Drawings of your own are
+  the fun answer; anything you can save as a PNG will work.
 
-As Torque2D does not yet have editors, most of your work will be done by manually typing in code. As we are all humans and prone to make mistakes, Torque2D offers an easy way to ensure that your asset files are valid before runtime.
+# Contents
 
-The goal is to create a schema file which can be used by any .XML editor to validate your input when you are editing and creating .taml files.
+**[Act 1 — Change a game that already works](#act-1--change-a-game-that-already-works)**
 
-In any Torque2D project, type in the following lines in your root *main.cs* file :
+1. [Get it running, and play PlanetX](#step-1--get-it-running-and-play-planetx)
+2. [Change one number, and feel it](#step-2--change-one-number-and-feel-it)
+3. [Open the console and make the engine talk back](#step-3--open-the-console-and-make-the-engine-talk-back)
+4. [Give the spaceman a different gun](#step-4--give-the-spaceman-a-different-gun)
 
-```cpp
-$pref::T2D::TAMLSchema = "Torque2d.xsd";
-GenerateTamlSchema();
-quit();
+**[Act 2 — Build one of your own](#act-2--build-one-of-your-own)**
+
+5. [Start a project of your own](#step-5--start-a-project-of-your-own)
+6. [A world you can see](#step-6--a-world-you-can-see)
+7. [Your own art on the screen](#step-7--your-own-art-on-the-screen)
+8. [Give the hero a name and a file](#step-8--give-the-hero-a-name-and-a-file)
+9. [Move it](#step-9--move-it)
+10. [Coins to collect, blocks to get around](#step-10--coins-to-collect-blocks-to-get-around)
+11. [Make it feel alive: an animation, a sound, a burst](#step-11--make-it-feel-alive-an-animation-a-sound-a-burst)
+12. [A screen in front of the game](#step-12--a-screen-in-front-of-the-game)
+13. [A HUD on top of the world](#step-13--a-hud-on-top-of-the-world)
+14. [Start the level over without leaking](#step-14--start-the-level-over-without-leaking)
+
+[Where to go next](#where-to-go-next)
+
+---
+
+# Act 1 — Change a game that already works
+
+## Step 1 — Get it running, and play PlanetX
+
+Go to the [Torque2D releases page](https://github.com/TorqueGameEngines/Torque2D/releases) and
+download the Early Access 4 build for your computer. There is one for Windows and one for
+macOS. Unzip it wherever you like — your desktop is fine.
+
+Now open the folder it unzipped into. Inside, among a lot of other things, you will see a file
+called **`main.cs`** and the program itself: **`Torque2D.exe`** on Windows, **`Torque2D.app`**
+on macOS. Run the program.
+
+> **Run it from the folder it came in.** The engine looks for `main.cs`, and for everything
+> else it needs, in whatever folder it was started from. Drag the program out onto your desktop
+> on its own and it will start up and find nothing.
+
+A grid of cards appears. This is the **Project Selector**, and it is what Torque2D shows
+instead of starting a game: the engine does not contain a game, it runs one.
+
+> **[SCREENSHOT: the Project Selector showing the PlanetX, Toy Box and New Project cards — 1280px wide]**
+
+There are three cards. **PlanetX** is a complete little game, and it is the one you want.
+**Toy Box** is a shelf of thirty-odd small demonstrations, one engine feature each — worth a
+rummage later. **New Project** is how act 2 starts.
+
+Each of those cards is a **folder sitting next to the program**. Open the Torque2D folder in
+your file browser and there is a `PlanetX` folder and a `toybox` folder, right there. That is
+the whole of the idea for now: a project is a folder, and the Project Selector shows you the
+ones it finds.
+
+Click **PlanetX**, then **START 1 PLAYER**.
+
+> **[SCREENSHOT: PlanetX in play — the spaceman, the terrain and an alien swarm — 1280px wide]**
+
+Your rocket came down on the wrong side of the planet, and somewhere out there is the crystal
+you landed for.
+
+| Control | Does |
+|---|---|
+| **Arrow keys** | move |
+| **Mouse** | aim |
+| **Hold the left mouse button** | fire |
+| **Escape** | pause |
+
+Your hull bar is top left and your heat bar is under it. The laser builds heat as you fire —
+redline it and the gun vents steam and locks until it cools, so shoot in bursts. Touch the
+crystal to clear the level. Every level is generated fresh, and each one is harder than the
+last.
+
+Play for five minutes. Die a few times. (If you would rather use WASD, **Escape → OPTIONS**
+lets you rebind every key.)
+
+Now the part that actually matters, and the only thing you need to carry out of this step:
+**everything you just played is sitting in that folder as plain text, and you are about to
+change it.**
+
+> **Would you rather build the engine from its source code?** You can — it is C++ and it is on
+> GitHub. [Building](Building) has the recipe for every platform. You do not need it for this
+> guide, and it will not come up again.
+
+---
+
+## Step 2 — Change one number, and feel it
+
+In your file browser, open
+
+```
+PlanetX/PlanetXGame/scripts/player.cs
 ```
 
-Run the project once. Remove the lines you've just added.
-
-You should find a file called Torque2d.xsd in your project's root directory.
-
-Using your favorite XML editor (Visual studio, Appcode, etc.), you can now use the .xsd schema file to enable Auto-completion, making it incredibly easier to create assets from scratch without having to memorize every last detail of each asset's format.
-
-We strongly suggest watching the following video for a detailed explanation of the process as well as concrete examples 
-* [Asset Tutorial Video - Part One](http://youtu.be/3Q6H0PVR68I)
-
-### **Completed Project .ZIP**
-
-If you wish to compare your work with the finished program created from this tutorial, you can grab the zipped project folder below.
-
-As an added bonus, we have included an already-generated Schema file for you to use with the XML editor of your choice.
-
-> **Note that you will have to provide the .exe or .app file to run the program, simply place Torque2D.exe/.app in a folder of your choice and extract the contents of the zip archive into the same folder.**
-
-> **On Windows, make sure to also copy the files OpenAL32.dll and unicows.dll into your folder**
-
-Click the link below to download
-
-[myT2DProject completed - zip file](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/MyT2DProject.zip)
-
-# Table of Contents
-
-[**Chapter 1.** Getting the repository](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-1-getting-the-repository)
-
-[**Chapter 2.** Compiling the engine](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-2-compiling-the-engine)
-
-[**Chapter 3.** Project Planning and Basic Preparations](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-3-project-planning-and-basic-preparations)
-
-[**Chapter 4.** Creating a New Module](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-4-creating-a-new-module)
-
-[**Chapter 5.** Creating and utilizing Assets](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-5-creating-and-utilizing-assets)
-
-[**Chapter 6.** A Primer on the Graphical User Interface](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-6-a-primer-on-the-graphical-user-interface)
-
-[**Chapter 7.** Creating and using a SceneWindow](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-7-creating-and-using-a-scenewindow)
-
-[**Chapter 8.** Creating and using a Scene](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-8-creating-and-using-a-scene)
-
-[**Chapter 9.** Creating and Manipulating SceneObjects](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-9-creating-and-manipulating-sceneobjects)
-
-[**Chapter 10.** Creating and manipulating Sprites](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-10-creating-and-manipulating-sprites)
-
-[**Chapter 11.** Handling Collisions](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-11-handling-collisions)
-
-[**Chapter 12.** Controls](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-12-controls)
-
-[**Chapter 13.** Packaging / Deploying](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-13-packagingdeploying)
-
-[**Chapter 14.** Conclusion](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-14-conclusion)
-
-# Chapter 1. Getting the repository
-
-There are two ways of working with T2D, the easy way and the **git** way, also known as the right way.
-
-Torque 2d is a collaborative effort; we've given you the opportunity to help us make the engine of your dreams a reality. 
-
-As such, learning git will allow you to keep up to date with the latest changes to the engine as well as provide you with the means of contributing back to the project.
-As an added bonus, git is also a great way to work on code in a non-destructive and organized way.
-
-### - The Easy way -
-
-Simply click [here](https://github.com/TorqueGameEngines/Torque2D/archive/master.zip) to get the latest master branch in .zip format.
-
-Unzip the repository to the location of your choice and skip to [Chapter 2](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-2-compiling-the-engine) of this document.
-
-### - The git way -
-
-Once you have installed git and performed the basic setup described on the download page, simply follow these steps to get your copy of the Torque 2D engine
-
-1. Visit https://github.com/TorqueGameEngines/Torque2D and Fork a copy of the official repository
-
-2. Using git-Bash or your favorite git client, clone the repository
-	
-	In git-bash, you would type in
-	
-		git clone git@github.com:your_username/Torque2D.git
-
-3. At this point, your local copy will represent Torque 2d MIT's master branch, which is the most stable version.
-
-Since we won't be modifying the C++ source code in this guide, we will keep it as simple as that.
-
-For a complete, detailed tutorial on the subject, take a look at the following link :  
-
-https://github.com/TorqueGameEngines/Torque2D/wiki/Cloning-the-repo-and-working-with-Git
-
-# Chapter 2. Compiling the engine
-
-Torque2D builds with **CMake**, which is the single source of truth for every platform: you generate a project for your toolchain from the root `CMakeLists.txt`, then build it. The full, per-platform instructions (Windows, macOS, Linux, Android, iOS) live on their own page:
-
-### ➡️ See **[Building from Source](Building)** for the complete, up-to-date build steps.
-
-In short:
-
-* Build the **Release** version for optimal performance, or the **Debug** version (`Torque2D_DEBUG`) for additional runtime info and the ability to step through code with breakpoints. Debug runs noticeably slower, especially physics.
-* The build writes the executable to the **repository root**, next to `main.cs` — run it from there so it can find the script and asset trees.
-
-> The rest of this guide (the project/module walkthrough below) predates 4.0 in places and is being modernized separately; follow the **[Building from Source](Building)** page for anything build-related.
-
-# Chapter 3. Project Planning and Basic Preparations
-
-The only module we need to create a T2D program is called **AppCore**; note that we are completely bypassing the Sandbox and its functionality.
-
-- Create a new directory where your new project will reside.
-	We will use */MyT2DProject/* as an example. 
-
-- Create a new directory under */MyT2DProject/* called 'modules'. 
-
-- Navigate to your T2D repository (the place where we've cloned the official repository in chapter 1.)
- - under the 'modules' directory, find the directory called AppCore
-   - copy this directory and its contents in */MyT2DProject/modules/*
-
-If you did everything correctly, your directory structure should match the following image 		
-
-![directory structure](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/folderview.png "Your directory structure should look like this")
-
-Copy the following files from your T2D repository root directory to */MyT2DProject/*, depending on your OS
-> **All Platforms**
-- main.cs
-
-> **Windows**
-- Torque2D.exe
-- OpenAL32.dll
-- unicows.dll
-- leap.dll
-- leapd.dll
-
-> **OSX**
-- Torque2D.app
-
-There we go! If you run the .exe or .app, you should get a window set to the default background color.
-
-If you were to create your own game, this is as bare-bones as you can get.
-
-Before we get started on the actual game code, though, we will need to look at our AppCore module first and make some minor modifications.
-
-Open up Appcore's main.cs file and look at the create function.
-
-The first line which interests us is this one :
-
-	initializeCanvas("Torque 2D");
-
-This function obviously initializes the Canvas and sets the title of your program's window.
-Now would be a good time to change it from "Torque 2D" to "My T2D Project" or whatever you like.
-
-Take a look at the following line : 
-
-	Canvas.BackgroundColor = "CornflowerBlue";
-
-Maybe you like CornflowerBlue, it's really none of our business. You might however be interested to know where to find other color names so you may use them in your own projects.
-
-Navigate to your solution's *T2D/engine/source/graphics/colors.cc*
-
-You will find all the stock color names in this file as well as they RGBA values.
-
-The last line we will look at loads all modules belonging to the group *gameBase* :
-
-	ModuleDatabase.loadGroup("gameBase");
-
-> * **ModuleDatabase.loadGroup** allows us to load all modules belonging to the group gameBase.
-> * **ModuleDatabase.loadExplicit** allows us to load one module specifically.
-
-As we will only create and use one module besides AppCore, we will change this behavior to load a single module.
-
-Change the line above to
-
-	ModuleDatabase.loadExplicit("MyModule");
-
-Now, our Appcore module is configured to work with our project.
-
-It is always a good idea to structure your code in a logical manner, even if your project is small. 
-
-You should separate functionality into distinct .cs script files and place them in your scripts subfolder.
-
-# Chapter 4. Creating a new module
-
-* [Module Manager Guide](Module-Manager-Guide)
-
-In this section, we will create our main game module.
-Every action from now on will occur in your MyT2DProject folder.
-
-- Under your modules folder, create a new directory. Name it **myModule**
-
-- Create two files under */myModule/*, named module.taml and main.cs
-
-- Create three directories under */myModule/*, named 'scripts', 'gui' and 'assets'
-
-Your directory structure should now look like this
-
-![directory structure](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/folderview2.png "Your directory structure should look like this")
-
-- Open up the module.taml file and type in the following.
-
-```xml
-<ModuleDefinition
-	ModuleId="myModule"
-	VersionId="1"	
-	ScriptFile="main.cs"
-	CreateFunction="create"
-	DestroyFunction="destroy" />
-```
-	
-This is your module definition file. The information contained herein will inform the engine what to load and how to behave.
-
-- *ModuleID* determines the name of the module that will be used throughout the engine.
-- The *VersionId* states that this is version 1 of our module.
-- *Scriptfile* specifies what file to load in the current folder when the module is initialized
-- *CreateFunction* determines what function will be called when the module is initially created
-- *DestroyFunction* determines what function will be called when the module is destroyed.
-
-> In the above example, the engine would load the file main.cs and execute a function named **myModule::create();**
-
-Save the file and open up your module's *main.cs* file.
-
-We will need two functions (at first).
+in your text editor. It is a long file, but you only want the top of it. Around line 16 you
+will find this:
 
 ```cpp
-function MyModule::create( %this )
+$PlanetX::PlayerSpeed = 15;
+$PlanetX::PlayerMaxHealth = 100;
+```
+
+Change the 15 to **40**. Save the file.
+
+Now quit the game — **Escape → QUIT** — and start it again. Play.
+
+The spaceman is much too fast, and you did that. Change it to `4` and he wades. Try a few
+numbers until he moves the way you would want him to move.
+
+### A few more worth trying
+
+Same idea, different files. All of these sit near the top of the file that uses them.
+
+| File | Line | What it does |
+|---|---|---|
+| `scripts/player.cs` | `$PlanetX::PlayerMaxHealth = 100;` | how much punishment the suit takes |
+| `scripts/enemy.cs` | `$PlanetX::AlienChaseSpeed = 7;` | how fast an alien comes at you |
+| `scripts/enemy.cs` | `$PlanetX::AlienAggroRadius = 20;` | how far away one notices you |
+| `scripts/level.cs` | `$PlanetX::MaxAliens = 90;` | how many are allowed on the planet at once |
+
+Set `AlienAggroRadius` to `200` if you want to know what it feels like when the whole planet
+notices you at the same moment.
+
+### What just happened
+
+**Game code in Torque2D is text, and the engine reads it when it starts.** There is no
+compiling, no build, no waiting. You change a file, you run the game, you see it. That
+edit-and-run loop is the loop for the rest of this guide.
+
+**Which is why you had to restart.** The file had already been read by the time you saved it,
+so the running game never saw your change. Quit, run again, and it does. You will not get
+caught out by the engine using a stale copy of your file either: `main.cs` sets
+`$Scripts::ignoreDSOs = true`, which tells it to prefer your text file over anything it
+compiled earlier.
+
+And without anyone making a lesson of it, you have now read some TorqueScript:
+
+- A line starting with `//` is a **comment** — a note for humans, ignored by the engine.
+- A name starting with `$` is a **global**: one value, reachable from anywhere in the game.
+  `$PlanetX::PlayerSpeed` is one name, not two; the `::` in the middle is a way of keeping
+  PlanetX's globals grouped together and out of everyone else's way.
+- Statements end in a **semicolon**.
+- And a value somebody expects to be fiddled with tends to sit at the **top of the file that
+  uses it**, with a comment saying what it is for. That is a habit rather than a rule, but it
+  is a good one, and you will see it everywhere in this codebase.
+
+You already know how to change this game.
+
+> **The language has a rulebook** — [TorqueScript Syntax](TorqueScript-Syntax) — for when you
+> want to look something up. You do not want it yet. Everything you need arrives in the step
+> that needs it.
+
+---
+
+## Step 3 — Open the console and make the engine talk back
+
+Start the game and get into a level. Now press **Ctrl + Tilde (~)**.
+
+A row of tabs drops over the game — the Console, the Project Manager, the Asset Manager editor
+and the Gui Editor. It always opens on the Console. Press **Ctrl + ~** again to put it away,
+and again to bring it back. That is the door to every tool in the engine, and you will be using
+it for the rest of the guide.
+
+> **[SCREENSHOT: the Console tab over a running level, showing PlanetX's boot messages — 1280px wide]**
+
+### What it has already been telling you
+
+Most of the screen is the log, and PlanetX has been writing to it since you started. Scroll
+back and you will find lines like these:
+
+```
+PlanetX: level seed 481233
+PlanetX: terrain built in 92 ms
+PlanetX: 47 bugs spawned
+PlanetX: level 1 started - 168 scene objects
+```
+
+None of that is the engine talking. Those lines are in PlanetX's own script files, put there by
+whoever wrote them so they could see what their game was doing. You will be adding lines
+exactly like them to your own game within the hour.
+
+### Talking back
+
+At the bottom of the screen is a box you type into. Type this and press Enter:
+
+```cpp
+echo("hello");
+```
+
+The console shows you what it ran, prefixed with `==>`, and then the result:
+
+```
+==>echo("hello");
+hello
+```
+
+**`echo()` prints a value into the log.** That is all it does, and it is the most useful
+function in the engine. When something is not working, an `echo` in the middle of it telling
+you what the code actually has in its hands is how you find out why.
+
+Note that the console does not print an answer unless you ask for one. Typing
+`PlanetXScene.getCount();` on its own runs it and shows you nothing. Wrap it in an `echo` and
+you get the number:
+
+```cpp
+echo(PlanetXScene.getCount());
+```
+
+That is how many objects are in the world right now — every alien, every rock, every bullet,
+every tile of ground.
+
+### Reaching into the running game
+
+Try this one:
+
+```cpp
+PlanetXGame.level.player.setPosition("0 0");
+```
+
+Nothing appears to happen, because the console is covering the game. Press **Ctrl + ~** and
+look: the spaceman has been teleported to the middle of the map.
+
+Read that line from left to right. `PlanetXGame` is the game itself, and it has a **name**, so
+you can type it straight in. It is holding the current `level`. The level is holding the
+`player`. And
+a player is an object in the world, so it will answer `setPosition`. That chain — a name, then
+what it owns, then what that owns — is how you get at anything in a running Torque2D game, and
+in act 2 you will build the equivalent of every link in it.
+
+Here is one more, which ties back to step 2:
+
+```cpp
+$PlanetX::PlayerSpeed = 40;
+```
+
+Press Ctrl + ~ to get back to the game, then move. He is fast — no restart, no file, no save.
+The game reads that global every time you press a movement key, so changing it changes the next
+step he takes. Not every value in a game can be changed live like that, but plenty can, and
+finding out which is a good way to spend ten minutes.
+
+### Now break something on purpose
+
+Quit the game. Open `scripts/input.cs` and go to line 136 — the line that runs when you press
+the up arrow. Misspell the last thing on it, so `%p.updateVelocity();` becomes
+`%p.updateVeloctiy();`. Save. Run the game, start a level, press the up arrow, and open the
+console.
+
+```
+PlanetX/PlanetXGame/scripts/input.cs (136): Unknown command updateVeloctiy.
+  Object (1543) PlanetXPlayer -> CompositeSprite -> SceneObject -> ...
+```
+
+That is what a mistake looks like: the **file**, the **line number in brackets**, and what went
+wrong. Because you called it on an object, there is a second line naming the object — its id
+number, and the list of what it is, from the most specific description of it outwards. It is
+the same shape of message whether you misspelled a name, called something that does not exist,
+or asked an object for something it has never heard of.
+
+You will have noticed the spaceman no longer walks upwards, either. A broken line does not stop
+the game; it just stops doing its job, and everything around it carries on as if nothing were
+wrong. That is why the console matters — the symptom on screen very rarely names the file.
+
+Read the line number. Go to that line. Fix the spelling. Run it again. That is nine tenths of
+debugging, and you have now done all of it.
+
+> **There is no other debugger.** No breakpoints, no stepping through your code line by line —
+> not any you are likely to use. The console is it, and it is genuinely enough: print what you
+> have, look at the object, read the error. The [Console Guide](Console-Guide) covers the rest
+> of what it can do. `dump()`, which prints everything an object currently believes about
+> itself, is the one to read about today.
+
+---
+
+## Step 4 — Give the spaceman a different gun
+
+The blaster the spaceman lands with is a file of its own, and it is nineteen lines long. Open
+`PlanetX/PlanetXGame/scripts/blaster.cs`:
+
+```cpp
+//-----------------------------------------------------------------------------
+// PlanetXBlaster: the standard-issue blaster the spaceman lands with. A concrete
+// PlanetXWeapon - it runs the base weapon's setup, then dials in its own feel.
+// This is the template for adding a new gun: copy the file, give it a class,
+// and override the stats. The player never changes.
+//-----------------------------------------------------------------------------
+
+function PlanetXBlaster::onAdd(%this)
 {
+    %this.init();   // base weapon: bullet pool, steam vent, heat loop, defaults
 
+    // The blaster's tuning.
+    %this.fireCooldown = 200;
+    %this.bulletSpeed = 40;
+    %this.bulletLife = 1200;
+    %this.heatPerShot = 0.13;
+    %this.heatDecayPerSecond = 0.32;
+    %this.heatResumeThreshold = 0.35;
 }
+```
 
-function MyModule::destroy( %this )
+That is the entire gun. Everything that makes shooting *work* — the bullets, the steam, the
+overheating — is somewhere else. This file only says what kind of gun this one is.
+
+So make a different one.
+
+### Make the file
+
+**Copy `blaster.cs`, and call the copy `shotgun.cs`**, in the same `scripts` folder. Open your
+copy and change it to this:
+
+```cpp
+//-----------------------------------------------------------------------------
+// PlanetXShotgun: a slow, wide gun. The same weapon machinery as the blaster -
+// only the numbers differ.
+//-----------------------------------------------------------------------------
+
+function PlanetXShotgun::onAdd(%this)
 {
+    %this.init();   // base weapon: bullet pool, steam vent, heat loop, defaults
 
+    %this.fireCooldown = 700;
+    %this.bulletSpeed  = 32;
+    %this.bulletCount  = 5;    // five bolts per shot
+    %this.spreadAngle  = 9;    // fanned nine degrees apart
+    %this.heatPerShot  = 0.30;
 }
 ```
 
-If you notice, nothing here is magic; everything is as we have specified in the module definition file.
+Two of those the blaster never set at all. `bulletCount` and `spreadAngle` were already there,
+sitting at 1 and 10 in the shared setup — a fan of one bolt is just a bolt. The shotgun asks
+for five.
 
-# Chapter 5. Creating and utilizing Assets
+### Tell the game the file exists
 
-* [Asset Guide](Asset-Manager-Guide)
-* [Asset Tutorial Videos](https://www.youtube.com/user/Torque2D)
-
-Assets are one of the most important aspects of T2D. The Asset system is incredibly powerful yet deceptively simple to use.
-
-An Asset can be anything : an image file, a sound file, a particle effect, an animation, a gui control, etc.
-
-Assets allow you, among other things, to package your game content in modules and reuse this content wherever needed throughout your project.
-
-Download the following image to your */scripts/assets/* folder
-
-![Spaceship Image](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/ship4.png "Download this image to your /assets/ folder")
-
-- create a new text file called ship4.asset.taml
-
->Note that you could call your .asset.taml file however you want; it's just simpler to keep the same name as the image file.
-
-Type the following in ship4.asset.taml
-```xml
-<ImageAsset
-    AssetName="LoRez_SpaceShip"
-    ImageFile="ship4.png" />
-```
-This defines an ImageAsset which we will be able to call from any module in our project by using the nomenclature "myModule:LoRez_SpaceShip".
-
-Exposing our assets to the engine is done in our module definition file, module.taml.
-			
-We need to add a **DeclaredAssets** object as a child to our existing module definition
-
-```xml
-<ModuleDefinition
-	ModuleId="myModule"
-	VersionId="1"
-	ScriptFile="main.cs"
-	CreateFunction="create"
-	DestroyFunction="destroy">
-	
-	<DeclaredAssets
-			Path="assets"
-			Extension="asset.taml"
-			Recurse="true"/>			
-
-</ModuleDefinition>
-```
-
-Take special care to place the > and / symbols in the right place or your module.taml file will not load.
-
-When the module is first loaded, it will scan the assets folder for all files bearing the asset.taml extension and add every asset described in these files to the *AssetDatabase*.
-
-You can then easily refer to these Assets whenever you need them
+A new file does nothing until something loads it. Open `PlanetXGame/game.cs` and find the list
+at the top — twenty-seven lines, each one loading a script file. Add yours next to the blaster:
 
 ```cpp
-    %myspaceship = new Sprite();
-    %myspaceship.setImage( "myModule:LoRez_SpaceShip" );
+    exec("./scripts/weapon.cs");
+    exec("./scripts/blaster.cs");
+    exec("./scripts/shotgun.cs");   // <-- your new file
+    exec("./scripts/bullet.cs");
 ```
 
-In the example above, we simply create a new Sprite and assign it an image using the Asset we have previously defined.
+**`exec()` reads a script file.** That is the whole mechanism by which any of your code gets
+into the game at all, and that list in `game.cs` is a game saying "here is everything I am made
+of".
 
-* * *
+### Hand it to the spaceman
 
-A tiny little spaceship might not be enough to build a game, though. Luckily, we can use the assets that come with T2D MIT.
-
-- Navigate to your T2D repository, under the modules folder. Copy the ToyAssets folder into *MyT2DProject/modules/*.
-
-- Edit the module.taml file located in */myModule/* and add the line **Dependencies="ToyAssets=1"**
-```xml
-<ModuleDefinition
-	ModuleId="myModule"
-	VersionId="1"
-	Dependencies="ToyAssets=1"
-	ScriptFile="main.cs"
-	CreateFunction="create"
-	DestroyFunction="destroy">
-	
-	<DeclaredAssets
-			Path="assets"
-			Extension="asset.taml"
-			Recurse="true"/>
-			
-</ModuleDefinition>
-```
-
->*Dependencies* specifies what modules are needed by the current one to work properly. This line states that we need version 1 of the module named ToyAssets.
-Note that this means that the module is automatically loaded when myModule is initially loaded, allowing you to avoid having to call **ModuleDatabase.LoadExplicit("ToyAssets");**
-
-We are now able to use **any** asset contained in ToyAssets by using the following nomenclature :
-```cpp
-"ToyAssets:Asset_Name"
-```
-
-Alternately, we could have added code to myModule's main.cs script file which would explicitly load the ToyAssets module.
-
-Either way, you can easily create your own asset collection modules and use them in your projects in the manner described above.
-
-# Chapter 6. A primer on the Graphical User interface
-
-While we won't be delving deep into the Graphical user interface (GUI) system of Torque2d, we need to clarify a few concepts before we can go forward.
-
-Every item that is part of the GUI system in T2D is derived from a C++ class called GuiControl.
-Be it a window, a drop-down menu or even a simple button, these are all derived from GuiControl and share the same basic functionality.
-
-In order to exist, though, a GuiControl requires to be linked to a GuiProfile.
-
-> A GuiProfile defines the default properties of any Gui Control.
-
-If you create a GuiControl and fail to specify its size, caption and position, the engine will look in the associated GuiProfile for this control and apply default values where possible.
-
-If you do not assign a GuiProfile to a GuiControl, the program will use GuiDefaultProfile by default.
-If we do not define a GuiDefaultProfile, the engine will refuse to create GuiControls.
-
-First, let's create a GuiDefaultProfile.
-
-- In the *myModule/gui/* folder, create a new file called guiprofiles.cs.
-
-- Type in the following text into guiprofiles.cs :
+Open `scripts/player.cs` and find this, around line 101:
 
 ```cpp
-if(!isObject(GuiDefaultProfile)) new GuiControlProfile (GuiDefaultProfile);
-```
-This creates a basic, empty GuiDefaultProfile that will be used whenever we create new GuiControls.
-
-We need to make sure however that myModule loads the file guiprofiles.cs if we want to use GuiDefaultProfile in our program.
-
-- In */myModule/main.cs*, add the following code in the *MyModule::create* function
-
-```cpp
-    // Load GUI profiles.
-    exec("./gui/guiProfiles.cs");
-```
-
-We are all set for creating GuiControls!
-
-> If you later create new GuiControls and need specific profiles, simply add them to guiprofiles.cs directly. See the Sandbox Module for examples.
-
-
-# Chapter 7. Creating and using a SceneWindow
-
-First, a little big of disambiguation is required.
-
->At the core of T2D, you have the *SceneObject*. An example of a *Sceneobject* would be a sprite, a particle effect, a character, a background prop or an invisible wall.
-
->*SceneObjects* are contained in a *Scene* : the *Scene* determines where the *SceneObjects* are located and how physics are influencing them.
-
->A *Scenewindow* is the Gui Control that allows you to render a *Scene* to the screen.
-
->It is important to understand that a *SceneWindow* is nothing more than a Gui Control; Resizing a *SceneWindow* will only resize the Gui Control itself, it will not change the game's resolution or window size. Most importantly, whatever happens to the SceneWindow does not affect the Scene in any way.
-
->You can have multiple *SceneWindows* in a single project, as demonstrated in the Sandbox's MultiWindowToy that ships with T2D.
-
-- Under *myModule/scripts*, create a new file named 'scenewindow.cs'
-
-- In your newly created file, add the following function :
-
-```cpp
-function createSceneWindow()
-{
-    // Sanity!
-    if ( !isObject(mySceneWindow) )
+    %this.weapon = new ScriptObject()
     {
-        // Create the scene window.
-        new SceneWindow(mySceneWindow);
+        class = "PlanetXBlaster";
+        superclass = "PlanetXWeapon";
+        owner = %this;
+    };
+```
 
-       // Set Gui profile. If you omit the following line, the program will still run as it uses                
-       // GuiDefaultProfile by default
+Change **one word**: `PlanetXBlaster` becomes `PlanetXShotgun`.
 
-        mySceneWindow.Profile = GuiDefaultProfile;
+Run the game. Fire.
 
-        // Place the sceneWindow on the Canvas
-        Canvas.setContent( mySceneWindow );                     
+### What you just did
+
+Five things happened there, and they are worth separating.
+
+**`function ClassName::method(%this)` puts a method on a class.** That is what all those double
+colons in this codebase have been. `PlanetXShotgun::onAdd` means "the `onAdd` belonging to
+`PlanetXShotgun`", and `%this` is the object it was called on. You will write a great many of
+these.
+
+**One class per file, and the file named for the class.** You just made one by copying one.
+`shotgun.cs` holds `PlanetXShotgun` and nothing else.
+
+**`class` and `superclass` are how one kind of thing is built on another.** The shotgun's own
+settings are in `PlanetXShotgun`; everything it shares with every other weapon is in
+`PlanetXWeapon`. Which brings us to the first line:
+
+```cpp
+    %this.init();
+```
+
+Half of that line is the engine and half of it is a choice, and it is worth knowing which is
+which. **The engine part:** when an object has both a class and a superclass, only the *most
+derived* `onAdd` runs — yours. The superclass's `onAdd` does not also fire. So if the shared
+setup is going to happen, your `onAdd` has to ask for it. **The choice:** calling that shared
+setup `init` is a name this codebase picked. It could have been `setUp`, or `common`, or
+anything else. Do not go looking for `init` in an engine reference; it is not there.
+
+**The gun changed and the player did not.** Look back at what you edited: a new file of your
+own, one line in a list, and one word in the player. Nothing about *shooting* was touched. The
+player has a weapon, calls `startFiring` and `stopFiring` on it, and genuinely does not know or
+care which gun it is holding. That is the payoff, and it is worth a pause — **you changed the
+gun without touching the player.**
+
+### About all these files
+
+You have now seen one file holding one class, a general class with a specific one built on top
+of it, and setup living next to the thing it sets up. It would be easy to read that as the way
+TorqueScript has to be written. It is not.
+
+> **The engine does not care.** You can put every function in your game in one file, in any
+> order, with no classes at all, and it will run exactly the same. Plenty of games have been
+> written that way. The reason to split things up is not that the engine demands it — it is
+> that in six months you will want to change how the gun works, and you will need to be able to
+> *find* it. A file called `shotgun.cs` with the shotgun in it is easy to find. A
+> two-thousand-line file with the shotgun somewhere in the middle is not.
+
+The honest reason to care today is smaller and more useful than that: **the games that ship
+with Torque2D are mostly laid out this way.** PlanetX is, and so is most of the Toy Box. Once
+you can recognize the shape — a file per class, `onAdd` doing the setup, a general class holding
+what is shared — you can open any file in any of them and know where to look. Act 2 builds its
+game the same way, for that reason.
+
+> **Under the hood.** When an object is created with a `class` and a `superclass`, the engine
+> strings the names into a chain — the built-in type, then the superclass, then the class, then
+> the object's own name if it has one — and looks up every method call along that chain, most
+> specific first. That is why your `onAdd` wins over the weapon's, why `%this.startFiring()` on
+> a shotgun finds `PlanetXWeapon::startFiring` without you doing anything, and why a method you
+> put on `PlanetXShotgun` quietly replaces the shared one of the same name.
+
+> **In PlanetX.** `scripts/weapon.cs` (265 lines) is the class you just built on: the pool of
+> bullets it reuses instead of making new ones, the steam vent that fires when the gun
+> overheats, and the heat loop that ticks the temperature back down. It is worth reading now
+> that you know what calls it — you have met every one of the values it sets.
+
+### Now make it yours
+
+Here is the send-off out of act 1, and it is optional. The guide carries on either way.
+
+**Give the shotgun a magazine instead of heat.** Six shells, then a reload it has to sit out
+before it can fire again.
+
+- Everything you need is machinery you have just watched work. A counter that goes down by one
+  on each shot. A check that refuses to fire when the counter reaches zero. A `schedule()` —
+  the engine's "do this again in 1500 milliseconds" — to put the shells back. The heat loop in
+  `weapon.cs` is those same three ideas wearing a different hat, so read it if you get stuck.
+- A method you write on `PlanetXShotgun` is used instead of the one of the same name on
+  `PlanetXWeapon`. That is the hook.
+- **There is no right version.** Six shells or twelve, a two second reload or half a second, a
+  reload that starts by itself or one that waits for you to press a key — those are game design
+  decisions, and they are yours to make.
+- The way to find out which is right is to build one and play it.
+
+This is the first thing in the guide that comes with no answer at the end. That is the point of
+it.
+
+---
+
+# Act 2 — Build one of your own
+
+Act 1 was somebody else's game. This half is yours: a top-down game called **CoinCapture**,
+where you walk a character around, collect coins and cannot walk through walls, with a title
+screen in front of it and a counter on top of it.
+
+Every step here has a matching file in PlanetX doing the grown-up version of the same job, and
+each one ends by naming it. When your version works and you want to see how far the idea goes,
+that file is waiting.
+
+---
+
+## Step 5 — Start a project of your own
+
+Press **Ctrl + ~**, then **Torque2D → Close Project**. You are back at the Project Selector.
+Click the **New Project** card.
+
+> **[SCREENSHOT: the New Project dialog with the CoinCapture fields filled in — 1280px wide]**
+
+Six boxes. Fill them in like this:
+
+| Box | What to type | Why |
+|---|---|---|
+| **Title** | `CoinCapture` | The name on the card. Written for people, so spaces and punctuation are fine. |
+| **Directory** | `CoinCapture` | The folder to make, inside your Torque2D folder. It must be empty or not exist yet. |
+| **Game Core** | `Blank Game` | The template to copy. Blank Game gives you a window, a background and some music. |
+| **Module Name** | `CoinCaptureGame` | Fills itself in from the Title. Leave it. |
+| **Author** | your name | Optional. |
+| **Description** | `Collect the coins.` | Shows under the title on the card. |
+
+Press **Create**, then click your new card. A background appears and music plays. That is the
+blank game, and it is running.
+
+### Why two names
+
+You typed `CoinCapture` twice and the box below it said `CoinCaptureGame`. That is not a
+mistake, and it is worth thirty seconds now because you will type the longer one hundreds of
+times.
+
+**`CoinCapture` is the project** — the folder, and the title on the card. **`CoinCaptureGame` is
+the game inside it**, and that name has jobs the project name does not: it is the folder your
+game code lives in, it is the front half of every piece of art you refer to
+(`CoinCaptureGame:hero`), and it is the name your game's start-up function hangs off. That is why
+it is letters and numbers only. PlanetX does exactly the same thing — the project is `PlanetX`,
+the game module is `PlanetXGame`.
+
+### What it made
+
+Open the `CoinCapture` folder in your file browser, next to `PlanetX`:
+
+```
+CoinCapture/                    PlanetX/
+├── AppCore/1/                  ├── AppCore/1/
+├── Audio/1/                    ├── Audio/1/
+├── themes/                     ├── ScreenFade/1/
+└── CoinCaptureGame/            ├── themes/
+                                └── PlanetXGame/
+```
+
+> **[SCREENSHOT: the CoinCapture folder tree beside PlanetX's — 1280px wide]**
+
+**PlanetX is your project plus one extra folder and a lot of files.** That is the whole
+difference. Whatever you are looking at in the demo, there is a place for the same thing in
+yours.
+
+Each of those folders — except `themes` — is a **module**.
+
+### Module, and project
+
+Two words, now that you own four examples of one of them.
+
+**A module is a folder with a `module.taml` file in it.** Open
+`CoinCapture/CoinCaptureGame/module.taml` in your text editor. Six things in it matter:
+
+```
+ModuleId="CoinCaptureGame"     the module's name — the front half of every asset id
+ScriptFile="game.cs"           which file to run when this module loads
+CreateFunction="create"        which function to call in it: CoinCaptureGame::create
+Group="launch"                 ← see below
+Dependencies="Audio=1"         load the Audio module first, this one needs it
+<DeclaredAssets .../>          where this module's art, sound and effects live
+```
+
+That last one gets a step of its own (step 7). The rest is the whole idea: a folder that says
+what it contains and what to run.
+
+**A project is a folder with an `AppCore` module in it.** That is literally the test the Project
+Selector applies to every folder next to the program. `AppCore` starts everything up — it makes
+the window, loads the theme your buttons will use, and then loads your game.
+
+### Two traps, one line each
+
+1. **`Group="launch"` is what makes AppCore start your module.** Nothing else does. A module
+   without it sits on disk being ignored.
+2. **There is no Play button, and you will look for one.** The game is already running; Ctrl + ~
+   only hides the tools. But a change to a `module.taml` is read at start-up, so that one needs
+   **Torque2D → Close Project** and a fresh pick of your card.
+
+> **Under the hood.** Everything the New Project dialog did, you could have done by hand: it
+> copied three modules out of `library/`, copied the `themes` folder in, wrote your title into
+> AppCore's `module.taml`, and then walked your game module rewriting every occurrence of
+> `BlankGame` to `CoinCaptureGame` — in the folder name, in `module.taml`, and in the script. That
+> last part is why renaming a module later is a job for the Project Manager and not for a text
+> editor: the name lives in three places that all have to agree.
+
+> **In PlanetX.** `PlanetXGame/module.taml` is the same file with two more dependencies and six
+> declared-asset entries instead of eight.
+
+**Where to go next with this:** the **[Project Manager Guide](Project-Manager-Guide)** covers the
+rest of that tab — adding a module of your own, editing one, dependencies, declaring where assets
+live, and importing modules from the library.
+
+---
+
+## Step 6 — A world you can see
+
+Open `CoinCapture/CoinCaptureGame/game.cs`. It is nine lines and it is the whole blank game.
+Replace it with this:
+
+```cpp
+function CoinCaptureGame::create(%this)
+{
+    exec("./scripts/level.cs");
+
+    %this.level = new ScriptObject() { class = "Level"; };
+}
+
+function CoinCaptureGame::destroy(%this)
+{
+    if (isObject(%this.level))
+        %this.level.delete();
+}
+```
+
+Make a folder called `scripts` inside `CoinCaptureGame`, and in it a file called `level.cs`:
+
+```cpp
+//-----------------------------------------------------------------------------
+// Level: builds the world and everything in it, and owns what it builds.
+//-----------------------------------------------------------------------------
+
+function Level::onAdd(%this)
+{
+    // The world. Top-down, so there is no "down" for things to fall towards.
+    new Scene(GameScene);
+    GameScene.setGravity(0, 0);
+
+    // The screen. Everything the player sees hangs off this one control.
+    new GuiControl(GameRoot)
+    {
+        Profile = "BaseEmptyProfile";
+        HorizSizing = "relative";
+        VertSizing = "relative";
+        Position = "0 0";
+        Extent = "1024 768";
+    };
+
+    // The camera: a control that shows you part of the world.
+    new SceneWindow(GameWindow)
+    {
+        Profile = "BaseEmptyProfile";
+        HorizSizing = "relative";
+        VertSizing = "relative";
+        Position = "0 0";
+        Extent = "1024 768";
+    };
+    GameRoot.add(GameWindow);
+
+    GameWindow.setScene(GameScene);
+    GameWindow.setCameraSize(60, 45);
+
+    Canvas.setContent(GameRoot);
+}
+```
+
+Close the project, pick your card again, and you get a black rectangle. That is not much, but it
+is a world, a camera and a screen, and they are yours. Make it obvious by giving the canvas a
+color — add this at the end of `Level::onAdd`:
+
+```cpp
+    Canvas.BackgroundColor = "MidnightBlue";
+```
+
+Then open the console and type:
+
+```cpp
+GameScene.setDebugOn("fps");
+```
+
+A frame counter appears in the corner. The world is running. There is nothing in it yet.
+
+### The three layers, outermost first
+
+This is the arrangement that confuses everyone, so here it is in the only order that works.
+
+**Canvas** is the window. There is one of it, the engine made it, and it holds exactly one thing
+at a time — which is why `Canvas.setContent(GameRoot)` is the last line. It is measured in
+**pixels**.
+
+**SceneWindow** is a camera. It is a control like any other — it sits on the screen, it has a
+position and a size in pixels — but what it draws is a view of a world.
+
+**Scene** is the world. It is measured in **world units, not pixels**. `setCameraSize(60, 45)`
+does not mean 60 pixels; it means *sixty units of world fit across this window*. Make a sprite
+`3 3` and it is a twentieth of the screen wide, whatever resolution the player is running.
+
+Two smaller things went past without comment:
+
+- **Gravity is a vector, and a top-down game sets it to zero.** `setGravity(0, 0)` says there is
+  no down. Leave it out and everything you place slides off the bottom of the world.
+- **Naming an object is how you reach it from anywhere.** `new Scene(GameScene)` gives the scene
+  the name `GameScene`, and from that point on any file — and the console — can say
+  `GameScene.something()` with no variable to carry around. PlanetX names its scene and window the
+  same way, `PlanetXScene` and `PlanetXWindow`. Step 9 leans on this hard.
+- **`Profile = "BaseEmptyProfile"`** tells a control to draw nothing — no fill, no border. It is a
+  name out of your project's theme, the one that was copied into `CoinCapture/themes` in step 5.
+
+### There is no scene editor
+
+**Early Access 4 has no scene editor and no level editor.** There is no window where you drag a
+sprite into the world and it stays there. Everything in the world is put there by script, which
+is what the rest of act 2 does.
+
+This is worth saying plainly so you stop looking for one. It is also less of a loss than it
+sounds: PlanetX generates every level it plays from a random seed, so even with an editor it
+would place nothing by hand.
+
+**Hands off to:** the [Scene Guide](Scene-Guide) for what else a scene can be told, and the
+[GUI Guide's SceneWindow section](GUI-Guide#scenewindow) for the camera.
+
+> **In PlanetX.** `level.cs::buildScene` (35 lines) is this exact code with three more lines:
+> sorting, and a limit that stops the camera showing you the edge of the world. `sceneWindow.cs`
+> (21 lines) is the small refinement that keeps the view from stretching when the window is
+> resized.
+
+---
+
+## Step 7 — Your own art on the screen
+
+Find or draw a PNG for your character. Small is fine — 128 pixels square is plenty. Save it as
+`hero.png` into:
+
+```
+CoinCapture/CoinCaptureGame/sprites/
+```
+
+That folder already exists, and **where you put it matters** — more on that in a moment.
+
+Now press **Ctrl + ~** and pick the **Asset Manager** tab. This is the **Asset Manager editor**,
+and it is where the content of your game gets made.
+
+> **[SCREENSHOT: the Asset Manager editor's library with the new hero image asset — 1280px wide]**
+
+Go to **File → New Asset → Image Asset…**
+
+> **[SCREENSHOT: the New Image Asset dialog with hero.png chosen — 1280px wide]**
+
+Three boxes:
+
+- **Image File** — press the button and pick your `hero.png`.
+- **Asset Name** — fills itself in as `hero` the moment you choose the file. Leave it.
+- **Target Module** — fills itself in as `CoinCaptureGame_1`, and you cannot type in it. **It is
+  worked out from where the file sits.** A picture inside your game module's folder belongs to
+  your game module; a picture on your desktop belongs to nothing, and Create stays greyed out.
+
+Press **Create**. The asset appears in the library on the left.
+
+Now add one line to `Level::onAdd`, just before `Canvas.setContent`:
+
+```cpp
+    GameScene.add(new Sprite() { Image = "CoinCaptureGame:hero"; Size = "3 3"; });
+```
+
+Close the project, open it again. Your drawing is in the middle of your world.
+
+### Assets, and asset ids
+
+You did not write a file path anywhere. You wrote **`CoinCaptureGame:hero`**, and that is how art
+is referred to everywhere in Torque2D: **`ModuleId:AssetName`**.
+
+What actually happened is that the dialog wrote a small file called `hero.image.taml` next to your
+PNG. That file is the **asset** — it says which picture to use and how to treat it. The PNG is
+just a picture; the asset is the thing your game can name.
+
+Referring to art by id rather than by path is worth the extra concept. Move the PNG to a
+different folder and every sprite still works. Swap the picture for a better one and nothing in
+your code changes.
+
+> **Two things are called the asset manager, and only one is a program.** The **Asset Manager
+> editor** is this tab. The **asset system** is the machinery underneath it — the part of the
+> engine that finds asset files, loads them and hands them out by id. Your game uses the second
+> one every time it says `CoinCaptureGame:hero`, and never touches the first. This guide always
+> says "the Asset Manager editor" when it means the tab.
+
+### The trap: declared assets
+
+**Your new asset is registered right now, but it only survives a restart if your module says that
+folder is somewhere assets live — and says it with a matching filename ending.**
+
+That is what the `<DeclaredAssets>` block in `module.taml` is. Your game module ships with eight
+of them, and one of them reads:
+
+```
+<DeclaredAssets Path="sprites" Extension="image.taml" Recurse="true"/>
+```
+
+*Look in `sprites`, and in folders inside it, for files whose names end in `image.taml`.* Your
+`hero.image.taml` is in `sprites` and ends in `image.taml`, so it is found. That is the only
+reason step 7 worked.
+
+Now the failure, because it is silent and it will happen to you:
+
+- Put your art in a folder nobody declared, and it is not found.
+- Or let a file be called `hero.asset.taml` where the declaration says `image.taml`, and it is not
+  found.
+
+There is no error, no warning, nothing in the console. Your sprite comes up as a **plain white
+square**, which looks like a problem with the picture and is not. When that happens, check the
+declared assets first. The Project Manager's
+[declared-assets form](Project-Manager-Guide#declared-assets) is where you fix it.
+
+**Hands off to:** the **[Asset Manager Editor Guide](Asset-Manager-Editor-Guide)** for the rest of
+the tab — finding assets, saving, and the other four kinds. The
+[ImageAsset Guide](ImageAsset-Guide#exposed-fields) covers cutting a picture into frames, which is
+how one file holds a whole sprite sheet. The [Asset Manager Guide](Asset-Manager-Guide) documents
+the asset system itself — it is a reference rather than a tutorial, so go there with a question.
+
+---
+
+## Step 8 — Give the hero a name and a file
+
+Right now the hero is one line inside the level, and everything about it is in that line. Give it
+a name and a file of its own, so it has somewhere to grow.
+
+The name first. In `Level::onAdd`, the sprite loses everything it was saying about itself and
+gains a word in brackets:
+
+```cpp
+    GameScene.add(new Sprite(TheHero) { Position = "0 0"; });
+```
+
+`new Sprite(TheHero)` makes a sprite **called** `TheHero`. You have used names like that already —
+`GameScene` and `GameWindow` got theirs the same way in step 6, and step 3 had you type
+`PlanetXGame.level.player.setPosition("0 0")` into the console.
+
+But a name does a second thing, and it is the point of this step: **an object's name is also where
+its methods live.** Make `scripts/hero.cs`:
+
+```cpp
+//-----------------------------------------------------------------------------
+// TheHero: the character the player moves. There is one of it, so it is reached
+// by name.
+//-----------------------------------------------------------------------------
+
+function TheHero::onAdd(%this)
+{
+    %this.setSize("3 3");
+    %this.setImage("CoinCaptureGame:hero");
+
+    // A round body, so corners do not catch on things.
+    %this.createCircleCollisionShape(1);
+
+    // Never spin. Being shoved by physics should not leave the art at an angle.
+    %this.setFixedAngle(true);
+}
+```
+
+Nothing joins those two pieces of code except the word `TheHero`. The sprite is called that, so
+`TheHero::onAdd` is its `onAdd`.
+
+And — **this is the part that will go wrong** — `game.cs` gains a line:
+
+```cpp
+function CoinCaptureGame::create(%this)
+{
+    exec("./scripts/level.cs");
+    exec("./scripts/hero.cs");     // <-- the new file, or none of it runs
+
+    %this.level = new ScriptObject() { class = "Level"; };
+}
+```
+
+Run it. **Nothing on screen changes.** That is the point of the step.
+
+### What the engine actually does
+
+Two facts, and they are facts rather than opinions:
+
+**A name gives an object somewhere to keep methods.** When the engine registers an object it
+builds a chain of places to look methods up in: the built-in type it was made from, then a
+`superclass` if it has one, then a `class` if it has one, and last of all **its own name**. Most
+specific wins. Your sprite has no class and no superclass, so its chain is `Sprite` with `TheHero`
+on the end. `TheHero.setSize(...)` finds `Sprite`'s; `TheHero.onAdd()` finds yours.
+
+**`onAdd` then runs by itself.** Nobody calls it. The engine makes the object, links that chain,
+looks along it for an `onAdd`, and runs the one it finds. That is a real engine callback, and it
+is the hook everything below hangs off.
+
+**Fields set in the `new{}` block are applied before `onAdd` runs.** So `Position = "0 0"` is
+already true by the time your code starts, and `onAdd` can read anything you passed in. That is
+how you hand values to something as you make it.
+
+### A name is for one of a kind
+
+A name is **unique**. There is exactly one object called `TheHero`, and naming a second one the
+same thing does not get you two heroes — the engine refuses the name and says so:
+
+```
+SimObject::assignName() - Attempted to set object to name 'TheHero' but it is already assigned to another object.
+```
+
+For a hero that is exactly right, and it is what lets any file — and the console, and a key
+binding — reach it without anything having to pass it around. For a coin it is no use at all,
+because you are going to want twelve of those. **Step 10 is where the other way in arrives:** a
+`class`, which any number of objects can share.
+
+Naming it costs you something, and it is worth knowing what before you build on it. **If you later
+decide you want two heroes, the name has to go**, and a `class` takes its place. From that moment
+there is no name to type, so whatever wants to reach a hero has to be handed one — usually by
+whatever made it, the way `Level` is about to hold on to `%this.input`.
+
+### The habit built on top of it
+
+> **Whatever makes it decides where it goes. The thing itself decides what it is.**
+
+The level says *a hero, at the middle*. The hero says *this is what a hero looks like and how big
+it is*. A hero can now be made from anywhere in one line, and when one looks wrong there is
+exactly one file to open.
+
+Nothing stops you putting all of it back in the level. This is a way of dividing up the work,
+not a rule — step 4 already made that argument and this is the same idea applied to a sprite.
+
+### The trap: a new file does nothing until something execs it
+
+This is the first file of your own you have made, and forgetting the `exec` line is the mistake
+almost everybody makes. Learn the **symptom** before the cause, because the symptom does not look
+like the cause at all:
+
+> Your sprite comes up as a **plain white square**, or as the right picture with none of its
+> settings. There is no error. There is no warning. Nothing appears in the console.
+
+What happened is that `TheHero::onAdd` was never loaded, so the sprite called `TheHero` ran no
+`onAdd` at all — and an object asked for a method nobody ever defined is not an error in
+TorqueScript, it is a no-op.
+
+**The rule: every `.cs` file you add gets a line in your module's create function.** You did this
+once already, in step 4, when you added `exec("./scripts/shotgun.cs");` to PlanetX's list. Go and
+look at that list again now — `PlanetXGame/game.cs` opens with twenty-seven `exec` lines and
+nothing else. That file should suddenly make sense.
+
+**Hands off to:** the [Sprite Guide](Sprite-Guide#exposed-fields) and, more usefully,
+[SpriteBase Guide](SpriteBase-Guide#exposed-fields) — `Image`, `Frame` and `Animation` actually
+live on that one, and it is where you will look for them and not find them otherwise. Underneath
+both is the [SceneObject Guide](SceneObject-Guide#exposed-fields), which is everything any object
+in the world can be told.
+
+> **In PlanetX.** `game.cs` makes one of these and explains itself as it does:
+>
+> ```cpp
+> 	// Naming it is all it needs - the name is already the namespace upgrades.cs
+> 	// writes its methods in, so a class saying the same word again would say nothing.
+> 	new ScriptObject(PlanetXUpgrades);
+> ```
+>
+> Every one of the 157 lines of `scripts/upgrades.cs` is a `PlanetXUpgrades::` method, and the word
+> `class` appears nowhere in it. `PlanetXScene` and `PlanetXWindow` are named for the same reason.
+
+---
+
+## Step 9 — Move it
+
+The hero has a name, and this is the step where that pays for itself.
+
+Start with a controller that owns the keys. Make `scripts/input.cs`:
+
+```cpp
+//-----------------------------------------------------------------------------
+// Input: the level's keyboard controller. Builds a key map in onAdd and takes
+// it away again in onRemove.
+//-----------------------------------------------------------------------------
+
+function Input::onAdd(%this)
+{
+    %this.map = new ActionMap();
+
+    %this.map.bindCmd("keyboard", "w", "TheHero.moveUp(1);",    "TheHero.moveUp(0);");
+    %this.map.bindCmd("keyboard", "s", "TheHero.moveDown(1);",  "TheHero.moveDown(0);");
+    %this.map.bindCmd("keyboard", "a", "TheHero.moveLeft(1);",  "TheHero.moveLeft(0);");
+    %this.map.bindCmd("keyboard", "d", "TheHero.moveRight(1);", "TheHero.moveRight(0);");
+
+    %this.map.push();
+}
+
+function Input::onRemove(%this)
+{
+    if (isObject(%this.map))
+    {
+        %this.map.pop();
+        %this.map.delete();
+    }
+}
+```
+
+The level makes one, at the end of `Level::onAdd`:
+
+```cpp
+    %this.input = new ScriptObject() { class = "Input"; };
+```
+
+And the hero learns to move. Add this to `hero.cs`, and a speed at the top of the file:
+
+```cpp
+$CoinCapture::HeroSpeed = 12;
+```
+
+```cpp
+function TheHero::moveUp(%this, %val)    { %this.inUp = %val;    %this.updateVelocity(); }
+function TheHero::moveDown(%this, %val)  { %this.inDown = %val;  %this.updateVelocity(); }
+function TheHero::moveLeft(%this, %val)  { %this.inLeft = %val;  %this.updateVelocity(); }
+function TheHero::moveRight(%this, %val) { %this.inRight = %val; %this.updateVelocity(); }
+
+/// Turn four held keys into one direction, and move at a steady speed along it.
+function TheHero::updateVelocity(%this)
+{
+    %x = %this.inRight - %this.inLeft;
+    %y = %this.inUp - %this.inDown;
+
+    if (%x == 0 && %y == 0)
+    {
+        %this.setLinearVelocity(0, 0);
+        return;
     }
 
-    //Note that the SceneWindow's camera defaults to the following values, you could omit them entirely and       
-    //obtain the same result.
-
-    mySceneWindow.setCameraPosition( 0, 0 );
-    mySceneWindow.setCameraSize( 100, 75 );
-    mySceneWindow.setCameraZoom( 1 );
-    mySceneWindow.setCameraAngle( 0 );
+    %length = mSqrt(%x * %x + %y * %y);
+    %this.setLinearVelocity(%x / %length * $CoinCapture::HeroSpeed,
+                            %y / %length * $CoinCapture::HeroSpeed);
 }
 ```
-The first line of the function asks whether an object called mySceneWindow has already been created. 
 
-If we were to try to create a new object with the same name, it might lead to unexpected behavior and lots of headaches. Better safe than sorry!
+Add `exec("./scripts/input.cs");` to `game.cs` — you knew that was coming — and run it. WASD
+moves your hero.
 
-Take note of this functionality as you will find it often repeated throughout the engine, most notably when it comes to Gui Profiles.
+### bindCmd, and why it is the interesting part
 
-If mySceneWindow doesn't exist, we create a new scenewindow and give it the name mySceneWindow.
+**`bindCmd(device, action, makeCmd, breakCmd)` takes two strings of script:** one run when the key
+goes down, one when it comes up. Either may be empty. (The name is `bindCmd` rather than `bind`
+precisely because two commands are being handed over.)
 
-```cpp        
-new SceneWindow(mySceneWindow);
+**Those strings are evaluated exactly as if you had typed them into the console.** Which is why
+naming the hero in step 8 mattered: `"TheHero.moveUp(1);"` works for the same reason
+`PlanetXGame.level.player.setPosition("0 0");` worked in step 3. **Anything with a name can be
+reached from a string.**
+
+And notice the name doing both of its jobs in the same four characters. It **finds** the object,
+because a name is how you find anything. It is also **where the method lives**, because
+`TheHero::moveUp` is written in the namespace that name created. That is the whole return on
+having named a one-of-a-kind object: one word, both halves, and nothing to pass around. There is
+nothing else special about `moveUp` — it is an ordinary method that happens to have been called
+from a key binding.
+
+**The engine binds its own keys this way.** Here is `editor/EditorCore/EditorCore.cs`, line 47:
+
+```cpp
+	%this.editorKeyMap.bindCmd( "keyboard", "ctrl tilde", "EditorCore.toggleEditor();", "" );
 ```
 
-As mentioned previously, a SceneWindow is nothing more than a GuiControl. As such, when we want to fill the screen with a Guicontrol, we call 
-```cpp
-Canvas.setContent (name_of_gui_control)
-```
-Once our Canvas displays our SceneWindow, we set the basic camera parameters.
+That is Ctrl + ~ — the key you have been pressing since step 3. An empty break command, and a
+method called on a named object. Your four lines and that one line are the same line.
 
-- Add the following function right after the createSceneWindow function
+### The rest of what happened
+
+**`%val` is 1 when the key goes down and 0 when it comes up.** That is why the two command strings
+differ by a single character, and why one method handles both.
+
+**Held flags, not events.** `updateVelocity` does not care *which* key just changed; it reads all
+four flags and works out one direction. That is why holding W and D moves you diagonally at the
+same speed as holding W alone, and why letting go of one of two keys does the sensible thing
+instead of stopping you dead.
+
+**And the first place ownership bites.** `onAdd` pushed the map, so `onRemove` has to pop it. Leave
+a map pushed after its level is gone and the keys go on firing into an object that no longer
+exists. Step 14 is about exactly this.
+
+**Hands off to:** the [Input Guide](Input-Guide#actionmaps) — what every key and device is called,
+plus the mouse and touch.
+
+> **In PlanetX.** `scripts/input.cs` (399 lines) uses the **other** form: `bind`, which calls a
+> global function by bare name. It has to, because its keys are rebindable and it rebuilds the
+> whole map whenever they change. Both forms are normal; `bindCmd` is the shorter road when the
+> binding is fixed. `player.cs::updateVelocity` is the same six lines you just wrote.
+>
+> **And its spaceman has no name.** It is `class = "PlanetXPlayer"`, because PlanetX has a
+> two-player mode — which is step 8's trade-off happening for real. Two spacemen means neither can
+> own the name, so one class makes both and the level holds on to them as `%this.player` and
+> `%this.player2`. That is why its key handlers write `PlanetXGame.level.player2` where yours write
+> `TheHero`: with no name to type, something has to hand the object over. The two are told apart by
+> what the level passes in as it makes them:
+>
+> ```cpp
+> 	%player = new CompositeSprite()
+> 	{
+> 		class = "PlanetXPlayer";
+> 		Position = %position;
+> 		playerIndex = %index;
+> 		idleImage = %idleImage;   // player 2 wears different colors
+> 		walkAnim = %walkAnim;
+> 		aimMode = %aimMode;       // and aims a different way
+> 	};
+> ```
+
+---
+
+## Step 10 — Coins to collect, blocks to get around
+
+Two new classes, and the pair is the lesson: **they are almost the same file, and the one line
+that differs is what makes one a pickup and the other a wall.**
+
+You will want two more PNGs — a coin and a block. Save them into `sprites/` and make an image
+asset for each, exactly as in step 7.
+
+### The coin
+
+`scripts/coin.cs`:
+
 ```cpp
-function destroySceneWindow()
+//-----------------------------------------------------------------------------
+// Coin: a pickup. Static, round, and a SENSOR - it reports being touched
+// without blocking anything.
+//-----------------------------------------------------------------------------
+
+function Coin::onAdd(%this)
 {
-    // Finish if no window available.
-    if ( !isObject(mySceneWindow) )
+    %this.setSize("1.5 1.5");
+    %this.setImage("CoinCaptureGame:coin");
+
+    %this.setBodyType("static");
+    %this.createCircleCollisionShape(0.75);
+
+    %this.setCollisionShapeIsSensor(0, true);   // <-- touch me, do not stop me
+    %this.setCollisionCallback(true);           // <-- or onCollision never fires
+
+    %this.pulse();
+}
+
+/// Cancel the pulse so no leftover timer survives the coin.
+function Coin::onRemove(%this)
+{
+    if (isEventPending(%this.pulseEvent))
+        cancel(%this.pulseEvent);
+}
+
+/// A slow shimmer, so a coin reads as a coin from across the screen.
+function Coin::pulse(%this)
+{
+    %this.bright = !%this.bright;
+
+    if (%this.bright)
+        %this.setBlendColor(1, 1, 1);
+    else
+        %this.setBlendColor(1, 0.85, 0.4);
+
+    %this.pulseEvent = %this.schedule(500, "pulse");
+}
+
+function Coin::onCollision(%this, %object, %details)
+{
+    if (%object.getName() $= "TheHero")
+    {
+        CoinCaptureGame.coinCollected();
+        %this.safeDelete();
+    }
+}
+```
+
+### The block
+
+`scripts/block.cs` is the same shape of file with the sensor line taken out and a box instead of
+a circle. It has no `onCollision` at all — it does its job by existing:
+
+```cpp
+//-----------------------------------------------------------------------------
+// Block: a solid wall. It blocks, and it says nothing.
+//-----------------------------------------------------------------------------
+
+function Block::onAdd(%this)
+{
+    %this.setSize("4 4");
+    %this.setImage("CoinCaptureGame:block");
+
+    %this.setBodyType("static");
+    %this.createPolygonBoxCollisionShape(4, 4);
+}
+```
+
+### A class, because there are twelve of them
+
+Both of those files say `class`, and neither has a name. That is not a change of style; it is the
+only option available.
+
+A coin cannot be named, because **a name belongs to exactly one object** and you want twelve. So
+the twelve share a `class` instead, and `class = "Coin"` puts `Coin::onAdd` on the end of each
+one's lookup chain in precisely the place `TheHero` sits on the hero's. Same mechanism, same
+result — `onAdd` runs, `onCollision` runs — reached by a word twelve objects share rather than by
+a word that belongs to one.
+
+That is the whole choice, and it is decided by counting:
+
+* **One of them, forever?** Name it. The hero, the scene, the camera window. Anything can reach it
+  by typing its name, including a key binding and the console.
+* **Many of them, or a number you will not know until the game is running?** Give them a class.
+  Nothing can reach a particular one by name, so whatever needs one has to be handed it — which is
+  what `%object` is in `Coin::onCollision`, and why the coin asks *the thing that hit me* for its
+  name rather than looking the hero up.
+
+### Put them in the world
+
+In `Level::onAdd`, after the hero:
+
+```cpp
+    %this.coinsTotal = 12;
+
+    for (%i = 0; %i < %this.coinsTotal; %i++)
+    {
+        GameScene.add(new Sprite()
+        {
+            class = "Coin";
+            Position = getRandom(-25, 25) SPC getRandom(-18, 18);
+        });
+    }
+
+    for (%i = 0; %i < 6; %i++)
+    {
+        GameScene.add(new Sprite()
+        {
+            class = "Block";
+            Position = getRandom(-25, 25) SPC getRandom(-18, 18);
+        });
+    }
+```
+
+And `game.cs` needs somewhere for the coin to report to, plus the two new `exec` lines:
+
+```cpp
+function CoinCaptureGame::create(%this)
+{
+    exec("./scripts/level.cs");
+    exec("./scripts/hero.cs");
+    exec("./scripts/input.cs");
+    exec("./scripts/coin.cs");
+    exec("./scripts/block.cs");
+
+    %this.coinsTaken = 0;
+    %this.level = new ScriptObject() { class = "Level"; };
+}
+
+function CoinCaptureGame::coinCollected(%this)
+{
+    %this.coinsTaken++;
+    echo("coins:" SPC %this.coinsTaken);
+}
+```
+
+Run it, and walk around. **The coins vanish when you touch them. The blocks do not, and you
+cannot walk through them.** That is a game.
+
+### Sensor versus solid
+
+This is Box2D — the physics engine inside Torque2D — at exactly the depth a top-down game needs.
+
+**A sensor reports a touch without blocking it. A solid shape blocks and says nothing.** One line
+of difference, two behaviors, both on your screen at once.
+
+**Body type.** `static` means *never moves, and nothing can shove it*. That is right for both a
+coin and a wall. The other one worth knowing is `dynamic`, which is everything the physics engine
+is allowed to push around — your hero is one, which is why blocks can stop it.
+
+**`setCollisionCallback(true)` is what makes `onCollision` fire at all.** Leave it out and nothing
+happens, silently, for as long as you care to stare at it. This costs people hours. The block is
+the useful opposite: it needs no callback, because it never wants to be told anything.
+
+**A collision shape is not the picture.** The two are separate, and nothing keeps them in step.
+Turn this on in the console:
+
+```cpp
+GameScene.setDebugOn("collision");
+```
+
+> **[SCREENSHOT: the game with collision shapes drawn over the art — 1280px wide]**
+
+Now you can see the shapes. A coin whose circle is twice the size of its art picks itself up from
+a stride away, and that looks exactly like a bug in your collision code. It is not; it is a
+number. `setDebugOn` also takes `aabb`, `wireframe` and `fps`, singly or several at once, and it
+is the best debugging tool in the engine.
+
+Two more things you used without being told:
+
+- **`getRandom(min, max)` gives you a whole number** between the two, inclusive. Hand it one
+  argument and you get 0 to that; hand it none and you get a fraction between 0 and 1.
+- **`safeDelete()`, not `delete()`.** The coin is removing itself from inside a collision — that
+  is, from inside the physics engine's own work. `safeDelete` says *when this is over, take me
+  out*. `delete` says *now*, and now is the wrong moment.
+
+And a free reinforcement of step 9: `CoinCaptureGame.coinCollected()` works because **the module
+object is reachable by its own name**, exactly like `TheHero`. PlanetX does the identical thing —
+`crystal.cs` calls `PlanetXGame.onWin()` from inside its `onCollision`.
+
+> **Worth knowing and safe to skip.** Every object can be put in a numbered **scene group**, and an
+> object can be told which groups it is willing to collide with. It is how you say "bullets do not
+> hit other bullets" without checking in script. You do not need it yet. PlanetX's five groups are
+> the worked example when you do.
+
+Now go and place your coins somewhere interesting instead of at random. That is your game.
+
+**Hands off to:** the [Physics Guide](Physics-guide#bodies) for body types — it is a long page, so
+go for a section rather than the front door — and the
+[Scene Guide's debugging section](Scene-Guide#debugging-whats-on-screen) for the rest of
+`setDebugOn`.
+
+> **In PlanetX.** `crystal.cs` (a sensor, 51 lines) beside `rock.cs` (a solid static prop, 19
+> lines) is the pair you just built, classed for the same reason yours are. **Read `crystal.cs`
+> now** — it is the shortest complete class in the demo, and the first PlanetX file you will
+> understand every line of. `barrier.cs` (15 lines) is four invisible solid walls around the edge
+> of the world, which is worth a look since your hero can currently walk off into nothing.
+
+---
+
+## Step 11 — Make it feel alive: an animation, a sound, a burst
+
+Three small wins, all three through the **Asset Manager editor**. This is the step where the
+editors earn their keep, and the reason is the same every time:
+
+> **If you would have to guess the numbers, use the editor.**
+
+You cannot pick an animation's timing out of the air. You cannot type a particle effect. What you
+can do is watch one and change it until it looks right, and that is what the editor is for.
+
+### (a) An animation
+
+You need a picture with more than one frame in it — a strip of your hero mid-stride. Save it as
+`heroWalk.png` in `sprites/` and make an image asset from it as before, then select that asset in
+the library and tell the inspector how it is cut up: how many cells across, how many down. The
+editor draws the grid over your picture and numbers the cells, so you can see immediately whether
+you have it right.
+
+Then **File → New Asset → Animation Asset…**:
+
+- **Image Asset** — the one you just made.
+- **Target Folder** — leave it. It offers the folder your image is in, which is `sprites`, which
+  your module already declares for `animation.taml`.
+- **Asset Name** — `heroWalk`.
+
+> **[SCREENSHOT: the animation editor — palette, stage and timeline — 1280px wide]**
+
+The preview splits into three: a **stage** in the middle that plays, a **palette** on the right
+holding every frame the image has, and a **timeline** along the bottom. Drag frames from the
+palette into the timeline, set the animation time, and watch it. Nothing in a text file does this
+for you.
+
+Then **Ctrl + S** — see the trap below.
+
+In `hero.cs`, play it while moving and go back to the still picture when stopped.
+`updateVelocity` already knows which of those is true, so it only needs to say so — and it needs
+to say so **only when the state changes**, or it will restart the animation on every key event and
+never get past the first frame. That is what the `moving` flag is for:
+
+```cpp
+    if (%x == 0 && %y == 0)
+    {
+        %this.setLinearVelocity(0, 0);
+
+        if (%this.moving)
+        {
+            %this.setImage("CoinCaptureGame:hero");
+            %this.moving = false;
+        }
         return;
-    
-    // Delete the window.
-    mySceneWindow.delete();
-}
+    }
+
+    %length = mSqrt(%x * %x + %y * %y);
+    %this.setLinearVelocity(%x / %length * $CoinCapture::HeroSpeed,
+                            %y / %length * $CoinCapture::HeroSpeed);
+
+    if (!%this.moving)
+    {
+        %this.playAnimation("CoinCaptureGame:heroWalk");
+        %this.moving = true;
+    }
 ```
-In order for our module to use our scenewindow functionality, we need to load in our newly created file.
 
-To do so, open up */myModule/main.cs.*
+**`playAnimation`, not `setAnimation`.** The method that starts an animation on a sprite is called
+`playAnimation`; `setImage` is how you go back to a still frame. (There is also an `Animation`
+field you can set in a `new{}` block, which is the same thing said at creation time.)
 
-- In the myModule::create function, add the following line
+### (b) A sound
 
-```cpp	
-	exec("./scripts/scenewindow.cs");
-```
-	
-This makes the engine load the specified file when we first load the module and allows us to use the functions defined within it.
+Drop a `.wav` or `.ogg` into `CoinCaptureGame/sound/`, then **File → New Asset → Audio Asset…**.
+Two boxes that matter: the file, and the **Asset Name** — call it `pickup`. The Target Module fills
+itself in the same way it did for the image.
 
-Since we will want to display the Scenewindow when the game starts, add the following line right after the exec commands :
+One line in the coin's `onCollision`:
 
 ```cpp
-	createSceneWindow();
+        Audio.PlaySound("CoinCaptureGame:pickup");
 ```
 
-As we have specified in the module definition file, the function *myModule::create* is called when the module is loaded but what happens when we quit the game? This is where the Destroy function comes in.
+`Audio` is the sound module, which was copied into your project in step 5 and which your
+`module.taml` already names under `Dependencies`. That is what a dependency buys you: the module is
+loaded and its name is there to be called.
 
-In the myModule::destroy function, add the following line
+### (c) A burst
+
+**File → New Asset → Particle Asset…** — this one wants an **Image Asset** or an **Animation
+Asset** to start from, because particles are made of pictures. A small bright blob will do.
+
+> **The one trap in this dialog.** The **Target Folder** offers the folder your image lives in,
+> which is `sprites` — and `sprites` is declared for `image.taml` and `animation.taml`, **not** for
+> `particle.taml`. Change it to `particles`. Get this wrong and the effect works perfectly today
+> and is gone tomorrow, with no error. This is the same trap as step 7 and it is the one that
+> catches people twice.
+
+> **[SCREENSHOT: the particle editor with its emitter graphs — 1280px wide]**
+
+Most of a particle emitter is not numbers but **curves**: size over a particle's life, color over
+its life, how many come out over time. You drag points around and the effect replays as you go.
+This is genuinely not authorable by hand, and the editor exists because of it.
+
+In `level.cs`, build one and park it:
 
 ```cpp
-destroySceneWindow();
+    %this.burst = new ParticlePlayer() { Particle = "CoinCaptureGame:burst"; };
+    GameScene.add(%this.burst);
+    %this.burst.stop();
 ```
 
-Our SceneWindow is now ready to render!
+and fire it where a coin was, from the coin's `onCollision`:
 
-# Chapter 8. Creating and using a Scene
-
-You can think of a Scene as our game world : All of our SceneObjects exist within the Scene.
-
-You can assign the SceneObjects to different **SceneGroups** and **SceneLayers**. There are 32 SceneGroups and 32 SceneLayers, labeled from 0 to 31.
-
-- **SceneGroups** : Grouping objects into scenegroups is more useful for collisions and logic. Scenegroups have no effect on rendering. We will talk more about Scenegroups in Chapter 11 on collisions.
-
-- **SceneLayers** : SceneLayers are drawn from the farthest (31) down to the front-most SceneLayer (0). Objects drawn on SceneLayer 1 will appear to be drawn 'above' objects on SceneLayer 2, 3, etc.
-
-As we did with the Scenewindow, create a new script file under *myModule/scripts* called scene.cs
-
-Add the following functions to your new scene.cs file
 ```cpp
-function createScene()
+        CoinCaptureGame.level.burst.setPosition(%this.getPosition());
+        CoinCaptureGame.level.burst.play(true);
+```
+
+### Two traps, both of which will bite
+
+**Creating an asset writes its file. Editing one does not.** Change a field on an asset and the
+change is in memory only, like an unsaved document — the title shows it is dirty and **Ctrl + S**
+writes it. (**Ctrl + Z** undoes, fifty steps back, per asset.) Older tutorials never mention
+saving because older versions wrote the file on every keystroke; that was changed on purpose, so
+that a mistake does not reach your disk before you have noticed it.
+
+**A ParticlePlayer starts playing the moment it joins a scene.** Not when you call `play`. So the
+pattern above is: make it, add it, `stop()` it immediately, and `play(true)` it when you actually
+want it. Build it once at the start and replay it forever — making a new one for every coin means
+loading an asset in the middle of your game, which is exactly when you cannot afford it.
+
+**Hands off to:** the [Asset Manager Editor Guide](Asset-Manager-Editor-Guide) for the editor
+itself, and then [AnimationAsset](AnimationAsset-Guide#exposed-fields),
+[AudioAsset](AudioAsset-Guide#exposed-fields) and
+[ParticlePlayer](ParticlePlayer-Guide#exposed-fields) for what each one can be told. The
+[Audio Guide](Audio-Guide#basic-usage) is five lines long and covers everything a first game needs
+from sound.
+
+> **In PlanetX.** `weapon.cs::buildSteamVent` and `level.cs::createDeathFxPool` are the same
+> build-it-once, park-it, replay-it pattern — one effect, and a pool of ten. It is why firing into
+> a swarm never stutters.
+
+---
+
+## Step 12 — A screen in front of the game
+
+Your game starts the instant it loads. Put a title screen in front of it.
+
+Press **Ctrl + ~** and pick the **Gui Editor** tab.
+
+> **[SCREENSHOT: the Gui Editor with the CoinCapture title screen open — 1280px wide]**
+
+Drag a sprite control onto the canvas for a background, and three buttons on top of it. Type their
+captions. Then, for the first one, find **Command** in the properties pane and type:
+
+```
+CoinCaptureGame.startGame();
+```
+
+Give the root control a name while you are there — the name field is at the top of the properties
+pane — and save with **Ctrl + S** as **TAML**, into `CoinCaptureGame/gui/titleGui.gui.taml`.
+
+That is as much of the Gui Editor as this guide is going to teach you, because the
+**[Gui Editor Guide](Gui-Editor-Guide)** is current, thorough and written for you. This step's job
+is to get you far enough in to want it.
+
+### Loading it
+
+Make `scripts/titleScreen.cs`:
+
+```cpp
+//-----------------------------------------------------------------------------
+// TitleScreen: owns the title GUI. Reads it in onAdd, frees it in onRemove.
+//-----------------------------------------------------------------------------
+
+function TitleScreen::onAdd(%this)
 {
-    // Destroy the scene if it already exists.
-    if ( isObject(myScene) )
-        destroyScene();
-    
-    // Create the scene.
-    new Scene(myScene);
-    
+    %this.gui = TamlRead(expandPath("^CoinCaptureGame/gui/titleGui.gui.taml"));
 }
-```
-```cpp
-function destroyScene()
+
+function TitleScreen::onRemove(%this)
 {
-    // Finish if no scene available.
-    if ( !isObject(myScene) )
-        return;
-
-    // Delete the scene.
-    myScene.delete();
+    if (isObject(%this.gui))
+        %this.gui.delete();
 }
-```
 
-In myModule's main.cs file, add the exec command to load our new file
-
-```cpp
-exec("./scripts/scene.cs");
-```
-
-Back in the myModule::create function, we will need to create the Scene by calling 
-```cpp
-createScene();
-```
-As you can see, this is pretty similar to our SceneWindow setup. As our scenewindow is name mySceneWindow, our scene will be named myScene.
-
-Still in the myModule::create function, we tell our SceneWindow to display our (still empty) Scene
-```cpp
-mySceneWindow.setScene(myScene);
-```
-mySceneWindow now displays the contents of myScene, using the camera parameters we have specified when first creating mySceneWindow.
-
-### Debug view
-
-You will often want to visualize the collision shapes of the objects in your scene, their boundaries, positions and the location of joints.
-
-This can easily be triggered with the **setDebugOn** and **setDebugOff** functions
-```cpp
-//Enable the debug visualization for "collision", "position" and "aabb"
-myScene.setDebugOn("collision", "position", "aabb");
-//Disable the debug visualization for "collision", "position" and "aabb"
-myScene.setDebugOff("collision", "position", "aabb");
-```
-
-You can choose from any of the following options 
-
-- "fps"
-- "controllers"
-- "joints"
-- "wireframe"
-- "aabb"
-- "oobb"
-- "sleep"
-- "collision"
-- "position"
-- "sort"
-
-# Chapter 9. Creating and manipulating SceneObjects
-
-Now that that our Scene is created (myScene) and is being rendered via our SceneWindow (mySceneWindow), all we are missing are SceneObjects!
-
->Take special note that the current chapter is mostly theoretical. The code in this chapter is simply there to demonstrate the basics of using SceneObjects. We will use this knowledge when we use Sprites in chapter 10.
-
-A SceneObject is the most basic entity you can add to a Scene.
-
-In order to create a new SceneObject, you would use the 'new' command
-```cpp
-	new SceneObject();
-```
-Once our object is created, we need to set its basic physics simulation parameters
-```cpp
-    mySceneObject.createPolygonBoxCollisionShape( 10, 500);
-    mySceneObject.setBodyType( "static" );
-```
-The first line will create a Collision box that is the same size as the SceneObject.
-This is used to determine the object's shape when it comes to collisions with other objects.
-
->The size and shape of the SceneObject do not necessarily have to match the size and shape of its collision shape.
-
->Bear in mind that a ball with a square collision shape might look weird, so make sure to keep things logical.
-
-The second line of the above code sets the physical body of our SceneObject to 'static'
-
-> **static** : static bodies will not respond to physical forces such as gravity and will not move when hit by other objects
-> **dynamic** : dynamic bodies are fully responsive to physical forces and will bounce off other objects when colliding with them
-
-Once the parameters of our SceneObject are configured to our liking, we need to add it to the Scene :
-```cpp
-myScene.add(mySceneObject);
-```
-Here are some of the basic properties shared by all SceneObjects
-
-- *Position* : It has a x and y position, allowing you to place it within the scene
-- *Size* : It has a width and a height
-- *Collision Shape* : The collision shape's parameters determine how this object will interact with others in the physics simulation.
-- *Behaviors* : It supports Behaviors, which are modular pieces of game code that can be shared between SceneObjects
-
-By itself, a SceneObject does not have rendering capabilities, i.e. it is invisible!
-You will rarely create SceneObjects directly except if you need an invisible physical object.
-
-Most toys in the Sandbox project create invisible SceneObjects to act as barriers delimiting the game world.
-Since they have collision capabilities, other objects will bounce off of these 'invisible walls'.
-
-The following classes are all derived from SceneObject; This means that they all share the functionality provided by a SceneObject, while adding their own specialized functionality.
-
-- Sprite
-- CompositeSprite
-- TextSprite
-- ParticlePlayer
-- Scroller
-- ShapeVector
-- Trigger
-- LightObject
-
-Remember that Positioning, sizing and collision handling will be the same for every object derived from SceneObject.
-
-> Note that you can choose to toggle debug information on and off for specific objects instead of displaying debug information for the entire Scene at once.
-```cpp
-mySceneobject.setDebugOn("aabb");
-mySceneobject.setDebugOff("aabb");
-```
-
-# Chapter 10. Creating and manipulating Sprites
-
-We will create three main objects in this project.
-
-- A background
-
-![Background](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/skyBackground.png)
-
-- A spaceship
-
-![SpaceShip](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/ship4.png)
-
-- Some asteroids
-
-![Asteroids](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/asteroids.png)
-
-As such, create the files background.cs, spaceship.cs and asteroids.cs in *myModule/scripts/*.
-
-In myModule's main.cs file, remember to exec these files so that our program is aware of the functions they contain!
-
-```cpp
-exec("./scripts/background.cs");
-exec("./scripts/spaceship.cs");
-exec("./scripts/asteroids.cs");
-```
-
-### Creating the background
-
-Open */scripts/background.cs* and add in the following function
-
-```cpp
-
-function createBackground()
+function TitleScreen::open(%this)
 {
-   // Create the sprite.
-    %background = new Sprite();
-    
-    // Set the sprite as "static" so it is not affected by gravity.
-    %background.setBodyType( static );
-
-    // Set the object's center to coordinates 0 0 which corresponds to the center of the Scene
-    // Remember that our camera is set to point to coordinates 0 0 as well
-
-    %background.Position = "0 0";
-
-    // Set the object's size. Notice that this corresponds to the size of our camera, which was created in
-    // scenewindow.cs. The background will thus cover the entirety of our scenewindow.
-    %background.Size = "100 75";
-    
-    // Set to the furthest background layer.
-    %background.SceneLayer = 31;
-    
-    // Sets the image to use for our background
-    %background.Image = "ToyAssets:skyBackground";
-  
-    // Create border collisions.
-    %background.createEdgeCollisionShape( -50, -37.5, -50, 37.5 );
-    %background.createEdgeCollisionShape( 50, -37.5, 50, 37.5 );
-    %background.createEdgeCollisionShape( -50, 37.5, 50, 37.5 );
-    %background.createEdgeCollisionShape( -50, -34.5, 50, -34.5 );   
-              
-    // Add the sprite to the scene.
-    myScene.add( %background );    
+    Canvas.setContent(%this.gui);
 }
 ```
 
-The comments in the code should be enough for you to understand what is going on but notice that when we create the Sprite, we assign the result of the **new Sprite()** function to *%background*.
-
->*%background* is a local variable. This means that it will only make sense within the current function.
-
->In all of our previous examples when creating objects, we gave them a specific name (myScene, mySceneWindow, etc.) so that we could refer to them throughout the program.
-
->With a local variable, we couldn't use *%background* in our main.cs file; the program would not know what %background refers to and would generate an error.
->The only place where we can use *%background* is in the createBackground function; it won't even be recognized in the other functions contained in the background.cs file.
-
->The alternative would have been to use the following code
+And `game.cs` stops building a level at start-up and shows the title instead:
 
 ```cpp
-new Sprite(Background);
-```
-
-> Make sure to take the time to go through the [TorqueScript Syntax Guide](TorqueScript-Syntax) to clarify the matter if need be.
-
-Back in myModule's main.cs file, we will create the background by calling our newly-created function
-
-After **mySceneWindow.setScene(myScene);** in main.cs, type in
-```cpp
-createBackground();
-```
-
-### Creating the Spaceship sprite
-
-In /scripts/spaceship.cs, type in the following :
-
-```cpp
-function createSpaceShip()
+function CoinCaptureGame::create(%this)
 {
-   // Create the sprite.
-    %spaceship = new Sprite(PlayerShip);
-    
-    // We want our spaceship to move and be affected by gravity and various forces
-    // so we set its BodyType to dynamic
-    %spaceship.setBodyType( dynamic );
-       
-    // Set the position at the center of our Scene
-    %spaceship.Position = "0 0";
+    exec("./scripts/level.cs");
+    exec("./scripts/hero.cs");
+    exec("./scripts/input.cs");
+    exec("./scripts/coin.cs");
+    exec("./scripts/block.cs");
+    exec("./scripts/titleScreen.cs");
 
-    // Set the size.        
-    %spaceship.Size = "4 4";
-    
-    // Set the layer closest to the camera (above the background)
-    %spaceship.SceneLayer = 1;
-    
-    // Set the scroller to use an animation!
-    %spaceship.Image = "myModule:LoRez_SpaceShip";
-
-    // This creates a box which so that collisions with the screen edges register properly
-    // Calling createPolygonBoxCollisionShape() without arguments sets the box to the size of the 
-    // sceneobject automatically.
-    %spaceship.createPolygonBoxCollisionShape();
-
-    // Add the sprite to the scene.
-    myScene.add( %spaceship );   
-   
+    %this.titleScreen = new ScriptObject() { class = "TitleScreen"; };
+    %this.titleScreen.open();
 }
-```
-Notice that the code is almost identical to the one we've used to create the background.
-%spaceship and PlayerShip refer to the same object.
 
-As we will want to manipulate the spaceship in other functions, we will use **Playership** so that we can easily access this sprite throughout our program. Once more, the local variable %spaceship will only make sense within the createSpaceShip function.
-
-Also note that we have used the asset we have created in Chapter 5 instead of the ones in ToyAssets.
-
-After **createBackground();** in myModules's root main.cs, type in
-```cpp
-createSpaceShip();
-```
-
-### Creating the Asteroids
-
-In */scripts/asteroids.cs* type in the following function while paying attention to the comments :
-
-```cpp
-function createAsteroids(%Number_of_Asteroids)
+function CoinCaptureGame::startGame(%this)
 {
-   
-   for(%i=0;%i<%Number_of_Asteroids;%i++)
-   {
-   // Create the sprite.
-    %asteroid = new Sprite();
-
-    %asteroid.setBodyType( dynamic );
-       
-    // Set the position.
-    %asteroid.Position = "-40" SPC getRandom(-35,35);
-
-    // Set the size.        
-    %asteroid.Size = "3 3";
-    
-    // Set to the frontmost layer.
-    %asteroid.SceneLayer = 1;
-
-    //Sets the collision shape to a circle with a radius of 1.5 units
-    %asteroid.createCircleCollisionShape(1.5);
-
-    //This function determines how bouncy our asteroids will be if collisions occur
-    //values between 0.0 and 1.0 should be used in most situations
-    %asteroid.setDefaultRestitution(getRandom(0.5,1.1));
-
-    //This sets the horizontal speed of our Asteroids between 15 and 35 towards the right side of the screen
-    //Negative values would send them to the left instead
-    %asteroid.setLinearVelocity(getRandom(15,35),0);
-
-    //This will make the Asteroids rotate automatically
-    %asteroid.setAngularVelocity(getRandom(5,25));
-
-    //Here we assign all created Asteroids to SceneGroup 20. More on this in Chapter 11.
-    %asteroid.SceneGroup = 20;
-
-    %asteroid.Image = "ToyAssets:Asteroids";
-
-   //You will notice that the asset file for ToyAssets:Asteroids defines 4 different images
-   //in one single file. setImageFrame chooses from one of these images to add variety.
-    %asteroid.setImageFrame(getRandom(0,3));
-
-    // Add the sprite to the scene.
-    myScene.add( %asteroid );   
-   }
-   
+    %this.coinsTaken = 0;
+    %this.level = new ScriptObject() { class = "Level"; };
 }
-```
-While the basic Sprite creation process is the same as before, there are several new concepts in this function.
 
-- Notice that the function named createAsteroids now takes a parameter. This means that instead of just calling createAsteroids(), we will use
-```cpp
-createAsteroids(20);   
-```
-  
-
-- We then have a basic **for** loop which will repeat *%Number_of_Asteroids* times. Calling createAsteroids(20) will thus call the creation code 20 times, giving us 20 asteroids.
-
-- Values contained between " " are called strings. In cases such as a sceneobject's position, we need to specify 2 different values in one string (the x and y positions). The **SPC** keyword inserts a space in the string, allowing us to use variables instead of writing in specific numbers.
-
-- the function *getRandom(min,max)* will return a number between min and max, allowing you to quickly add in variety to any function.
-
-You should now understand what the following line of code actually does
-
-```cpp
-    %asteroid.Position = "-40" SPC getRandom(-35,35);
-```
-All asteroids will spawn at an x position of -40 but will choose a y value between -35 and 35.
-Remember that our background sprite and camera have a y size (height) of 75 units and that 0 is in the center. Thus, our screen stretches from -37.5 to 37.5 on the y axis
-
-Spawning the asteroids within a span of 70 units ensures that they will be fully visible and won't appear partially out of the screen.
-
-After **createSpaceShip();** in myModules's root main.cs, type in
-```cpp
-createAsteroids(20);
-```
-
-# Chapter 11. Handling Collisions
-
-[Physics Guide](Physics-guide)
-
-As long as objects have a Collision Shape and a valid 'Body' (created by calling SceneObject.setBodyType), all SceneObjects will collide with each other.
-
-This behavior is fine for simple toys such as those contained in the sandbox but seems a bit lacking if we were to make a full-scale game.
-
-> By default, all objects are created in SceneLayer 0 and SceneGroup 0. The default SceneObject will be set to collide with all of the SceneGroups and Scenelayers. You can limit what objects collide with each other by assigning them to different SceneLayers and SceneGroups and specifically setting what groups and layers they can collide against.
-
-When our spaceship collides with other objects, we would like to know about it and execute some code.
-
-In */scripts/spaceship.cs*, after the setup code but before **myScene.add( %spaceship );**, add the following code :
-
-```cpp
-%spaceship.setCollisionCallback( true );
-```
-
-This tells the engine that every time our ship collides with something, it will run a function called onCollision.
-
-### Advanced functions
-
-Imagine if every object in our game were to call the function *onCollision*. The function would need to contain the advanced collision code for all collision possibilities, making it extremely hard to read and potentially too slow for most scenarios.
-
-The %spaceship.setCollisionCallback function tells the engine to only call the onCollision function which is relevant to the %spaceship object.
-
-Since we have assigned the name  **PlayerShip** to the spaceship when creating it, we can use that name to have functions that will be specific to PlayerShip and not to other objects.
-
-> Functions starting with **PlayerShip::** exist in PlayerShip's **namespace**. You might come across this term often during your time with T2D.
-
-In */scripts/spaceship.cs*, add the following function at the end of the file
-
-```cpp
-function PlayerShip::onCollision(%this, %sceneobject, %collisiondetails)
+function CoinCaptureGame::destroy(%this)
 {
-
+    if (isObject(%this.level))
+        %this.level.delete();
+    if (isObject(%this.titleScreen))
+        %this.titleScreen.delete();
 }
 ```
 
-We won't call this function manually in our code, it will be called automatically whenever PlayerShip collides with something.
+`Level::onAdd` already ends with `Canvas.setContent(GameRoot)`, so starting the game swaps the
+canvas from your title to your world.
 
-The function will always receive 3 parameters
+Run it. Your title screen. Click Start and the game begins.
 
-- **%this** : Represents the object which called the function. In this case, the spaceship SceneObject
-- **%sceneobject** : Represents the Sceneobject that our spaceship has collided with
-- **%collisiondetails** : Represents the contact information of the collision.
+> **[SCREENSHOT: the CoinCapture title screen — 1280px wide]**
 
-In our program, the spaceship can only collide with two object types : the asteroids and the invisible barriers surrounding the background SceneObject.
+### What that showed you
 
-The function onCollision will thus be called whenever we collide with either of these objects.
+**The GUI is a separate world from the scene.** Pixels, not world units. Controls, not sprites. The
+two only meet where a SceneWindow — itself a control — draws one inside the other.
 
-Let's say we want something cool to happen when we collide with Asteroids but **NOT** when we collide with the invisible barriers.
+**A saved `.gui.taml` is data you own.** Open it in a text editor and it is readable. A screen
+written by hand opens in the editor. Nothing about it is a black box, and the editor is a
+convenience rather than a gate.
 
-Let's walk through the logic and write the function accordingly.
+**`Command` is a string of script that the button runs** — and that is the *same mechanism* as
+`bindCmd` in step 9. A string, evaluated as if typed into the console, calling a method on
+something with a name. Two parts of the engine that look unrelated turn out to work identically,
+and noticing that is most of what makes an engine feel learnable rather than memorizable.
 
-- When we collide with another object, we determine if it is an asteroid or not
+**Your buttons already look right and you did nothing to make them.** That is your project's
+**theme**, the `themes` folder copied in at step 5 — a matched set of fills, borders and fonts, so
+that a button you drop in belongs with everything else. `Profile = "BaseEmptyProfile"` back in step
+6 was reaching into the same place.
 
-> We can do this by checking if %sceneobject belongs to SceneGroup 20. Look back at the *scripts/asteroids.cs* file; all asteroids are set to be in SceneGroup 20.
+> **In PlanetX.** `gui/titleScreen.cs` is 37 lines — very nearly the file you just wrote — and
+> `gui/titleGui.gui.taml` is what its editor wrote. Read the two together; it is the clearest
+> example in the demo of an editor's output and the script half that drives it.
 
-- Once we know that we have collided with an Asteroid, we want an explosion!
+---
 
-![KaBoom](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/Impact_Explosion.png)
+## Step 13 — A HUD on top of the world
 
+Your game counts coins into the console. Put the count on the screen.
 
-> We can create a Particle Effect to play at the location where the collision occurred. We can use the *impactExplosion* Particle effect from ToyAssets for this.
-
-- We want to delete the asteroid when it has exploded.
-
-- We want to create a new asteroid to replace the one that exploded.
-
-Fill your newly created PlayerShip::onCollision function with this code :
+Make `scripts/hud.cs`:
 
 ```cpp
-function PlayerShip::onCollision(%this, %sceneobject, %collisiondetails)
+//-----------------------------------------------------------------------------
+// Hud: the coin readout. One panel holds every widget, so one delete frees the
+// lot. The level owns it.
+//-----------------------------------------------------------------------------
+
+function Hud::onAdd(%this)
 {
+    // Full-screen, ON TOP of the scene window - so it must not eat the mouse.
+    %this.panel = new GuiControl()
+    {
+        Profile = "BaseEmptyProfile";
+        HorizSizing = "relative";
+        VertSizing = "relative";
+        Position = "0 0";
+        Extent = "1024 768";
+        useInput = false;
+    };
+    GameRoot.add(%this.panel);
 
-    //If we have collided with an object belonging to Scenegroup 20,
-    //execute the code between the { ... }
-    //If we collide with something else, do nothing
-  if(%sceneobject.getSceneGroup() == 20)
-  {
-    // ParticlePlayer is also derived from SceneObject, we add it just like we've added all the other
-    //objects so far
-    %explosion = new ParticlePlayer();
+    %this.label = new GuiControl()
+    {
+        Profile = "BaseLabelProfile";
+        HorizSizing = "right";
+        VertSizing = "bottom";
+        Position = "20 16";
+        Extent = "220 30";
+        Text = "COINS 0 / 0";
+    };
+    %this.panel.add(%this.label);
 
-    //We load the particle asset from our ToyAssets module
-    %explosion.Particle = "ToyAssets:impactExplosion";
-
-    //We set the Particle Player's position to %Sceneobject's position
-    %explosion.setPosition(%sceneobject.getPosition());
-
-    //This Scales the particles to twice their original size
-    %explosion.setSizeScale(2);
-
-    //When we add a Particle Effect to the Scene, it automatically plays
-    myScene.add(%explosion);
-
-    //We delete the asteroid
-    %sceneobject.safedelete();
-    
-    //We create a new asteroid just like we did at the start of the game!
-    createAsteroids(1);  
-  }
+    %this.bar = new GuiProgressCtrl()
+    {
+        Profile = "BaseProgressProfile";
+        HorizSizing = "right";
+        VertSizing = "bottom";
+        Position = "20 50";
+        Extent = "240 20";
+    };
+    %this.panel.add(%this.bar);
+    %this.bar.setProgress(0);
 }
-```
-If you run the game now, you will see how ridiculously easy it was to implement our idea.
 
-> Don't worry about having to delete the explosion object. Its particle Effect mode is set to **KILL**, which automatically deletes the emitter once the effect is done playing.
-
-The asteroids could behave better, though. Let's modify their creation function.
-
-### Updating the Asteroids
-
-We could use a bit more variety in our asteroid sizes.
-
-In *scripts/asteroids.cs*, replace the line *%asteroid.Size = "3 3";* by the following
-
-```cpp
-%randomsize = getRandom(3,10);
-%asteroid.Size = %randomsize;
-```
-
-This assigns a random number between 3 and 10 to the %randomsize variable and assigns the value to the .Size property of %asteroid.
-
-> Note that usually, we would provide 2 numbers for the size : height and width.
-
->Thanks to optimizations made to the engine, if you enter just 1 number (height), the code will automatically use it for the second parameter (width) as well.
-
-We might want the size of our collision shapes to match the size of our graphics, else you would see objects moving right through each other. 
-
-As you may have noticed, the asteroids do not have perfectly circular shapes. We will thus make the collision circle shape take up only 85% of the sprite size. This is not perfect, of course, but it is a quick way to approximate a relatively reasonable result.
-
-Our CollisionShape is currently set to a radius of 1.5, which makes sense as it was half of our original asteroid size.
-
-We will thus simply replace that value with a simple mathematical function.
-
-```cpp
-%asteroid.createCircleCollisionShape( (%randomsize*0.85) / 2);
-```
-
-As you may recall, we have set the Defaultrestitution of the asteroids to a random value between 0.5 and 1.1.
-
-```cpp
-%asteroid.setDefaultRestitution(getRandom(0.5,1.1));
-```
-
-If you've noticed, the asteroids in our game always seem to slow down and end up drifting slowly in a corner.
-
-To fix this, we will modify the restitution of the background's collision shapes.
-
-In */scripts/background.cs*, add in the following line
-
-```cpp
-%background.setDefaultRestitution(1);
-```
-
-The invisible walls are now bouncy! This will help our asteroids keep momentum and will also make our spaceship bounce back!
-
-![myT2DProject](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/Screenshot.png "This is what your game should look like!")
-
-# Chapter 12. Controls
-
-We will now add basic controls to our program, officially making it a game!
-
-There are two types of controls available to you in T2D
-
-* Mouse and Touch Input
-* Keyboard Input
-
-Bear in mind that on iOS, only Touch input is supported. As such, if you plan to make your game cross-platform, make sure to think about how your controls will work on a touchscreen vs. a keyboard.
-
-## Mouse and Touch Input
-
-T2D MIT is meant to be multi-platform. As such, when it comes to input, the main callback functions that are used are tied to the TouchScreen concept and nomenclature.
-
-Touch and mouse input is also tied in directly to the GUI System. Whenever a user clicks a mouse button or touches the screen, the engine will call the input functions on the control that was hit.
-
-> We will **Not** be discussing Right Mouse Button (RMB) or MouseWheel input callbacks in this guide.
-
-The functions for Touchscreen input and Left Mouse Button (LMB) clicks are as follows :
-
-- *onTouchDown* (occurs when we touch tthe screen or click LMB)
-
-- *onTouchUp* (occurs when we remove our finger from the screen or release LMB)
-
-- *onTouchDragged* (is called continuously when you drag your finger across the screen or when you move the mouse while holding LMB down)
-
-all of the above functions take two parameters, 
-
-* %touchID, which returns the unique ID number of the event
-* %worldposition, which returns the scene's x / y position of our click or touch.
-
-> %touchID will be useful to track multi-touch input, as demonstrated in the Sandbox module's manipulation scripts.
-
-First, our SceneWindow object's Gui profile must be modified to accommodate input.
-
-In *myModule/gui/guiprofiles.cs*, change the GuiDefaultProfile declaration to the following
-```cpp
-if(!isObject(GuiDefaultProfile)) new GuiControlProfile (GuiDefaultProfile)
+/// One delete frees the panel and everything inside it.
+function Hud::onRemove(%this)
 {
-Modal = true;   
-};
-```
-> The way the GuiSystem is set up, it will only execute input callbacks if a GuiControl has properties **Active** and **Modal** set to **true**.
-
-### Input Listener Objects
-
-With our current setup, the SceneWindow object (mySceneWindow) will receive all input events.
-
-In previous versions of Torque2D, you would have added input logic in a function like this : 
-```cpp
-mySceneWindow::onTouchDown(%this, %touchId, %worldposition)
-```
-
-Adding functions to deal with input to the SceneWindow's script file can be cumbersome and would make for a bloated and confusing file.
-
-> Note that this functionality is still present in the engine and supported should you desire to use it.
-
-An input listener is an object which will receive all input origianlly received by the SceneWindow.
-This allows us to approach input handling in a clean and modular way.
-
-In order to keep our program clean, we will create a new file under *myModule/scripts/* called *controls.cs*.
-
-In *myModule/main.cs*, don't forget to tell the engine to load our new file by adding the following line after the other *exec's*
-
-```cpp
-exec("./scripts/controls.cs");
-```
-
-Add the following code to the end of the function *myModule::create*
-
-```cpp
-new ScriptObject(InputManager);
-mySceneWindow.addInputListener(InputManager);
-```
-
-This creates a new object type, a *ScriptObject*, named InputManager.
-The second line adds it as an inputListener on mySceneWindow.
-
-> ScriptObjects can be used for just about anything related to game logic. They are **NOT** derived from SceneObjects and thus do not exist in the Scene.
-
-Since these objects do not exist in the scene, it is very important to keep track of them by using Names or by placing them into Simsets for easy reference.
-
-In function *myModule::destroy*, add the following line to make sure the object gets destroyed when we exit the game.
-```cpp
-InputManager.delete();
-```
-
-The advantage of the input listener might not be obvious at first but will get clearer once your program grows more complex.
-
-> You can have several input listeners active at the same time but **each one will receive all input events from the scenewindow**.
-This means that if you had 2 input listener objects active simultaneously, both *InputManager1::onTouchDown* and *InputManager2::onTouchDown* would be called!
-While this **can** be a useful technique, this is definitely a more advanced topic and will not be covered in this guide.
-
-To disable an inputlistener, you simply call removeInputListener :
-
-```cpp
-mySceneWindow.removeInputListener(InputManager);
-```
-
-### Picking objects from your scene
-
-We will use onTouchDown's %worldposition to determine the coordinates of our click/touch using the function *myScene.pickpoint*.
-
-*myScene.pickpoint*'s result will be a list containing all the objects which we have hit. In our program, this would include the background, spaceship and asteroids.
-
-If one of the objects in this list belongs to SceneGroup 20, we will delete it. As you may remember from our Collision code, only Asteroids belong to SceneGroup 20.
-
-As you remember, our *InputManager* object will be the one who receives all the input events instead of our SceneWindow.
-
-In *myModule/scripts/controls.cs*, add the callback function
-
-```cpp
-function InputManager::onTouchDown(%this, %touchId, %worldposition)
-{    
-
-//We assign the list of objects that were hit to variable %picked
-%picked = myScene.pickPoint(%worldposition);
-
-//%picked.count is the number of items listed in the %picked variable
-
-for(%i=0; %i<%picked.count; %i++)
-   {
-   
-    //When iterating through the list, getWord will return item number %i in variable %picked
-   
-      %myobj = getWord(%picked,%i);
-      
-    //If this item belongs to SceneGroup 20, we delete it
-      if(%myobj.getSceneGroup() == 20)
-      {
-      %myobj.safedelete();
-      }
-    
-   }   
+    if (isObject(%this.panel))
+        %this.panel.delete();
 }
-```
 
-If you run the game now, clicking an asteroid will delete it! 
-
-### Advanced uses of the pickpoint function
-
-The myScene.pickpoint() function will return all objects in the *Scene* that were hit by our click/touch. You can optionally specify which SceneGroups and SceneLayers to use when performing the pick.
-
-```cpp
-myScene.pickpoint(%worldposition, %SceneGroupMask, %SceneLayerMask);
-```
-
-By default, the pickpoint function will return results based on a SceneObject's OOBB. You can tell pickpoint to return results based on AABB or CollisionShapes instead.
-
-> **OOBB** means Object-Oriented Bounding Box -> a box surrounding the object which rotates as the object rotates
-
-> **AABB** means Axis-Aligned Bounding Box -> a box surrounding the object which will not rotate with the object
-> * See the PickingToy example in the Sandbox for an interactive example of different picking modes
-
-Since an object's OOBB will rotate at the same time as the object, it will make for a better candidate for picking when a user tries to click the object.
-
-Now that you understand the basic logic of the mouse and touch input system, we suggest looking into the Sandbox module of your T2D repository for more advanced examples.
-
-## Keyboard Input
-
-There are two basic concepts to understand about input, binding and Actionmaps.
-
-**Binding**
-
-A binding is the action of assigning a key or button to a specific command.
-
-For example, "press A to jump" would bind key 'A' to the jump command.
-
-There are three functions to bind a key or button to an action :
-
-ActionMap.bindCmd, ActionMap.bind and ActionMap.bindObj
-
-In our game, we will require an action to be triggered when we press the key and another action when we release the key. As such, we will be using *ActionMap.bindCmd*.
-
-The function works like this
-```cpp
-ActionMap.bindCmd(device, command, makefunction, breakfunction);
-```
-
-- *device* means the keyboard or the mouse
-- *command* is the key or button we want to bind our function to
-- *makefunction* is the function to be called when we initially press the key or button
-- *breakfunction* is the function to be called when we release the key or button
- 
-**Action Maps**
-
-An action map can be seen as a collection of key bindings.
-This system allows users to easily remap buttons if they are not comfortable with the default keyboard layout initially chosen by the programmers.
-
-At the base of all input is a *GlobalActionMap* where we define the bindings which will be used throughout the program. The *GlobalActionMap*'s bindings cannot be overriden by other ActionMaps.
-
-For example, a standard *GlobalActionMap* would allow users to press ~ to bring up the console, press F5 to take a screenshot, etc. These keys would then be unavailable to use by other ActionMaps.
-
-In order to use our own ActionMap, we need to **push** the ActionMap on top of the *GlobalActionMap*. Any ActionMap that was last pushed will be the one that dictates what keybindings to observe.
-
-We will place this function in InputManager's namespace for clarity.
-
-In *myModule/scripts/controls.cs* we will create a function as follows :
-
-```cpp
-function InputManager::Init_controls(%this)
+function Hud::setCoins(%this, %taken, %total)
 {
-//Create our new ActionMap
-new ActionMap(shipcontrols);
-
-// Press "a" to execute "PlayerShip::turnleft();"
-// Release "a" to execute "PlayerShip::stopturn();"
-
-shipcontrols.bindCmd(keyboard, "a", "PlayerShip.turnleft();", "PlayerShip.stopturn();");
-shipcontrols.bindCmd(keyboard, "d", "PlayerShip.turnright();", "PlayerShip.stopturn();");
-shipcontrols.bindCmd(keyboard, "w", "PlayerShip.accelerate();", "PlayerShip.stopthrust();");
-
-//Push our ActionMap on top of the stack
-shipcontrols.push();
+    %this.label.setText("COINS" SPC %taken SPC "/" SPC %total);
+    %this.bar.setProgress(%taken / %total);
 }
 ```
 
-In *myModule/main.cs* add the following code at the end of function *myModule::create* to initialize our controls when the game starts :
-```cpp
-InputManager.Init_controls();
-```
-Once the game is over, we want to disable the ActionMap. We will do so by editing the function *myModule::destroy* located in *myModules/main.cs*, by adding the following line **before** *destroyscenewindow()*
+The level makes one, after the scene window exists:
 
 ```cpp
-shipcontrols.pop();
+    %this.hud = new ScriptObject() { class = "Hud"; };
+    %this.hud.setCoins(0, %this.coinsTotal);
 ```
 
-### Adding player-controlled ship movement
-
-Let's prepare our ship for deep-space maneuvering.
-
-In *myModule/scripts/spaceship.cs*, at the end of the *createSpaceShip* function, add the following :
+And the method the coin has been calling since step 10 now has something to tell:
 
 ```cpp
-//setFixedAngle prevents the spaceship's rotation from being influenced by Collisions and physics forces
-//The spaceship will still bounce when it collides with other objects.
-%spaceship.setFixedAngle(true);
-
-//create a new variable and set it to false.
-%spaceship.isThrusting = false;
-```
-
-We will set the variable *isThrusting* to true when the user holds down **w** (accelerate) and set it to false when the **w** key is released
-
-Let's start with the most complicated function, PlayerShip::accelerate.
-
-> It is important to remember that **%this** refers to the spaceship. In this function, we could exchange **PlayerShip** and **%this** and obtain the same results.
-
-> Do not worry if you don't understand the math and physics of this code snippet 100%. Read through the comments and follow the logical outline of the function. It will get clearer when you try the game for yourself.
-
-> The *schedule* function at the end of the accelerate function will call Playership::accelerate continously, until we release the 'w' key.
-
-Scroll to the bottom of your spaceship.cs file and add the following function :
-
-```cpp
-function PlayerShip::accelerate(%this)  
-{  
-    //Get the angle of our spaceship. When the ship is pointing upwards, its Angle is 90.  
-    %adjustedAngle = %this.Angle + 90;  
-  
-    //When used as a math operand, % refers to modulo (or modulus) operator  
-    //This function can be read as %adjusted angle = %adjustedAngle % 360;  
-    %adjustedAngle %= 360;  
-  
-    //If we are thrusting, shorten our vector  
-    if(%this.isThrusting)  
-    {    
-        //Calculate a direction from an Angle and Magnitude  
-        %ThrustVector= Vector2Direction(%adjustedAngle,35);  
-    }  
-    else  
-    {  
-        %ThrustVector = Vector2Direction(%adjustedAngle,95);  
-  
-        //We temporarily remove the Damping of Linear Velocity to allow full power!  
-        %this.setLinearDamping(0.0);  
-  
-        //We temporarily increase the Damping of Angular velocity so that the ship turns slower when at full thrust  
-        %this.setAngularDamping(2.0);  
-    }  
-  
-    //Adding our position to the ThrustVector determines the strength of our thrust  
-    %MywordX = %this.Position.x + %ThrustVector.x;  
-    %MywordY = %this.Position.y + %ThrustVector.y;    
-  
-    //applyLinearImpulse pushes on our spaceship, using %ThrustVector as the impulse vector.  
-    //The second parameter is the point in the ship's collision shape used to apply the thrust  
-    %this.applyLinearImpulse(%ThrustVector, "0 0");  
-  
-    //We are now thrusting, we will set this to false when we release the 'w' key  
-    %this.isThrusting = true;  
-     
-    //We create a schedule to repeat this thrust every 100 milliseconds  
-    %this.thrustschedule = %this.schedule(100,accelerate);     
-}
-```
-
-### Schedules
-----------------
-
-Schedules are used throughout T2D projects to execute code at regular intervals or after a specified delay.
-
-There are two ways to call a schedule.
-
-One way is used to call generic functions (i.e. createAsteroids)
-```cpp
-schedule(time, objID, function_name, args);
-```
-
-- time : time in milliseconds (1000 ms in one second) before the function is called
-- objID : an optional ID to add to the schedule to keep track of it. Usually 0.
-- function_name : The name of the function to call, without arguments
-- the arguments to use in the function call
-
-If we wanted to create 3 asteroids in 1.5 seconds from now, we would use :
-```cpp
-schedule(1500,0,createAsteroids,3);
-```
-
-Another way to use schedule is to call functions that are linked to an object name or class, like *PlayerShip::accelerate* in our current game.
-
-We call these schedules a bit differently :
-```cpp
-%this.thrustschedule = PlayerShip.schedule(100, accelerate, %arguments);
-```
-
-This function will call PlayerShip::accelerate in 100 milliseconds.
-
-To cancel a scheduled function, we would use the *cancel* function. This is where the schedule ID is important.
-In the above example %this.thrustschedule (equivalent to PlayerShip.thrustschedule) is a new variable we create that will hold the ID of the schedule.
-
-To cancel our schedule, we would use :
-```cpp
-cancel(%this.thrustschedule);
-```
-----------------
-
-Now that we know everything about schedules, adding the functions to turn left and write is going to be incredibly straightforward!
-
-Just like before, we will call *turnleft* or *turnright* repeatedly as long as we hold down the corresponding key.
-
-> If the angular velocity of an object is positive (>0), the object will spin to the right.
-> If the angular velocity of an object is negative (<0), the object will spin to the left.
-> An angular velocity of 0 means the object is not spinning.
-
-After the *PlayerShip::accelerate* function, type in these new functions :
-
-```cpp
-function PlayerShip::turnleft(%this)
+function CoinCaptureGame::coinCollected(%this)
 {
-//adds the value of 20 to our current Angular Velocity
-%this.setAngularVelocity(%this.getAngularVelocity()+ 20);
-%this.turnschedule = %this.schedule(100,turnleft);
+    %this.coinsTaken++;
+    %this.level.hud.setCoins(%this.coinsTaken, %this.level.coinsTotal);
 }
+```
 
-function PlayerShip::turnright(%this)
+Add the `exec` line. Run it. The counter moves as you play.
+
+### What that taught, briefly
+
+**GUI can sit on top of a scene window** because both are controls and the scene window is nothing
+special. Add it to `GameRoot` after the window and it is drawn over it.
+
+**`useInput = false` is the line that matters, and leaving it out is the trap.** A full-screen
+panel over your game swallows every click meant for the game — and *every child of it* is skipped
+along with it, which is the good news: you set it once, on the panel, and the whole HUD becomes
+mouse-transparent. Your game has no mouse yet, so leave it out and you will not notice; add
+mouse aiming later and your aim will die for reasons that look nothing like a HUD.
+
+**Sizing flags, in one sentence.** `HorizSizing = "right"` means *hold still relative to the left
+edge and let the right side land where it lands.* They are named from the wrong end, and the only
+way to remember them is to be told once that they are.
+
+**One panel, one delete.** The HUD manager makes one control and puts everything inside it, so
+`onRemove` is a single line. That is a manager owning a subtree, and step 14 is about to lean on
+it.
+
+**A HUD is pushed to, not polled.** Nothing checks the coin count every frame. The one place that
+changes it says so, once, and then everything is quiet again. It is the difference between a HUD
+that costs nothing and a HUD that costs you a frame.
+
+**Hands off to:** the [GUI Guide](GUI-Guide#putting-your-guis-on-the-screen) — it is long, so go to
+the section you want: [HorizSizing and VertSizing](GUI-Guide#horizsizing-and-vertsizing),
+[UseInput](GUI-Guide#useinput), [Command](GUI-Guide#command-and-altcommand).
+
+> **In PlanetX.** `scripts/hud.cs` (204 lines) is mostly this, plus a hull bar, a heat bar with an
+> overheat warning, and a mirrored copy of the whole thing for player two.
+
+---
+
+## Step 14 — Start the level over without leaking
+
+Make winning mean something. The HUD already knows when the last coin is gone, so that is your
+trigger: tear the level down and build a fresh one.
+
+In `game.cs`:
+
+```cpp
+function CoinCaptureGame::coinCollected(%this)
 {
-//substracts the value of 20 from our current Angular velocity
-%this.setAngularVelocity(%this.getAngularVelocity()- 20);
+    %this.coinsTaken++;
+    %this.level.hud.setCoins(%this.coinsTaken, %this.level.coinsTotal);
 
-%this.turnschedule = %this.schedule(100,turnright);
+    if (%this.coinsTaken >= %this.level.coinsTotal)
+        %this.schedule(1000, "nextLevel");
 }
-```
 
-Finally, we add the two final functions that are called when we release the keys.
-
-Note that we use *%this.turnschedule* in our turning functions and *%this.thrustschedule* in our accelerate function. This allows us to keep accelerating as we turn and vice-versa. 
-
-Releasing 'a' will not stop us from accelerating and releasing 'w' will not stop us from turning at the same time.
-
-Add the following after the previous functions
-
-```cpp
-function PlayerShip::stopturn(%this)
+function CoinCaptureGame::nextLevel(%this)
 {
-//cancels all scheduled turning
-   cancel(%this.turnschedule);
-//Stop us from spinning
-   %this.setAngularVelocity(0);
-}
-
-function PlayerShip::stopthrust(%this)
-{ 
-//We add Damping to the Linear Velocity, which slows down the ship when the key is released
-%this.setLinearDamping(0.8);
-//We set Angular Damping to 0 so that we can turn as fast as possible
-%this.setAngularDamping(0.0);
-
-cancel(%this.thrustschedule);
-
-//we set isThrusting to false to indicate that we are no longer thrusting.
-//Next time we hit 'w', our accelerate function will use a bigger acceleration boost to get us going faster!
-%this.isThrusting = false;
+    %this.coinsTaken = 0;
+    %this.level.delete();
+    %this.level = new ScriptObject() { class = "Level"; };
 }
 ```
-Voilà! We can now control the spaceship using the keyboard and click asteroids to delete them!
 
-# Chapter 13. Packaging/deploying
+Note the `schedule`, and it is not for drama. `coinCollected` is called from inside the coin's
+`onCollision`, which the physics engine is in the middle of running. Tearing the world down from
+in there is the same mistake `safeDelete` saves you from. `schedule(1000, "nextLevel")` says *in a
+second, when all this is over* — and it gives the player a beat to see the last coin go.
 
-### Scenario A - Deploying Modules
+Run it and clear a level.
 
-If you have made your own Sandbox toy and want to share it with your friends or other Torque2d users, you only need to distribute the toy module.
+### It will not work, and here is what you will see
 
-To distribute modules, zip your desired module's directory and make it available using an online storage system like dropbox.
+The next level comes up, and something is wrong. Your keys do nothing, or they do things twice.
+There may be two of you. Open the console and type this after each level:
 
-Users will simply need to download the file and extract it into their 'modules' folder. It's that simple.
-
-If your module has dependencies other than the standard Sandbox modules, make sure to include the referenced modules as well!
-If the module cannot find the other modules it depends upon, it will simply refuse to load.
-
-### Scenario B - Use git!
-
-Since you have forked your own version of the T2D engine, you should update your repository with your own code and modifications.
-
-If you feel like your modifications should make it into the official engine repo, you may submit a pull request on the [Torque 2d MIT's github page](https://github.com/TorqueGameEngines/Torque2D)
-Keep in mind that the T2D MIT steering committee has to review and test all pull requests before integrating them into the engine.
-
-This doesn't stop you from notifying users via the [GarageGames forums](http://www.garagegames.com/community/forums/84) about your fork!
-
-Users that are interested in your modifications will thus be able to merge your version into their local copies without destroying their work!
-It is also a great way to get feedback on your work before finishing it.
-
-### Scenario C - Deploying complete games
-
-When you are ready to make your game available to the public, you must make sure to remove all unnecessary material from the distributed package.
-
-If you want to keep your script files from being modified by the end-user, you will need to compile and encrypt your .cs files into the .dso format.
-
-> .dso files are compiled versions of your standard .cs script files which are encrypted and cannot be edited. If the engine cannot find a specified .cs file, it will look for the .cs.dso equivalent and load that instead.
-
-First, in your compiler's code, add the following line to the file *torqueConfig.h*
 ```cpp
-#define TORQUE_ALLOW_DSO_GENERATION
+echo(GameScene.getCount());
 ```
-Recompile your solution.
 
-You will also need to tell the engine to stop ignoring the DSO files in your root *main.cs* script file
+**The number climbs.** Every level adds another twelve coins and six blocks and a hero to a world
+that never threw the last lot away.
+
+The cause is that `Level::onAdd` built five things and `Level::onRemove` does not exist, so
+deleting the level deleted the level object and nothing else. The scene, the screen, the keys and
+the HUD are all still there — with a fresh set laid on top of them.
+
+### The fix
+
+Give `Level` an `onRemove` that frees what `onAdd` made:
+
 ```cpp
-$Scripts::ignoreDSOs = false;
+/// Free what onAdd created. One delete of the level takes the whole world with it.
+function Level::onRemove(%this)
+{
+    if (isObject(%this.input))
+        %this.input.delete();
+    if (isObject(%this.hud))
+        %this.hud.delete();
+
+    if (isObject(GameRoot))
+        GameRoot.delete();
+    if (isObject(GameScene))
+        GameScene.delete();
+}
 ```
-**What you must keep**
 
-- your .exe or .app file, hopefully named something else than Torque2D.exe/.app
-- your modules folders
-- the .dll files in your root directory if you are on a Windows OS.
+Now clear three levels in a row and check the number again. It should hold steady. That is the
+whole lesson, and you can measure it.
 
-**What you should remove**
+### The engine facts underneath
 
-- The Debug version of your executable (by default, Torque2D_DEBUG.exe/.app)
-- the engine folder (the source code has been compiled in the .exe/.app already)
-- any .cs files EXCEPT your root main.cs file.
-- all .bat files in your root directory.
-- all torsion-related files also located in your root directory.
-- The schema file (if you have generated it), by default "Torque2d.xsd"
+Three things are true regardless of how you like to write code.
 
-If you plan to port your project to another supported platform, you will have to compile the engine on that platform specifically.
+**`onRemove` fires on every object as it goes.** That is what makes one delete cascade: deleting
+the level runs `Level::onRemove`, which deletes the HUD, which runs `Hud::onRemove`, which deletes
+the panel, which takes its label and its bar with it. You wrote four lines and a whole tree came
+down.
 
-The beauty of it is that this is the only step required; you can use the same scripts and directory structure regardless of the platform you are on.
+**Adding something to a container hands over its lifetime.** Once you have said
+`GameScene.add(%coin)`, the scene frees that coin when the scene goes. You do not delete it
+yourself, and you do not keep a list of what you added. Deleting `GameScene` above disposes of
+every coin, every block and the hero, and not one of them is mentioned in that function.
 
-# Chapter 14. Conclusion
+**Deleting an object cancels the timers posted on it.** The coin's `pulse` reschedules itself
+forever, and when the coin is deleted the engine drops the pending event with it. So `Coin::onRemove`
+cancelling `pulseEvent` is belt and braces rather than the thing standing between you and a crash.
 
-The first part of your your journey is over : you should now be familiar with every system that Torque 2d MIT has to offer.
+That last one has an important edge, and it is where timers really do bite: **a timer posted on an
+object that is *not* being deleted will still fire.** `%this.schedule(1000, "nextLevel")` above sits
+on `CoinCaptureGame`, which never dies. If something else tore the level down in that second, it
+would fire into a world that no longer exists. PlanetX guards exactly this case, and its comment
+says why:
 
-Bear in mind that this is only the tip of the iceberg as the possibilities are as limitless as your imagination...divided by your desire to Google stuff :)
+```cpp
+	// A death-hold timer may still be pending (player died, then quit before the
+	// dialog) - drop it so it can't fire suspend() into a torn-down level.
+	if (isEventPending(%this.gameOverEvent))
+		cancel(%this.gameOverEvent);
+```
 
-The first step should be to modify this example project to your tastes.
+### And the habit
 
-How would you like the spaceship to maneuver? Maybe you'd like different behavior for the onTouchDown function? What about enemies? 
+**Free it where you made it.** If a class made something in `onAdd`, delete it in `onRemove`. Then
+there is no separate cleanup list to keep in step with the setup, and no line to forget when you
+add a sixth thing to the level six weeks from now. Where a delete reaches across an ownership
+boundary — the HUD's panel lives inside `GameRoot`, which somebody else might have freed first —
+guard it with `isObject()`.
 
-With the knowledge you have gained in this guide and the varied toys offered in the Sandbox, you have in your hands the perfect playground to try out your ideas and to learn the ins and outs of Torque 2D and game development.
+Why it is worth the trouble, once, and then we will stop: **a game restarts its level hundreds of
+times, and a small leak becomes a stutter.** You have the measurement in front of you. You do not
+need to be sold it twice.
 
-### What's next?
+> **In PlanetX.** `PlanetXLevel::onRemove` and `PlanetXGame::teardownLevel` are this, done for
+> real. Run `echo(PlanetXScene.getCount())` in PlanetX after each level and watch it stay put —
+> that is why the demo can play thirty levels in a row without slowing down.
 
-After this, we strongly suggest reading through the excellent [Behavior Tutorial](Behavior-Tutorial).
-The Behavior Tutorial will show you how to use Behaviors in your game and is the perfect follow-up to the Getting Started guide.
+---
 
-Should you desire to gain more knowledge of a specific aspect of the engine, make sure to visit the Wiki : https://github.com/TorqueGameEngines/Torque2D/wiki
+# Where to go next
 
-If something isn't 100% clear, do not be afraid to ask your questions on GarageGames' forums : http://www.garagegames.com/community/forums/84
+You have a game. Here is where the rest of it is.
 
-Now it's time to turn that cool idea you have and make it a reality.
+### Read PlanetX, in this order
 
-Make us proud!
+Shortest complete class first, state machine last. Open them from
+`PlanetX/PlanetXGame/scripts/`.
+
+| File | Lines | What it shows you |
+|---|---|---|
+| `crystal.cs` | 51 | A complete class, start to finish. You already understand every line. |
+| `rock.cs` | 19 | The solid-prop version of the same thing, sized by whatever made it. |
+| `bug.cs` | 19 | A subclass that sets six numbers and inherits everything else — your shotgun. |
+| `enemy.cs` | 198 | The base class those numbers belong to: chasing, damage, death. |
+| `player.cs` | 457 | Two sprites acting as one object, held-key movement, aiming, and a weapon it does not know the type of. |
+| `level.cs` | 652 | Everything step 6 and step 10 did, generated from a seed. |
+| `game.cs` | 459 | The state machine: title, playing, won, lost, and back. |
+
+### What the rest of PlanetX would teach you
+
+Not covered here. Each is one file, and each is a pointer rather than a lesson.
+
+* `upgrades.cs` — a catalog of things that modify a run, applied to the player each level.
+* `settings.cs` — saving player preferences to disk and loading them back.
+* `input.cs` — rebindable keys, plus `optionsScreen.cs` and `keyCapture.cs`, the screens for them.
+* `camera.cs` — a camera that keeps two players in frame.
+* `tileMap.cs` — a whole terrain built from noise.
+* `bullet.cs` — reusing a fixed pool of objects instead of making new ones.
+
+### Five toys worth opening
+
+The **Toy Box** card in the Project Selector. Thirty-odd modules, one idea each.
+
+* **SpriteToy** — what a sprite can be told to do, in isolation.
+* **CollisionToy** — collision callbacks, on their own, with nothing else in the way.
+* **ScrollerToy** — a background that scrolls forever.
+* **AudioToy** — music and sound effects.
+* **DeathBallToy** — a small complete game, closer to yours than to PlanetX.
+
+### The wiki
+
+**The tools**
+
+* [Project Manager Guide](Project-Manager-Guide) — projects, modules, dependencies, declared
+  assets.
+* [Asset Manager Editor Guide](Asset-Manager-Editor-Guide) — making and editing every kind of
+  asset.
+* [Gui Editor Guide](Gui-Editor-Guide) — building screens.
+* [Console Guide](Console-Guide) — `dump()`, `trace()`, the log file.
+
+**The language**
+
+* [TorqueScript Syntax](TorqueScript-Syntax) — the rulebook.
+* [Math Guide](Math-Guide#introduction) — read the first section before you do any trigonometry.
+  Angles are in degrees, and vectors are strings.
+* [Callback Guide](Callback-Guide#game-objects) — the hooks the engine calls on your objects.
+
+**The world**
+
+* [Scene Guide](Scene-Guide) · [SceneObject Guide](SceneObject-Guide#exposed-fields) ·
+  [Sprite Guide](Sprite-Guide#exposed-fields) · [SpriteBase Guide](SpriteBase-Guide#exposed-fields)
+* [Physics Guide](Physics-guide#bodies) — bodies, shapes, and what a collision really is.
+* [TextSprite Guide](TextSprite-Guide#exposed-fields) — text drawn in the world rather than on the
+  GUI.
+
+**Screens, assets and files**
+
+* [GUI Guide](GUI-Guide#putting-your-guis-on-the-screen) — the control reference.
+* [ImageAsset](ImageAsset-Guide#exposed-fields) · [AnimationAsset](AnimationAsset-Guide#exposed-fields) ·
+  [ParticlePlayer](ParticlePlayer-Guide#exposed-fields) · [AudioAsset](AudioAsset-Guide#exposed-fields) ·
+  [FontAsset](FontAsset-Guide)
+* [Taml Guide](Taml-Guide#starting-out) — the file format behind `module.taml`, every asset, and
+  every saved screen.
+
+**One more pattern, for when your game gets bigger**
+
+* [Object-to-Object Events](Object-to-Object-Events#basic-example) — letting objects announce
+  things instead of calling each other directly. Useful the first time three unrelated parts of
+  your game all want to know that the player scored.
