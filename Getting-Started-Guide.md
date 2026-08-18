@@ -97,7 +97,7 @@ on macOS. Run the program.
 A grid of cards appears. This is the **Project Selector**, and it is what Torque2D shows
 instead of starting a game: the engine does not contain a game, it runs one.
 
-> **[SCREENSHOT: the Project Selector showing the PlanetX, Toy Box and New Project cards — 1280px wide]**
+![The Project Selector, with a card for every project folder beside the program](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/project-selector.png)
 
 There are three cards. **PlanetX** is a complete little game, and it is the one you want.
 **Toy Box** is a shelf of thirty-odd small demonstrations, one engine feature each — worth a
@@ -110,7 +110,7 @@ ones it finds.
 
 Click **PlanetX**, then **START 1 PLAYER**.
 
-> **[SCREENSHOT: PlanetX in play — the spaceman, the terrain and an alien swarm — 1280px wide]**
+![PlanetX in play: the spaceman, the terrain, and a nest of aliens closing in](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/planetx-in-play.png)
 
 Your rocket came down on the wrong side of the planet, and somewhere out there is the crystal
 you landed for.
@@ -217,7 +217,7 @@ and the Gui Editor. It always opens on the Console. Press **Ctrl + ~** again to 
 and again to bring it back. That is the door to every tool in the engine, and you will be using
 it for the rest of the guide.
 
-> **[SCREENSHOT: the Console tab over a running level, showing PlanetX's boot messages — 1280px wide]**
+![The Console tab over a running level, showing PlanetX writing to the log](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/console-over-level.png)
 
 ### What it has already been telling you
 
@@ -531,7 +531,7 @@ that file is waiting.
 Press **Ctrl + ~**, then **Torque2D → Close Project**. You are back at the Project Selector.
 Click the **New Project** card.
 
-> **[SCREENSHOT: the New Project dialog with the CoinCapture fields filled in — 1280px wide]**
+![The New Project dialog with the CoinCapture fields filled in](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/new-project-dialog.png)
 
 Six boxes. Fill them in like this:
 
@@ -1448,7 +1448,7 @@ Then **File → New Asset → Animation Asset…**:
 - **Target Module** — works itself out from the folder, exactly as it did for the image, and you
   cannot type in it.
 
-> **[SCREENSHOT: the animation editor — palette, stage and timeline — 1280px wide]**
+![The animation editor: the palette of frames, the stage, and the timeline](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/animation-editor.png)
 
 The preview splits into three: a **stage** in the middle that plays, a **palette** on the right
 holding every frame the image has, and a **timeline** along the bottom. Drag frames from the
@@ -1517,7 +1517,7 @@ Asset** to start from, because particles are made of pictures. A small bright bl
 > and is gone tomorrow, with no error. This is the same trap as step 7 and it is the one that
 > catches people twice.
 
-> **[SCREENSHOT: the particle editor with its emitter graphs — 1280px wide]**
+![The particle editor, showing an emitter’s alpha curve as draggable points](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/particle-editor.png)
 
 Most of a particle emitter is not numbers but **curves**: size over a particle's life, color over
 its life, how many come out over time. You drag points around and the effect replays as you go.
