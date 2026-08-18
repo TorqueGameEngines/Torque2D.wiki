@@ -1,6 +1,4 @@
-![Torque Logo](http://static.garagegames.com/static/pg/logokits/Torque-Logo_H.png)
-
-After you have cloned Torque 2D and experimented with the sandbox, we recommend that you familiarize yourself with the directory structure of the Torque 2D SDK.
+Once you have Torque2D running, it is worth getting to know how the repository is laid out.
 
 The stock Torque 2D repository includes dozens of folders and thousands of files. It is easy to be overwhelmed at first, but if you spend a little time to browse through the directory hierarchy while reading along with the directory tours below, you'll find that everything is organized in a straightforward and intuitive manner. Following the tours, we have also included a brief description of the file types you will encounter while using Torque 2D.
 
@@ -8,11 +6,11 @@ The stock Torque 2D repository includes dozens of folders and thousands of files
 
 | Folder | Description |
 |:------|:-------------|
-| *(repository root)* | The top of the Torque2D SDK. The built engine executable (`Torque2D.exe` / `Torque2D_DEBUG.exe`, or the platform equivalent) is written here and **must be run from here** so it can load `main.cs` and the script/asset trees. The CMake generator scripts (`generate-vs2022.bat`, `generate-xcode.command`, `build-linux.sh`, …) also live here. See **[Building from Source](Building)**. |
+| *(repository root)* | The top of the Torque2D SDK. The built engine executable (`Torque2D.exe` / `Torque2D_DEBUG.exe`, or the platform equivalent) is written here and **must be run from here** so it can load `main.cs` and the script/asset trees. The CMake generator scripts (`generate-vs2022.bat`, `generate-xcode.command`, `build-linux.sh`, …) also live here. See **[Building from Source](Building)**. Two documents worth knowing about sit here too: `CONTRIBUTING.md` (how to submit a change) and `TORQUE_SCRIPT.md` (how script is organized in this project). |
 | `engine/` | The C++ engine: its source code, third-party libraries, and build inputs. |
 | `engine/source/` | All of the engine source, organized by system — e.g. `2d/` (Sprites, Scene, assets), `graphics/`, `audio/`, `gui/`, `console/`, and the `platform*/` back-ends. Classes related to Sprites, for example, live under `2d/`. |
 | `engine/lib/` | The third-party libraries the engine uses (lpng, ljpeg, libogg/libvorbis, zlib, freetype, …), built as static libraries by CMake. |
-| `engine/compilers/` | Platform build shells kept alongside CMake: `android-studio` (a Gradle project that drives CMake via the NDK), `Xcode_iOS` and `emscripten` (reference recipes), and `cmake-modules`. The old Visual Studio / Xcode / Makefile projects have been **removed** — CMake replaces them. |
+| `engine/compilers/` | One item only: `android-studio`, a Gradle project whose native build step drives the root CMake through the NDK. Every other build project that used to live here — the Visual Studio solutions, the Xcode projects, the Makefiles, the Emscripten recipe — has been **removed**, replaced by CMake. |
 | `engine/bin/` | Code-generation tools used during the build (Bison, Flex, NASM, etc.). You rarely need to touch these. |
 | `cmake/` | The CMake build definition: the explicit engine source lists (`EngineSources.cmake`, `PlatformSources.cmake`) and the per-platform build notes. |
 | `editor/` | The in-engine tools (Project Manager, Asset Manager, GUI Editor), written in TorqueScript. |
@@ -20,7 +18,9 @@ The stock Torque 2D repository includes dozens of folders and thousands of files
 | `toybox/` | The stock example "toy" modules that showcase the engine's features. |
 | `tutorials/` | The module(s) used by the wiki tutorials. |
 | `tools/` | Miscellaneous utilities and plugins not built into the engine (e.g. a TexturePacker exporter, Doxygen config, CMake helpers). |
-| *(sample projects)* | `space/` and `test/` contain a `BlankGame` starting point; `images/` holds repository images. |
+| `PlanetX/` | The demo game — a twin-stick shooter, and the reference for how a 4.0 project is put together. Made of the modules `PlanetXGame`, `AppCore`, `Audio` and `ScreenFade`, plus its own `themes/`. |
+| `tests/` | The two test suites: C++ unit tests and TorqueScript integration tests. `tests/README.md` explains how to write one. |
+| `images/` | Images used by the repository itself, not by the engine. |
 
 > Based on a fresh clone; subject to change as the repository is updated. (Generated `build/` directories appear once you configure a CMake build.)
 
@@ -57,7 +57,7 @@ The stock Torque 2D repository includes dozens of folders and thousands of files
 
 * .taml - A generic TAML file containing persisted object(s). Can be edited using any XML or text editor.
 
-* .torsion - Contains project configuration information which is understood by, and can be loaded into, Torsion which can be used to edit Torque .cs and .gui files. These are Windows only files.
+* .torsion - A project file for Torsion, a Windows TorqueScript IDE that is no longer sold or maintained. `sandbox.torsion` is left in the repository for anyone who still has a copy; nothing in the engine reads it, and it can be ignored.
 
 * .uft - These files contain pre-cached font information.
 

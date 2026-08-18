@@ -1,45 +1,77 @@
-![Torque Logo](http://static.garagegames.com/static/pg/logokits/Torque-Logo_H.png)
+Thank you for wanting to contribute to Torque2D!
 
-Thank you for wanting to contribute to Torque 2D!  Please see the following for more information:
+Torque2D is MIT licensed and maintained by the Torque Game Engines team together with the
+community. There is no agreement to sign and no gate to get through — a fork, a branch and
+a pull request is the whole of it.
 
-* [Launch Blog](http://garagegames.com/community/blogs/view/22166)
-* [Steering Committee Charter](Steering-Committee-Charter)
-* [Steering Committee Blog](http://garagegames.com/community/blogs/view/22164)
+The one thing asked of you is that the contribution is **legally yours to give**: it cannot
+contain code that is not compatible with Torque2D's MIT license. Don't paste in code from a
+GPL or proprietary project, or anything you don't have the right to relicense.
 
-Open Source Software Agreement
-------------------------------
-Before contributing to the Torque 2D code base we require that you sign the *Open Source Software Agreement* on the GarageGames site.  This agreement is designed to protect the integrity of the Torque 2D project as well as GarageGames LLC.  This is a common practice with large scale open source projects such as those under the Apache Software Foundation ([individual](http://www.apache.org/licenses/icla.txt) and [corporate](http://www.apache.org/licenses/cla-corporate.txt)) and [Oracle](http://www.oracle.com/technetwork/community/oca-486395.html).
+> **The step-by-step process lives in the repository**, in
+> [CONTRIBUTING.md](https://github.com/TorqueGameEngines/Torque2D/blob/master/CONTRIBUTING.md).
+> It is kept next to the code so it stays true as the code changes. This page is the
+> friendlier introduction and points at everything else worth reading.
 
-To sign the *Open Source Software Agreement* please follow these steps:  
+## Ways to contribute
 
-1. Log into your account at [GarageGames.com](http://www.garagegames.com).  
-2. Go to your [account settings](http://www.garagegames.com/account/settings) page.  
-3. Review the Open Source Sotware Agreement on that page and fill in the required fields.  
-4. While optional, it would be great if you also filled in your GitHub account name so we have a quick reference to who has already signed the agreement.  
-5. Click on one of the three radio button choices at the bottom of the section.  
-6. Click on the `Save` button at the bottom of the settings screen.  
+You do not have to write C++ to be useful.
 
-It is important to note that once you have accepted the agreement it is not possible to make any changes to the information you have entered.  Unfortunately, this also means your GitHub account name at this time, although it will be moved to a separate section in the future.  For now, double check that you have entered it correctly before clicking on the `Save` button.
+* **Report a bug.** A clear report with steps that reproduce it is worth a great deal. Say
+  which version or commit, which platform, and what you expected instead.
+* **Fix a bug.** Small, self-contained fixes are the easiest contributions to accept.
+* **Improve the documentation.** These wiki pages are a separate repository — see
+  [below](#improving-this-wiki).
+* **Add a feature.** Worth opening an issue first to talk it through, so nobody writes the
+  same thing twice or builds something that will not be merged.
+* **Write a toy.** The `toybox/` modules are how most people learn the engine by example.
 
-Branches
---------
-There are two branches: *master* and *development*.  The *master* branch contains the current stable version of Torque 2D.  The *development* branch is where all work is done prior to it being moved to the *master* branch as determined by the Steering Committee.
+## The short version
 
-### Using the development branch
-To start using the *development* branch you will need to create your own fork of the repository:
+1. Fork the repository on GitHub and clone your fork.
+2. Branch from **`development`** — that is where all work goes. `master` is the stable
+   release branch, and a pull request opened against it will be asked to move.
+3. Make your change, and **build and test it** before submitting. The
+   [Building from Source](Building) guide covers the build; the tests are `tests\run-unit.ps1`
+   and `tests\run.ps1`.
+4. Keep the pull request to **one change**. A fix and an unrelated refactor in the same
+   request are slower to review and harder to undo.
+5. Open the pull request against `development` and say what it does, why, and how you
+   tested it.
 
-1. Create your own fork of the Torque 2D repository by using the **Fork** button on GitHub.
-2. Clone your Torque 2D fork to your computer.
-3. Check out the *development* branch from the Git command line: `git checkout development`
-4. Add an upstream remote: `git remote add upstream https://github.com/TorqueGameEngines/Torque2D.git`
+Continuous integration will build your change on Windows, Linux, macOS, iOS and Android.
+It does not run the tests, so run those yourself.
 
-To pull changes from the TorqueGameEngines/Torque2D *development* branch into your developer fork: `git pull upstream development`
+## Where to read more
 
-### Creating a new branch for a pull request
-To create a pull request you'll need to create a branch that is an exact copy of the TorqueGameEngines/development branch.  Then cherry pick your commits into this new branch before making the pull request.  Here's the steps you'll need (using TorqueGameEnginesas the upstream).
+* **[CONTRIBUTING.md in the repository](https://github.com/TorqueGameEngines/Torque2D/blob/master/CONTRIBUTING.md)**
+  — the canonical process, including what CI checks and where new source files must be
+  registered.
+* **[Pull Requests and Coding Standards](Pull-Requests-Coding-Standards)** — the C++ house
+  style, with examples.
+* **`TORQUE_SCRIPT.md`** in the repository root — how script is organized in this project.
+  Recommendations rather than rules, but the shipped modules follow them.
+* **[CODE_OF_CONDUCT.md](https://github.com/TorqueGameEngines/Torque2D/blob/master/CODE_OF_CONDUCT.md)**
+  — the Torque Game Engines community code of conduct, which applies here and on the
+  forums and Discord.
+* **[Cloning the repo and working with Git](Cloning-the-repo-and-working-with-Git)** — if
+  the fork-and-branch part above is unfamiliar.
 
-1. Create a new branch that is a duplicate of GG development branch `git checkout -b YOUR_NEW_BRANCH TorqueGameEngines/development`
-1. Cherry pick the commit that you want to create the pull request for `git cherry-pick SHA_OR_NAME_OF_COMMIT`. You can do this multiple times for multiple commits.
-1. Push the new branch to your remote fork `git push origin YOUR_NEW_BRANCH:YOUR_NEW_BRANCH`
-1. Switch back to your development branch `git checkout development`
-1. Create the pull request using the GitHub website. It should use YOUR_NEW_BRANCH as the source (head fork on the right) and the TorqueGameEngines/development branch as the destination (base fork on the left).
+## Improving this wiki
+
+The wiki is its own Git repository, separate from the engine:
+
+```
+git clone https://github.com/TorqueGameEngines/Torque2D.wiki.git
+```
+
+Every `.md` file at its root is a published page, and the page title is the filename with
+hyphens read as spaces. There is no sidebar file — `Home.md` is the hand-maintained index,
+so a new page is invisible until it is linked from there.
+
+Small corrections can also be made through the **Edit** button on any wiki page.
+
+## Getting help
+
+* [Torque Game Engines Forums](https://torque3d.org/forums/forum/26-general/)
+* [Torque Discord](https://discord.com/invite/qdAZxT4)

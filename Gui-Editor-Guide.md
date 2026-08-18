@@ -4,7 +4,7 @@ The GUI Editor lets you build a screen by dragging controls onto a canvas instea
 
 That file is an ordinary GUI file. There's nothing special or locked about it — you can open it in a text editor afterwards, or build half a screen here and finish it in script. It works the other way round too: a screen somebody wrote by hand opens in the editor just fine.
 
-_This guide covers version 4.0 Early Access 3 and onward._
+_This guide covers version 4.0 Early Access 4. The editor arrived in Early Access 3, but several things described here - undo and redo, cut/copy/paste, Duplicate, the control palette and the Explorer's eye and padlock columns - are Early Access 4 additions._
 
 If you'd rather write your screens by hand, or you want to know exactly what each control and each field does, that's the [GUI Guide](GUI-Guide). This page is about the editor.
 

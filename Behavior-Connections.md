@@ -7,7 +7,7 @@ The following guide(s) are recommended before you begin this tutorial:
 **What you need**
 * A local checkout of Torque 2D
 * A text editor. Generally, any text editor will work fine as long as it does not introduce whitespace symbols. Avoid any advanced word processor, such as Microsoft Word. Recommended editors include, but are not limited to:
-  * **Windows**: Torsion, Notepad++, Visual Studio
+  * **Windows**: Visual Studio Code, Notepad++, Visual Studio
   * **OS X**: Xcode, TextWrangler, TextEdit (in "no formatting" mode)
 
 # Table of Contents

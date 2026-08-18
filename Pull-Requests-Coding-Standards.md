@@ -44,8 +44,7 @@ After the pull request has been placed, the steering committee will try merging 
 
 ### Pull request requirements
 
-Before submitting pull requests, you will have to fill out the 'Open Source Software Agreement' in your GarageGames account.
-You may find the option in the 'My Settings' section of garagegames.com.
+There is no agreement to sign. By submitting a pull request you agree that your contribution is licensed under the project's MIT license.
 
 It is important that pull requests focus on **one feature at a time**.
 For example, if your pull request adds basic shader support, it shouldn't also add in helper functions for trigonometry.

@@ -1,37 +1,22 @@
-## Official Torque 2D YouTube Channel
-*by GarageGames*
+# Video tutorials have been removed
 
-Subscribe to the official YouTube channel for Torque 2D by visiting [this link](http://www.youtube.com/user/Torque2D). GarageGames will upload videos to this channel regularly, but they are open to adding outside videos to their own playlists.
+The video tutorials that used to be listed here were made for **Torque2D 1.x and 3.x**, by
+GarageGames and community members, between roughly 2013 and 2015.
 
-## Getting Started Series
-*by Michael Perry*
+They have been removed rather than left in place. Almost everything they demonstrate has
+since changed: they build games by hand-editing XML in a `modules/` folder that no longer
+exists, they tour the Sandbox as the way in, and they predate the Asset Manager, the Project
+Manager and the GUI Editor — which is to say they predate the parts of Torque2D 4.0 you
+would actually use. Following them today produces confusion rather than a game.
 
-A very basic introduction to acquiring, compiling, using, and modifying Torque 2D. Specifically, this focuses on creating a new toy for the sandbox project.
+## What to use instead
 
-[Part 1: Intro, Cloning, Compiling](http://www.youtube.com/watch?v=fZKRkVTC0WI)
+* **[Getting Started Guide](Getting-Started-Guide)** — the written walkthrough, kept current.
+* **[Building from Source](Building)** — if you want to compile the engine yourself.
+* **[GUI Guide](GUI-Guide)** and **[Gui Editor Guide](Gui-Editor-Guide)** — the 4.0 GUI, in
+  script and in the editor.
+* **[Home](Home)** — the full index of engine and API guides.
 
-[Part 2: Sandbox Tour](http://www.youtube.com/watch?v=1FBiUcqvBPs)
-
-[Part 3: Creating a Module](http://www.youtube.com/watch?v=58rDrXHxVXQ)
-
-[Part 4: Module Script](http://www.youtube.com/watch?v=zuKQqTvg6DE)
-
-[Part 5: Basic Functions](http://www.youtube.com/watch?v=2p__CG_IefQ)
-
-[Part 6: Creating a Sprite](http://www.youtube.com/watch?v=gzsT7yUlyLM)
-
-[Part 7: Conclusion](http://www.youtube.com/watch?v=GuhL98G-KiY)
-
-## Asset Tutorial Series
-*by Michael Perry*
-
-A seven part series, which covers creating assets, editing their properties, adding them to a project, and showing them in a simple demo. All of our stock asset types are explained (Image, Animation, Audio, and Particle).
-
-[Full Playlist](http://www.youtube.com/playlist?list=PL2qcFH6DaIoeVS8PH8ouXcOKULMRvVzoW)
-
-## Deathball Scene Loading
-*by Michael Perry*
-
-This video shows how to modify the DeathBallToy to load a saved scene, rather than creating one dynamically through TorqueScript.
-
-[DeathBallToy Level Loading](http://www.youtube.com/watch?v=STDyuUa7UB4)
+If you make a video tutorial for 4.0, say so on the
+[forums](https://torque3d.org/forums/forum/26-general/) or
+[Discord](https://discord.com/invite/qdAZxT4) — we would like to link it.

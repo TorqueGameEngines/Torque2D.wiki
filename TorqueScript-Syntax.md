@@ -1,5 +1,3 @@
-![Torque Logo](http://static.garagegames.com/static/pg/logokits/Torque-Logo_H.png)
-
 # The Basics
 
 ## Main Rules

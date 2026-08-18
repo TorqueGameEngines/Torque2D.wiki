@@ -7,15 +7,13 @@
 * [Binaries](https://github.com/TorqueGameEngines/Torque2D/releases) for Windows and Mac OSX
 
 ### Tutorials
-We are between versions 3.5 and 4.0 and some of these tutorials may have become outdated.
+Torque2D 4.0 "Rocket Edition" is in **Early Access 4**. The engine guides below are current; some of the older tutorials predate 4.0 and are marked where that matters.
 
 * Getting Started with T2D
  * [Cloning the repository & working with Git](wiki/Cloning-the-repo-and-working-with-Git)
  * [Building from Source](wiki/Building)
  * [Getting Started Guide](wiki/Getting-Started-Guide)
-* GUI - The Gui System in particlar has changed significantly with 4.0. Please see the [Gui Guide](wiki/Gui-Guide) for an updated explanation of how to use the Gui. We will leave these tutorial here for  now incase you find them helpful.
- * [Intro to the GUI: Part 1](wiki/Intro-to-the-GUI:-Part-1)
- * [Intro to the GUI: Part 2](wiki/Intro-to-the-GUI:-Part-2)
+* GUI - see the [GUI Guide](wiki/GUI-Guide) for building screens in script, and the [Gui Editor Guide](wiki/Gui-Editor-Guide) for building them by dragging.
 * Basic Game Scripting
  * [Scripting Tutorial](wiki/Scripting-Tutorial)
  * [Behavior Tutorial](wiki/Behavior-Tutorial)
@@ -25,7 +23,6 @@ We are between versions 3.5 and 4.0 and some of these tutorials may have become 
 * Platform Development - building for every platform (Windows, macOS, Linux, Android, iOS, Web) is now covered in one place:
  * [Building from Source](wiki/Building)
  * [Web Deployment Guide](wiki/Web-Deployment-Guide)
-* [Video Tutorials](http://www.youtube.com/playlist?list=PL2qcFH6DaIoeVS8PH8ouXcOKULMRvVzoW)
 
 ### Community
 
@@ -34,8 +31,9 @@ We are between versions 3.5 and 4.0 and some of these tutorials may have become 
 
 ### TorqueScript
 
-* [TorqueScript Overview](wiki/TorqueScript-Overview)
+* [TorqueScript Overview](wiki/Torquescript-overview)
 * [TorqueScript Syntax](https://github.com/TorqueGameEngines/Torque2D/wiki/TorqueScript-Syntax)
+* [Callbacks](wiki/Callback-Guide) — every script hook the engine will call
 
 ### Torque 2D Engine References
 
@@ -47,38 +45,42 @@ We are between versions 3.5 and 4.0 and some of these tutorials may have become 
     * [Audio Asset](wiki/AudioAsset-Guide)
     * [Image Asset](wiki/ImageAsset-Guide)
     * [Particle Asset](wiki/ParticleAsset-Guide)
+    * [Font Asset](wiki/FontAsset-Guide)
     * [Skeleton Asset](wiki/SkeletonAsset-Guide) (Spine — masterspine branch)
+* [Audio](wiki/Audio-Guide)
 * [Batch Rendering](wiki/Batch-Rendering-Guide)
 * Behaviors
     * [Behavior Connections](wiki/Behavior-Connections)
+    * [Object to Object Events](wiki/Object-to-Object-Events)
 * [Blending Modes](wiki/Blending-Guide)
+* [Easing](wiki/Easing-Guide)
 * [GUI](wiki/GUI-Guide) — building screens in script, and every control explained
     * [Gui Editor](wiki/Gui-Editor-Guide) — building screens by dragging, plus themes and the Profile Editor
 * [Input](wiki/Input-Guide)
 * [Math](wiki/Math-Guide)
-* [Physics](wiki/Physics-Guide)
+* [Noise Generation](wiki/Noise-Generation-Guide)
+* [Physics](wiki/Physics-guide)
     * [Joints](wiki/Joints-Guide)
-* [Project Directory Structure](wiki/Directory-Structure)
+* [Project Directory Structure](wiki/Directory-structure)
 * Render Objects
     * [SpriteBase](wiki/SpriteBase-Guide)
 * [Module Manager](wiki/Module-Manager-Guide)
 * [Scene](wiki/Scene-Guide)
 * Scene Objects
     * [CompositeSprite](wiki/CompositeSprite-Guide)
-    * [ImageFont](wiki/ImageFont-Guide)
     * [LightObject](wiki/Light-Object-Guide)
     * [ParticlePlayer](wiki/ParticlePlayer-Guide)
+    * [Path](wiki/Path-Guide)
     * [SceneObject](wiki/SceneObject-Guide)
     * [Scroller](wiki/Scroller-Guide)
     * [ShapeVector](wiki/ShapeVector-Guide)
     * [SkeletonObject](wiki/SkeletonObject-Guide) (Spine — masterspine branch)
     * [Sprite](wiki/Sprite-Guide)
+    * [TextSprite](wiki/TextSprite-Guide)
     * [Trigger](wiki/Trigger-Guide)
 * [TAML](wiki/Taml-Guide)
-* [Torque2D Reference](http://garagegames.github.com/Torque2D/Torque2DDocs/html/index.html) (Doxygen)
 
 ### More
 * [Contributing](wiki/Contributing)
 * [Pull Requests and Coding Standards](wiki/Pull-Requests-Coding-Standards)
-* [Steering Committee Charter](wiki/Steering-Committee-Charter)
 * [Torque2D Homepage](https://torque3d.org/torque2d/)

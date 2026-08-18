@@ -5,13 +5,13 @@ The following guide(s) are recommended before you begin this tutorial:
 * [Getting Started Tutorial](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-Started-Guide)
 
 The following guide(s) are useful to have available while completing this tutorial:
-* [TorqueScript Overview](https://github.com/TorqueGameEngines/Torque2D/wiki/TorqueScript-Overview)
+* [TorqueScript Overview](https://github.com/TorqueGameEngines/Torque2D/wiki/Torquescript-overview)
 * [TorqueScript Syntax](https://github.com/TorqueGameEngines/Torque2D/wiki/TorqueScript-Syntax)
 
 **What you need**
 * A local checkout of of Torque 2D
 * A text editor. Generally, any text editor will work fine as long as it does not introduce whitespace symbols. Avoid any advanced word processor, such as Microsoft Word. Recommended editors include, but are not limited to:
-  * **Windows**: Torsion, Notepad++, Visual Studio
+  * **Windows**: Visual Studio Code, Notepad++, Visual Studio
   * **OS X**: Xcode, TextWrangler, TextEdit (in "no formatting" mode)
 
 # Table of Contents
@@ -50,7 +50,7 @@ Scripts are written and stored in .cs files, which are compiled and executed by 
 
 Creating a new TorqueScript file on Windows, without a tool, is as simple as creating an new text document:
 
-***Step 1: Pick the directory you wish to create the file. In this tutorial, I chose Torque2D/modules/SpriteToy/1/.***
+***Step 1: Pick the directory you wish to create the file. In this tutorial, I chose Torque2D/toybox/SpriteToy/1/.***
 
 ![Step 1](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/Win_1_ChooseModule.jpg)
 
@@ -62,22 +62,6 @@ Creating a new TorqueScript file on Windows, without a tool, is as simple as cre
 
 ![Step 3](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/Win_3_ChangeExtension.jpg)
 
-
-### - Windows: Torsion -
-
-If you are using Torsion, you can use its interface to create a script file. This can be done in three simple steps:
-
-***Step 1: In the project tab on the left, choose the folder where you want the new script. Here, I chose Torque2D/modules/SpriteToy/1/***
-
-![Step 1](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/Tor_1_ChooseModule.jpg)
-
-***Step 2: Right click on the folder. When context menu pops up, select New Script***
-
-![Step 2](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/Tor_2_NewScript.jpg)
-
-***Step 3: Name your script. In this tutorial, I chose newScript.cs***
-
-![Step 3](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/Tor_3_Result.jpg)
 
 ### - OS X -
 
@@ -95,7 +79,7 @@ One of the fastest ways to create a new script on OS X is to just use the Finder
 
 ![Step 3](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/OSX_3_myScript.png)
 
-*** Step 4: Choose the new location where you will be copying your script. In this tutorial, I used Torque2D/modules/SpriteToy/1/.***
+*** Step 4: Choose the new location where you will be copying your script. In this tutorial, I used Torque2D/toybox/SpriteToy/1/.***
 
 ![Step 4](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Script_Tutorial_Images/OSX_4_chooseModule.png)
 
@@ -105,11 +89,11 @@ One of the fastest ways to create a new script on OS X is to just use the Finder
 
 # Chapter 3. Executing a script
 
-For the rest of this tutorial, I will be using Torsion on Windows. What you choose to edit with is up to you. There is a list of suggestions at the top of this document. 
+What you choose to edit with is up to you - there is a list of suggestions at the top of this document.
 
 Now that we have a script, the first step you should always take is executing the file. Sometimes you will see this mentioned as "exec'ing". 
 
-Without executing, Torque will not use any code that will be written in the new script. All you need to know is the function call and path to the script. The example in this tutorial has created myScript.cs in the modules/SpriteToy/1 directory. The following code is called at the very top of the SpriteToy::create function:
+Without executing, Torque will not use any code that will be written in the new script. All you need to know is the function call and path to the script. The example in this tutorial has created myScript.cs in the toybox/SpriteToy/1 directory. The following code is called at the very top of the SpriteToy::create function:
 
 ```cpp
 function SpriteToy::create( %this )
@@ -457,4 +441,4 @@ Now, when you call `helloWorld` the first time, you will get a message letting y
 
 # Chapter 10. Conclusion
 
-As with all code, you should always try to plan out what you are trying to achieve ahead of time. Try to figure out what object methods you will need, when its appropriate to use a global function, whether or not you need packages, and so on. This tutorial was a very brief peek at TorqueScript, but hopefully it was enough to get you started on writing your own functions. Remember to refer back to the [TorqueScript Overview](https://github.com/TorqueGameEngines/Torque2D/wiki/TorqueScript-Overview) and [TorqueScript Syntax](https://github.com/TorqueGameEngines/Torque2D/wiki/TorqueScript-Syntax) guides when you need in depth coverage of the language.
+As with all code, you should always try to plan out what you are trying to achieve ahead of time. Try to figure out what object methods you will need, when its appropriate to use a global function, whether or not you need packages, and so on. This tutorial was a very brief peek at TorqueScript, but hopefully it was enough to get you started on writing your own functions. Remember to refer back to the [TorqueScript Overview](https://github.com/TorqueGameEngines/Torque2D/wiki/Torquescript-overview) and [TorqueScript Syntax](https://github.com/TorqueGameEngines/Torque2D/wiki/TorqueScript-Syntax) guides when you need in depth coverage of the language.
