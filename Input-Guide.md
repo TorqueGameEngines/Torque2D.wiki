@@ -85,16 +85,16 @@ The sandbox and toys that are included in the Torque 2D repository use the input
 
 You can find examples of input event callbacks within the following script files:
 
-* Sandbox: [manipulation.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/Sandbox/1/scripts/manipulation.cs)
-* CompositeSpriteToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/CompositeSpriteToy/1/main.cs)
-* CompoundObjectsToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/CompoundObjectsToy/1/main.cs)
-* DeathBallToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/DeathBallToy/1/main.cs)
-* MoveToToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/MoveToToy/1/main.cs)
-* PickingToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/PickingToy/1/main.cs)
-* PointForceControllerToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/PointForceControllerToy/1/main.cs)
-* RotateToToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/RotateToToy/1/main.cs)
-* ScrollerToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/ScrollerToy/1/main.cs)
-* TruckToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/TruckToy/1/main.cs)
+* Sandbox: [manipulation.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/toybox/Sandbox/1/scripts/manipulation.cs)
+* CompositeSpriteToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/toybox/CompositeSpriteToy/1/main.cs)
+* CompoundObjectsToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/toybox/CompoundObjectsToy/1/main.cs)
+* DeathBallToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/toybox/DeathBallToy/1/main.cs)
+* MoveToToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/toybox/MoveToToy/1/main.cs)
+* PickingToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/toybox/PickingToy/1/main.cs)
+* PointForceControllerToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/toybox/PointForceControllerToy/1/main.cs)
+* RotateToToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/toybox/RotateToToy/1/main.cs)
+* ScrollerToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/toybox/ScrollerToy/1/main.cs)
+* TruckToy: [main.cs](https://github.com/TorqueGameEngines/Torque2D/blob/master/toybox/TruckToy/1/main.cs)
 
 ### Per-Object Callbacks
 

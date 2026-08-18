@@ -12,7 +12,7 @@ Using a spritesheet to create an animation is a fairly simple process. Several e
 
 Having a look at our wizard spritesheet, we can see that there are quite a few cells to define. 
 
-![Wizard](https://raw.github.com/TorqueGameEngines/Torque2D/master/modules/ToyAssets/1/assets/images/TD_Wizard_Comp.png)
+![Wizard](https://raw.github.com/TorqueGameEngines/Torque2D/master/toybox/ToyAssets/1/assets/images/TD_Wizard_Comp.png)
 
 Luckily, we can use implicit cell definitions since all cells are the same size and lined up in a grid. The asset TAML file (in XML format) looks like this:
 

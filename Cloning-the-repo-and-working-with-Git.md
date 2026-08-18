@@ -61,7 +61,7 @@ Note that your forked copy will not automatically update itself as the T2DMIT pr
 
 To stay up to date with the latest T2DMIT repository changes, be sure to **Watch** and **Star** the repository from its github.com page. All updates will then appear in your personal news feed when you visit github.com
 
-![github's Watch and Star] (http://www.s01l.com/gitbuttons.png "Watch and Star a repo")
+![github's Watch and Star](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/gitbuttons.png "Watch and Star a repo")
 
 Congratulations! You are now ready to set up your local environment
 
@@ -89,7 +89,7 @@ You should now see the files contained in your repository and the time since eac
 
 Near the top of the screen, you will see the following
 
-![github's repo URL] (http://www.s01l.com/gitURL.png "Github")
+![github's repo URL](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/gitURL.png "Github")
 
 Copy this address to your clipboard and return to gitbash.
 

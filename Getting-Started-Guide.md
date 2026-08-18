@@ -21,7 +21,7 @@ You can find the wiki here : https://github.com/TorqueGameEngines/Torque2D/wiki
 
 - If you are working on Mac or wish to deploy your game to the iOS platform, you will need to obtain Xcode version 4.5.3 or higher, which you can obtain from https://developer.apple.com/technologies/tools/.
 
-- While TorqueScript can be edited with any Text Editor (Notepad++ comes to mind), we strongly suggest checking out Torsion http://www.garagegames.com/products/torsion. If you are serious about developing with T2D or T3D, Torsion is the way to go! Give it a go, the trial version will last you 30 days.
+- TorqueScript is plain text, so any editor works. Visual Studio Code with a TorqueScript extension is the usual choice; see the [TorqueScript Overview](Torquescript-overview) for the options.
 
 
 ### **The Schema File**
@@ -154,7 +154,7 @@ The only module we need to create a T2D program is called **AppCore**; note that
 
 If you did everything correctly, your directory structure should match the following image 		
 
-![directory structure] (https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/folderview.png "Your directory structure should look like this")
+![directory structure](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/folderview.png "Your directory structure should look like this")
 
 Copy the following files from your T2D repository root directory to */MyT2DProject/*, depending on your OS
 > **All Platforms**
@@ -229,7 +229,7 @@ Every action from now on will occur in your MyT2DProject folder.
 
 Your directory structure should now look like this
 
-![directory structure] (https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/folderview2.png "Your directory structure should look like this")
+![directory structure](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/folderview2.png "Your directory structure should look like this")
 
 - Open up the module.taml file and type in the following.
 
@@ -283,7 +283,7 @@ Assets allow you, among other things, to package your game content in modules an
 
 Download the following image to your */scripts/assets/* folder
 
-![Spaceship Image] (https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/ship4.png "Download this image to your /assets/ folder")
+![Spaceship Image](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/ship4.png "Download this image to your /assets/ folder")
 
 - create a new text file called ship4.asset.taml
 
@@ -640,11 +640,12 @@ The following classes are all derived from SceneObject; This means that they all
 
 - Sprite
 - CompositeSprite
-- ImageFont
+- TextSprite
 - ParticlePlayer
 - Scroller
 - ShapeVector
 - Trigger
+- LightObject
 
 Remember that Positioning, sizing and collision handling will be the same for every object derived from SceneObject.
 
@@ -876,7 +877,7 @@ createAsteroids(20);
 
 # Chapter 11. Handling Collisions
 
-[Physics Guide](Physics-Guide)
+[Physics Guide](Physics-guide)
 
 As long as objects have a Collision Shape and a valid 'Body' (created by calling SceneObject.setBodyType), all SceneObjects will collide with each other.
 
@@ -1032,7 +1033,7 @@ In */scripts/background.cs*, add in the following line
 
 The invisible walls are now bouncy! This will help our asteroids keep momentum and will also make our spaceship bounce back!
 
-![myT2DProject] (https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/Screenshot.png "This is what your game should look like!")
+![myT2DProject](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/Screenshot.png "This is what your game should look like!")
 
 # Chapter 12. Controls
 
