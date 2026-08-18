@@ -87,16 +87,113 @@ This method allows you to retrieve the asset-Id of an asset object instance.  Mo
 
 There are circumstances however when you do have an asset object instance and this method allows you to retrieve its asset-Id.
 
+# Changing and saving an asset
+
+Changing an asset changes it **in memory only**. The file on disk is not touched until
+you save it.
+
+It works exactly like a text editor. Typing changes the document on your screen; the file
+on disk doesn't change until you hit Save. Assets are the same:
+
+```cpp
+// Get the asset.
+%asset = AssetDatabase.acquireAsset( "MyModule:playerShip" );
+
+// Change it.  This changes it on screen and in memory.  The file is untouched.
+%asset.AssetDescription = "The ship the player flies";
+
+// NOW write it to the file.
+%asset.saveAsset();
+```
+
+**If you quit without saving, your change is gone.** So whenever you change an asset from
+script and you want that change to stick, call `saveAsset()`.
+
+The engine does give you one guarantee: an asset with unsaved changes will not be quietly
+unloaded to save memory. It hangs on to the asset until you either save it or
+deliberately throw the changes away. That's true in any project, whether or not you ever
+open an editor.
+
+> If you happen to be editing through the **Asset Manager editor** — the tab in the
+> engine's editor, which is a separate thing from the `AssetManager` described here — it
+> does the saving bookkeeping for you and asks before anything is thrown away. It has no
+> special powers to do that; it calls the same methods you're reading about.
+
+> **This changed in Torque2D 4.0.** Older versions wrote the file the instant you changed
+> any field. That sounds convenient, but it meant a typo was written to disk before you
+> noticed it, and there was no Undo. Now you decide when to save. If you're following an
+> older tutorial that never calls `saveAsset()`, that's why.
+
+## The methods
+
+### saveAsset()
+
+Writes the asset to its file. Returns true if it worked.
+
+### isAssetDirty()
+
+Returns true if you've changed the asset since it was last saved. "Dirty" is just the
+usual programming word for "has unsaved changes" — nothing is actually wrong with it.
+
+Handy for asking "should I put a `*` next to this name?", or for not bothering to save
+something nobody touched.
+
+### revertAsset()
+
+Throws away your unsaved changes and reloads the asset from its file — an "undo
+everything since my last save" button.
+
+The asset object itself is kept, so any sprite or object already using it keeps working
+and simply goes back to showing the saved version.
+
 ### refreshAsset()
 
-This is a method that should be used with care.  It is an advanced asset method used to tell the asset to take its current state in memory and update its asset definition on disk.  This call is just a convenience and actually gets process by the asset system itself.
+Says "I've changed this asset — everyone who's using it should take another look."
 
-In most cases, assets automatically update their asset definition on disk whenever any of their properties change.  This means that if you were to modify something such as an "[ImageAsset](https://github.com/TorqueGameEngines/Torque 2D/wiki/ImageAsset-Guide)" so that you changes the "ImageFile" it used then the asset would automatically refresh.
+Sprites showing the asset redraw with the new version, and any asset built on top of this
+one (an [AnimationAsset](AnimationAsset-Guide) built from an
+[ImageAsset](ImageAsset-Guide), say) is told to catch up too.
 
-The refresh would also notify all assets that refer to this asset such as would be the case if this asset was referenced by an [AnimationAsset](https://github.com/TorqueGameEngines/Torque2D/wiki/AnimationAsset-Guide).
+**It does not write the file.** It's the "tell everybody" half; `saveAsset()` is the
+"write it down" half. You usually want both, in that order.
 
-Also, anything currently using the asset would immediately be notified that the asset has changed which would cause objects in a Scene to render the new asset etc.
+Most of the time you don't need to call this at all, because the asset's own set methods
+already do it for you.
 
-Asset refreshing is a very powerful mechanism but during actual game-play, it is assumed that assets will generally be left unmodified and treated as immutable (although as this indicates, that isn't technically the case).
+# Snapshots (advanced)
 
-More details on asset refreshing and how it can be controlled can be found in the [Asset Manager Guide](https://github.com/TorqueGameEngines/Torque2D/wiki/Asset-Manager-Guide).
+A **snapshot** is a copy of everything the asset is holding right now, kept to one side so
+you can put it back later. This is how you build an Undo feature — take a snapshot before
+a change, and if the user doesn't like the result, put it back.
+
+This is what you want if you're writing an asset tool of your own. (The Asset Manager
+editor builds its Undo out of exactly these two methods.)
+
+```cpp
+// Remember what the asset looks like right now.
+%before = %asset.createStateSnapshot();
+
+// ... let the user change whatever they like ...
+
+// Didn't work out?  Put it back.
+%asset.restoreStateSnapshot( %before );
+
+// Snapshots are objects, and they're yours.  Delete it when you're finished.
+%before.delete();
+```
+
+Some fine print, for when you need it:
+
+* `createStateSnapshot()` returns the snapshot object, or `0` if it couldn't take one.
+  Taking a snapshot changes nothing about the asset — it isn't marked as changed and
+  nobody is notified.
+* **The snapshot belongs to you.** Delete it when you're done or it stays in memory.
+* `restoreStateSnapshot()` keeps the asset object itself, so anything already using the
+  asset keeps working.
+* Restoring does **not** decide whether the asset counts as changed — you do, with
+  `AssetDatabase.setAssetDirty()`. Undo is the one thing that knows whether the state it
+  just put back is the saved one.
+
+More on all of this, including saving every changed asset at once and finding out what's
+unsaved across a whole project, is in the
+[Asset Manager Guide](Asset-Manager-Guide#saving-your-changes).

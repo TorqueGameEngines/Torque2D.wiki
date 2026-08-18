@@ -335,7 +335,7 @@ You typically set them up like so:
 	DestroyFunction="destroy"/>
 ```
 
-The script file field allows you to specify a [TorqueScript](TorqueScript-Overview) file to compile when the module is loaded for the first time.  In the example above, it will execute the file "main.cs" that resides alongside the module definition TAML file itself.  This file can be named anything you like and does not have to be "main.cs".
+The script file field allows you to specify a [TorqueScript](Torquescript-overview) file to compile when the module is loaded for the first time.  In the example above, it will execute the file "main.cs" that resides alongside the module definition TAML file itself.  This file can be named anything you like and does not have to be "main.cs".
 
 Compiling a TorqueScript file is useful in that any functions defined by the compilation suddenly become available to be called by other code.  It is however useful to execute a "create" function when the module loads that enables you to perform an action when the module is loaded.  The same goes for executing a "destroy" function when the module is unloaded.  You define these with the "CreateFunction" and "DestroyFunction" fields.
 
@@ -406,6 +406,14 @@ ModuleDatabase.LoadExplicit( "Game", 3 );
 ModuleDatabase.UnloadExplicit( "Game", 3 );
 ```
 
+You can also ask whether a module is loaded before acting on it:
+```cpp
+if ( !ModuleDatabase.isModuleLoaded( "Game" ) )
+    ModuleDatabase.LoadExplicit( "Game", 3 );
+```
+
+* **isModuleLoaded(%moduleId)** - Whether that module is currently loaded.
+
 ### Module Searching
 
 It's important to not only be able to load and unload modules but be able to find them in the first place!  This is important when you are dynamically loading modules.  This might be because you're using certain modules as dynamic asset content or maybe code plug-ins.  No matter the use, being able to find modules is important.
@@ -448,11 +456,38 @@ Here's how you search for modules of a specific "Type":
 
 ### Module Copying and Synchronization
 
-	This is a complex topic and will be detailed later!
+**copyModule(%sourceModuleDefinition, %sourceVersion, %targetModuleId, %targetPath, %useVersionPathing)**
 
-The following methods will be detailed:
-* copyModules()
-* synchronizeDependencies()
+Copies a module to a new place under a new module Id. This is not a file copy — it also
+**renames every reference to the old module Id inside the copy**, which is what makes the
+result a working module rather than a broken duplicate. Give it the same module Id as the
+source to make an identical copy.
+
+`useVersionPathing` adds a `/targetModuleId/versionId` folder under the target path, which
+is how you keep several versions of one module side by side. Returns the new module
+definition file, or nothing if the copy failed.
+
+This is what the Project Manager uses when you import a module from the library into your
+project.
+
+**synchronizeDependencies(%moduleDefinition, %targetDependencyPath)**
+
+Copies the module's dependencies to a target path, so a module can be shipped with
+everything it needs.
+
+### Administering the database
+
+These exist for editors and tools. You are unlikely to need them in a game.
+
+* **unregisterModule(%moduleId, %versionId)** - Removes one module from the database. The module definition is forgotten; the files on disk are untouched.
+* **clearDatabase()** - Removes **everything** from the module database, unloading every loaded group and module first.
+
+> **`clearDatabase()` deletes every ModuleDefinition object**, and anything still holding a
+> pointer to one is left pointing at freed memory. Asset definitions do hold such a pointer,
+> so an asset that outlives the clear can no longer say which module it came from. If you
+> need to know a module after a clear, resolve it again by path rather than keeping the
+> object you had. Editors calling this on project switch should register their own fixtures
+> *after* it, never before.
 
 ### Module Merging and Updates
 

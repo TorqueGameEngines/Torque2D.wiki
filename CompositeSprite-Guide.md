@@ -219,6 +219,17 @@ Sets the sprite image frame.
 
 Gets the sprite image frame.
 
+### setSpriteNamedImageFrame (name)
+
+Sets the selected sprite's frame **by name** instead of by number. This only works if the
+sprite's image is in explicit-cell mode, where each cell was given a name - see the
+[ImageAsset Guide](ImageAsset-Guide). A name is easier to live with than an index, because
+re-cutting the image doesn't silently change which picture you get.
+
+### getSpriteNamedImageFrame ()
+
+Gets the selected sprite's named image frame.
+
 ### setSpriteAnimation (animationAssetId)
 
 Sets the sprite animation.
@@ -254,6 +265,13 @@ Sets the sprites local position.
 ### getSpriteLocalPosition ()
 
 Gets the sprites local position.
+
+### getSpriteLogicalPosition ()
+
+Gets the selected sprite's **logical** position - where it sits in the batch's own layout
+scheme rather than in world units. For a batch laid out on a grid this is its cell, which is
+what you gave when you added the sprite. Compare `getSpriteLocalPosition`, which answers in
+ordinary units.
 
 ### setSpriteAngle (float)
 
@@ -351,6 +369,27 @@ Sets the sprite color alpha (transparency).
 
 Gets the sprite color alpha (transparency).
 
+### setSpriteUseComplexColor (bool)
+
+Turns on **complex color** for the selected sprite: instead of one blend color over the
+whole thing, each of its four corners gets its own. That is how you get a gradient across a
+single sprite. Off by default, in which case the ordinary `setSpriteBlendColor` applies.
+
+### getSpriteUseComplexColor ()
+
+Whether the selected sprite is using complex color.
+
+### setSpriteComplexColor (topLeft, topRight, bottomRight, bottomLeft)
+
+Sets all four corner colors at once, in that order. Each is a color in the usual forms -
+`"255 0 0 255"` or a stock color name. Turn `setSpriteUseComplexColor` on first, or these
+are ignored.
+
+### getSpriteComplexColor (cornerID)
+
+Gets one corner's color. The corners are numbered in the same order they are set:
+**0 top-left, 1 top-right, 2 bottom-right, 3 bottom-left.**
+
 ### setSpriteAlphaTest (float alpha)
 
 Sets the sprite alpha test.
@@ -367,6 +406,19 @@ Sets the sprite data object. This object will be persisted alongside the Composi
 
 Gets the sprite data object.
 
+### setSpriteUserData (data)
+
+Attaches an arbitrary value to the selected sprite - a string of your own, meaning whatever
+you want it to mean. Useful for tagging one tile in a batch as special without keeping a
+separate lookup table alongside it.
+
+`setSpriteDataObject` above does a similar job for a whole object; this one is for a plain
+value.
+
+### getSpriteUserData ()
+
+Gets the value attached to the selected sprite.
+
 ### setSpriteName (string)
 
 Sets the sprite name.
@@ -374,6 +426,11 @@ Sets the sprite name.
 ### getSpriteName ()
 
 Gets the sprite name.
+
+### getSpriteId ()
+
+Gets the batch id of the currently selected sprite. This is the id `selectSpriteId` takes,
+so it is how you note down which sprite you are on and come back to it later.
 
 ### pickPoint (float X, float Y)
 

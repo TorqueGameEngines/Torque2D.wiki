@@ -1,5 +1,20 @@
 # Overview
 
+> **"Asset Manager" means two different things, and this page is the first one.**
+>
+> This page is about the **asset system built into the engine** — the `AssetManager`
+> object your scripts reach through the `AssetDatabase` global. It is part of the engine
+> itself and works in any project, from script, from your own tools, or in a shipped game
+> with no editor anywhere near it.
+>
+> There is *also* an editor tab called the **Asset Manager**, which is a tool built on top
+> of everything described here. It is one program that uses this system; it is not the
+> system. Nothing on this page requires it, and if you are writing your own asset tools
+> this page is what you are writing against.
+>
+> Throughout this guide, "the asset system" and "the asset manager" mean the engine
+> feature. Where the editor is meant, it is called **the Asset Manager editor**.
+
 The asset system is designed to take away many of the micro-management tasks associated with asset handling.  These tasks include:
 * Asset Discovery
 * Asset Identity
@@ -391,12 +406,25 @@ There are several methods exposed by the asset system that provide low-level acc
 * addDeclaredAsset() - Specifies a module to add a specific asset definition.  This is automatically done when a module is loaded however this allows explicit control to discover a specific asset.  This can be used by editors when they have generated a new asset definition on disk and wish for it to be discovered in an already active module.
 * addPrivateAsset() - Adds a private asset.  This topic will be discussed later in this document.
 * removeDeclaredAsset() - Removes a specific asset Id from the asset system database.  This does not delete the asset definition but simple removes the knowledge of the asset definition from the asset system.  This causes the asset to be immediately unloaded resulting in objects referencing the asset to no longer reference it.
-* renamedDeclaredAsset() - Rename a declared asset.  The in-memory asset name will be updated as well as the asset definition on disk.
-* renamedReferencedAsset() - Rename a referenced asset i.e. a reference to a declared asset.  All previously compiled referenced assets discovered (using "compileReferencedAssets()" will be renamed on disk.
+* renameDeclaredAsset() - Rename a declared asset.  The in-memory asset name will be updated as well as the asset definition on disk.
+* renameReferencedAsset() - Rename a referenced asset i.e. a reference to a declared asset.  All previously compiled referenced assets discovered (using "compileReferencedAssets()" will be renamed on disk.
 * deleteAsset() - Deletes a specific asset Id causing it to not only to be removed from the asset database but also for the asset definition to be removed from the disk.  This will also (optionally) remove loose asset files (raw files the asset definition refers to) as well as (optionally) deleting assets that depend on this asset.
 * purgeAssets() - Typically, when assets are no longer referenced, they are automatically unloaded but as has been shown, setting auto-unload to off can result in assets staying in memory so that if they are subsequently acquired, they no longer need to be loaded.  This however means that the assets can stay in memory for long periods of time.  This method will purge (unload) assets that are in this state i.e. assets that are loaded but have no references.  This can be useful during logical game transitions such as moving to another scene to loading another game.  It provides a useful method to purge unused assets at an explicit time.
-* refreshAsset() - Synchronizes the in-memory asset with the asset definition file on-disk.  Essentially, the in-memory asset is saved to the asset definition file, not the other way around.  It also causes a cascade of events to happen including updating any asset dependencies and loose files.  In essence, the asset definition and all in-memory asset database references are updated.
+* refreshAsset() - Announces that an asset has changed, so that everything using it updates.  This marks the asset as having unsaved changes; it does **not** write the file.  See [Saving your changes](#saving-your-changes).
 * refreshAllAssets() - Performs the same action as "refreshAsset()" however it does so on all currently registered assets.  This is an expensive operation and should be rarely used.
+
+These methods deal with saving.  They are covered properly in [Saving your changes](#saving-your-changes) further down:
+
+* saveAsset() - Writes one asset to its file.
+* saveAllDirtyAssets() - Writes every asset that has unsaved changes, and returns how many it wrote.
+* revertAsset() - Throws away one asset's unsaved changes and reloads it from its file.
+* isAssetDirty() - Whether a particular asset has unsaved changes.
+* getDirtyAssetCount() - How many assets have unsaved changes.
+* findAssetDirty() - An [asset query](#asset-queries) for every asset with (or without) unsaved changes.
+* setAssetDirty() - Sets the unsaved-changes flag by hand.  This is for undo systems only; everything else should use the methods above.
+* duplicateAsset() - Writes a copy of an asset to a new file and declares it.  The copy is taken from the asset as it stands in memory, so any unsaved changes are included in it.
+* preloadAsset() - Loads an asset and keeps it loaded even though nothing references it, by also turning its auto-unload off.  Use "purgeAssets()" to let it go again.
+* removeDeclaredAssets() - Removes every asset declared by the specified module definition, rather than one at a time.
 
 # External, Internal and Private Assets
 
@@ -610,7 +638,7 @@ There are two areas where you access the asset tags.  The first is directly on t
 Here are the methods available on the asset system:
 
 * saveAssetTags() - Save any currently loaded asset tags manifest.  This takes no arguments and simply persists to where it was loaded from.  This must happen when a tag changes otherwise changes will be lost.  If no asset tags manifest is currently loaded then this method does nothing.
-* restoreAssettags() - Replace any currently loaded asset tags manifest with its copy on disk i.e. reload it dropping any changes in memory.  This essential acts like an "undo" and works because any changes to asset tags are not automatically persisted back to the asset tags manifest on disk.  If no asset tags manifest is currently loaded then this method does nothing.
+* restoreAssetTags() - Replace any currently loaded asset tags manifest with its copy on disk i.e. reload it dropping any changes in memory.  This essential acts like an "undo" and works because any changes to asset tags are not automatically persisted back to the asset tags manifest on disk.  If no asset tags manifest is currently loaded then this method does nothing.
 * getAssetTags() - Gets any currently loaded asset tags manifest object instance.  This is the object that you perform actual asset tagging on.
 
 Here are the methods available on the asset tags manifest (retrieved using "getAssetTags() above):
@@ -629,35 +657,42 @@ Here are the methods available on the asset tags manifest (retrieved using "getA
 
 # Asset Snapshots
 
-Another feature that is designed primarily for asset editors is the ability to take a quick snapshot of an asset so that it can be restored later.  The snapshot consists entirely of all the fields exposed by an asset.  This feature therefore allows an undo/redo feature for asset editing to be created but there are other potential uses.
+A **snapshot** is a copy of everything an asset is holding right now, kept to one side so
+you can put it back later. It's how you build an Undo feature: take a snapshot before a
+change, and if the user doesn't like the result, put the snapshot back.
 
-The asset snapshot system works by getting and setting snapshot information to and from a type named "AssetSnapshot".  This type acts as a container for the snapshot information in very much the same way the "AssetQuery" type acts as a container for asset query information.
+This is what you want if you're writing an asset tool of your own. (The Asset Manager
+editor builds its Undo out of exactly these two methods.)
 
-The two methods exposed by the asset system to do this are:
+```cpp
+// Remember what the asset looks like right now.
+%before = %asset.createStateSnapshot();
 
-* getAssetSnapshot() - Gets a snapshot of the specified asset and places it into the specified asset snapshot object.
-* setAssetSnapshot() - Sets the snapshot from the specified asset snapshot and places it into the specified asset.
+// ... let the user change whatever they like ...
 
-A simple example of this being used is:
+// Didn't work out?  Put it back.
+%asset.restoreStateSnapshot( %before );
 
-```xml
-// Create the asset snapshot.
-%snapshot = new AssetSnapshot();
- 
-// Take a snapshot of our asset.
-AssetDatabase.getAssetSnapshot( %snapshot, %assetId  );
- 
-// Modify our asset somehow just as a test.
-...
-...
-...
- 
-// Restore the asset with the snapshot.
-AssetDatabase.setAssetSnapshot( %snapshot, %assetId );
- 
-// Delete the asset snapshot.
-%snapshot.delete();
+// Snapshots are objects, and they're yours.  Delete it when you're finished.
+%before.delete();
 ```
+
+The fine print, for when you need it:
+
+* `createStateSnapshot()` returns the snapshot object, or `0` if it couldn't take one.
+  Taking a snapshot changes nothing about the asset — it isn't marked as having unsaved
+  changes and nobody is notified.
+* **The snapshot is yours to delete.** It's a registered object; if you drop it on the
+  floor it stays in memory.
+* `restoreStateSnapshot()` keeps the asset object itself, so any sprite or object already
+  using the asset keeps working and simply shows the restored version.
+* Restoring does **not** decide whether the asset then counts as having unsaved changes —
+  that's your call, via `setAssetDirty()`. Undo is the one thing that knows whether the
+  state it just put back is the same as what's in the file.
+
+> **This changed in Torque2D 4.0.** Snapshots used to be taken with a separate
+> `AssetSnapshot` object, via `getAssetSnapshot()` and `setAssetSnapshot()` on the asset
+> manager. Both are gone; the two methods above, called on the asset itself, replace them.
 
 # In-Engine Usage
 
@@ -1048,43 +1083,164 @@ void FontAsset::initializeAsset( void )
 
 Another example is the "ImageAsset" type.  When this type is initialized it performs the image calculations for cells within the image, it is not done in its constructor.
 
-# Asset Refresh
+# Saving your changes
 
-Using the "FontAsset" as an example, imagine that it has been acquired as a declared asset from disk.  If the (say) FaceName was then changed on the acquired object then it should be clear that the in-memory representation of the asset is immediately out-of-sync with the on-disk asset definition file.  If the asset was saved as the asset definition file then both would be in sync again; this is essentially what refreshing an asset does however there's much more to it.
+Changing an asset changes it **in memory only**. Its file is not touched until you save.
 
-Having an asset definition file out of sync with an acquired in-memory asset isn't so much of a problem until you consider that those changes are volatile i.e. they would be lost if the application finished.  For an editor, this can be bad therefore to keep things in sync after such a change, simply performing the following action would keep things in sync:
+It works just like a text editor. Typing changes the document on your screen; the file on
+disk doesn't change until you hit Save. Assets are the same:
 
 ```cpp
-// Refresh the asset.
+// Get the asset.
+%asset = AssetDatabase.acquireAsset( "MyModule:playerShip" );
+
+// Change it.  This takes effect straight away on screen and in memory.
+// The file is untouched.
+%asset.AssetDescription = "The ship the player flies";
+
+// NOW write it to the file.
+AssetDatabase.saveAsset( %asset.getAssetId() );
+```
+
+Every asset also has the same methods on itself, if you'd rather write it that way —
+`%asset.saveAsset()` does exactly the same thing. Use whichever reads better.
+
+**If you quit without saving, the change is gone.** Whenever you change an asset from
+script and you want that change to stick, save it.
+
+The engine gives you one guarantee here: an asset with unsaved changes will **not** be
+quietly unloaded to free memory. Normally an asset is unloaded once nothing is using it
+any more — but doing that to an asset you had edited would destroy your changes with no
+warning, so the engine hangs on to it until you either save it or deliberately throw the
+changes away. That holds in any project, editor or not.
+
+> If you happen to be editing through the **Asset Manager editor** rather than from
+> script, it does all of the saving bookkeeping for you — it tracks what you have changed
+> and asks before anything is thrown away. It has no special privileges to do that: it
+> calls exactly the methods below, and so can any tool you write.
+
+> **This changed in Torque2D 4.0.** Older versions wrote the file the instant you changed
+> any field, and `refreshAsset()` was the method that did the writing. That sounds
+> convenient, but it meant a mistake was on disk before you noticed it, and there was no
+> Undo. Now you decide when to save. If you're following an older tutorial that never
+> saves anything, that's why.
+
+## Finding out what needs saving
+
+An asset with unsaved changes is called **dirty**. That's just the usual programming word
+for "has unsaved changes" — nothing is wrong with it.
+
+```cpp
+// Has this one been changed since it was last saved?
+if ( AssetDatabase.isAssetDirty( %assetId ) )
+    echo( "Don't forget to save " @ %assetId );
+
+// How many are there in the whole project?
+echo( AssetDatabase.getDirtyAssetCount() @ " assets have unsaved changes" );
+
+// Save every one of them.  Returns how many it wrote.
+%saved = AssetDatabase.saveAllDirtyAssets();
+```
+
+That's what lets an editor put a `*` next to a name, or ask "you have 3 unsaved assets —
+save them before quitting?".
+
+To get the actual list rather than a count, `findAssetDirty()` is an
+[asset query](#asset-queries) like any other:
+
+```cpp
+%query = new AssetQuery();
+AssetDatabase.findAssetDirty( %query, true );
+
+for ( %i = 0; %i < %query.getCount(); %i++ )
+    echo( "Unsaved: " @ %query.getAsset( %i ) );
+
+%query.delete();
+```
+
+## Throwing changes away
+
+`revertAsset()` discards an asset's unsaved changes and reloads it from its file — an
+"undo everything since my last save" button:
+
+```cpp
+AssetDatabase.revertAsset( %assetId );
+```
+
+The asset object itself is kept, so any sprite already using it keeps working and simply
+goes back to showing the saved version.
+
+For finer-grained undo — one step at a time rather than all the way back to the last save
+— see [Asset Snapshots](#asset-snapshots) above.
+
+## setAssetDirty()
+
+Sets the unsaved-changes flag by hand, without saving or changing anything:
+
+```cpp
+AssetDatabase.setAssetDirty( %assetId, false );
+```
+
+**You almost certainly don't want this.** It exists for undo systems, which are the only
+thing that can know whether the state they just restored happens to match what's in the
+file. Everything else should use `refreshAsset()`, `saveAsset()` or `revertAsset()`, which
+keep the flag right on their own.
+
+# Asset Refresh
+
+Refreshing an asset means **announcing that it changed**, so that everything using it
+takes another look. It does not write the file — that's `saveAsset()`, above.
+
+```cpp
+// Announce that the asset changed.
 %myAsset.refreshAsset();
- 
-// Alternately refresh the asset via the asset system directly (same thing).
+
+// Or the same thing through the asset system.
 AssetDatabase.refreshAsset( %myAsset.getAssetId() );
 ```
 
-When "refreshAsset()" is called on an asset, it first calls the protected virtual method "onAssetRefresh()" exposed via "AssetBase".  This notifies the asset that it is being refreshed.  It's here that it can take any action it needs to do.  In most cases there's nothing to do but it does allow you to perform any actions necessary should it be required.
+Most of the time you never call this yourself, because an asset's own set methods already
+do it for you. You'd call it directly if you changed something behind the asset's back —
+for instance if you overwrote the image file an ImageAsset points at.
 
-Next, the asset system persists the asset object to its asset definition file at which point the disk is then in sync with the asset.
+Here's what happens, in order:
 
-Next, the asset system updates both asset dependencies and asset loose-files for the asset
+1. **The asset is marked as having unsaved changes**, so it turns up in `isAssetDirty()`
+   and `saveAllDirtyAssets()`.
+2. **The asset itself is told**, through `onAssetRefresh()` in C++. This is its chance to
+   redo any work based on what changed — an AudioAsset reloading its sound file, an
+   ImageAsset recalculating its cells. It happens early so the asset is correct before
+   anybody else looks at it.
+3. **Anything holding the asset is notified**, through the `AssetPtr<T>` refresh
+   notification described below. This is what makes a sprite redraw with the new picture.
+4. **The `onRefresh` script callback fires.** Note this is *after* step 3, so by the time
+   your script hears about the change, everything using the asset has already been told.
+5. **Assets that depend on this one are refreshed too.** Change an ImageAsset and every
+   AnimationAsset built on it hears about it, and so does everything using *those*.
 
-Next, the asset system updates any "AssetPtr<T>" objects that refer to this asset essentially allowing any object using the "AssetPtr<T>" to be notified that the asset it is using has been updated.  This will be described in detail later.
+The script callback takes an argument that matters if you're recording edits:
 
-Finally,  the asset system notifies any assets that depend on this asset by calling "onAssetRefresh()" on each.  This is another reason to implement code in the "onAssetRefresh()" i.e. if the asset depends on another asset, you can assume that might have changed if the asset is refreshed.
+```cpp
+function MyAsset::onRefresh( %this, %direct )
+{
+    // %direct is true  - this asset itself was changed.
+    // %direct is false - something this asset depends on changed.
+}
+```
 
-As you can see, this chain of events ensures that all parties i.e. the asset itself, assets that depend on the asset and users of the  "AssetPtr<T>" type that refers to the asset to know about the asset being refreshed.  During the asset refresh, anything could have changed about the asset so it's wise to perform any validation of the existing data or just recalculate it.  This isn't something that should be happening during a game (at least not often if it can be avoided) but provides a solid notification platform for an editor.
+When `%direct` is false the asset is only hearing that one of its ingredients moved. That
+cascade re-derives whatever the asset works out for itself; it isn't an edit by the user,
+and it doesn't count as an unsaved change. Anything keeping track of user edits needs to
+check this.
 
-**INFO! _Whilst it may seem that the "assetRefresh()" is a one-way-action i.e. it takes what is in memory and persists it to disk, that isn't the only use for it.  For instance, if an audio asset was using an audio file, the audio asset could ensure that it reloaded the audio file during its "onAssetRefresh()" callback.  The same goes for an image asset reloaded its image.  This is why the "onAssetRefresh()" is called first prior to any other actions being taken, so that that asset itself is ready prior to performing the subsequent notifications and updates._**
+**INFO! _If the asset is a private asset then only its refresh callback is called, followed
+by notifying any "AssetPtr<T>" objects that use it. No dependencies or loose-files are
+processed, because a private asset can have neither._**
 
-**INFO! _It may seem odd that the term "refresh" was used as part of the functionality is to update the on-disk asset definition file from the in-memory asset and not the other way around.  This is done because the asset system provides no direct functionality to modify assets via the asset definition file on-disk, only directly through the asset object instances which is far more convenient._**
-
-**INFO! _If the asset is a private asset then only its "onAssetRefresh()" is called followed by notifying any "AssetPtr<T>" objects that use it.  No dependencies or loose-files are process because a private asset can have neither._**
-
-So now that we know what the asset refresh does, how should it be used.  Well calling it explicitly should be avoided simply because it's something that the developer has to continually remember to do and they are only human therefore mistakes are made.  Omitting a call to refresh the asset can be a hard thing to track down on more complex code bases.
-
-This is why, a well behaved asset should in-fact call this itself!  Indeed, the in-engine asset types do this.  For instance, if you modify the (say) "ImageFile" on an ImageAsset type, it will immediately call asset refresh to ensure it is in-sync.  In other words, when a field is changed, it should automatically call asset refresh.  This may seem like overkill however, it is expected that assets are, for the most part, static during a game therefore there is no performance impact in authoring assets like this.  The greatest advantage is within an editor which does not need to ensure that the asset is synchronized.  An opposite point of view might be that this commits the change to disk so performing an "undo" action is difficult however this is where using an "AssetSnapshot" (described previously) comes into play taking a snapshot of the asset prior to it being modified and potentially restoring it later if the subsequent changes are not required.  In short, all changes to an in-memory asset should take instant effect including modifying the asset definition file on-disk.
-
-A final note in the performance aspect of performing an asset refresh when an asset field changes is what happens when an asset is loaded from its asset definition file.  Does this mean that as TAML sets each field that an asset refresh occurs?  Technically yes, the call happens however the asset system is smart enough to know that the asset is not yet added to the asset system i.e. it has not been initialized and so therefore performs no action.  In other words, asset refreshes on assets that are not yet initialized and added to the asset system perform no action.
+**INFO! _Refreshing an asset that isn't loaded does nothing. There is nothing in memory to
+have changed and nothing to notify. This is also why loading an asset from its file is not
+a storm of refreshes — TAML sets each field in turn, but the asset isn't in the asset
+system yet, so each call finds nothing to do._**
  
 
 As discussed above, when an asset is refreshed, any "AssetPtr<T>" objects that currently refer to the asset being refreshed are notified so that the user of the asset pointer knows that the asset has changed but how does this work?  This starts by the user of the asset pointer requesting to be notified if the asset is refreshed like so:

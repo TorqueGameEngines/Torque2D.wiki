@@ -70,13 +70,6 @@ Remember that the amount of callbacks available to an object depends on its inhe
 **SceneWindow**
 * onExtentChange
 
-**GuiButtonBaseCtrl**
-* onMouseEnter
-* onMouseLeave
-* onMouseUp
-* onRightClick
-* onClick
-
 **GuiCheckBoxCtrl**
 * onClick
 
@@ -86,27 +79,8 @@ Remember that the amount of callbacks available to an object depends on its inhe
 * onMouseLeave
 * onMouseDragged
 
-**GuiAutoScrollCtrl**
-* onTick
-
-**GuiFormCtrl**
-* onResize
-
-**GuiRolloutCtrl**
-* onCollapsed
-* onExpanded
-
-**GuiScrollCtrl**
-* onScroll
-
 **GuiTabBookCtrl**
 * onTabSelected
-
-**GuiDebugger**
-* DbgSetCursorWatch
-* onRemoveBreakPoint
-* onSetBreakPoint
-* onSetWatch
 
 **GuiEditCtrl**
 * onClearSelected
@@ -117,34 +91,20 @@ Remember that the amount of callbacks available to an object depends on its inhe
 * onSelect
 * onSelectionParentChange
 * onPreSelectionNudged
-* onPostDelectionNudged
+* onPostSelectionNudged
 * onSelectionMoved
 * onTrashSelection
-* onAddNewCtrlSet
 * onDelete
 * onControlInspectPreApply
 * onControlInspectPostApply
 
-**GuiMenuBar**
-* onMouseInMenu
-* onMenuSelect
-* onMenuItemSelect
-* onSubmenuSelect
-
-**GuiArrayCtrl**
-* onSelect
-* onRightMouseDown
+**GuiMenuBarCtrl**
+* onAddMenuItem
+* onOpen
+* onClose
 
 **GuiCanvas**
 * onWake
-
-**GuiColorPicker**
-* onMouseDown
-* onMouseDragged
-* onMouseMove
-* onMouseEnter
-* onMouseLeave
-* onMouseUp
 
 **GuiControl**
 * onWake
@@ -157,35 +117,13 @@ Remember that the amount of callbacks available to an object depends on its inhe
 * onInputEvent
 
 **GuiListBoxCtrl**
-* onUnSelect
+* onUnselect
 * onSelect
 * onMouseDragged
 * onDoubleClick
 
 **GuiMessageVectorCtrl**
 * urlClickCallback
-
-**GuiMLTextCtrl**
-* onResize
-* onURL
-
-**GuiPopUpCtrl**
-* onSelect
-* onCancel
-
-**GuiPopUpCtrlEx**
-* onSelect
-* onHotTrackItem
-* onCancel
-
-**GuiScriptNotifyCtrl**
-* onChildAdded
-* onChildRemoved
-* onResize
-* onChildResized
-* onParentResized
-* onLoseFirstResponder
-* onGainFirstResponder
 
 **GuiSliderCtrl**
 * onMouseDragged
@@ -194,29 +132,18 @@ Remember that the amount of callbacks available to an object depends on its inhe
 * onMouseDown
 * onMouseDragged
 * onMouseUp
-* onTabComplete
+* onTab
 * onValidate
 * onReturn
 * onLoseFirstResponder
 
-**GuiTextListCtrl**
-* onSelect
-* onDeleteKey
-
 **GuiTreeViewCtrl**
-* onDeleteObject
-* onWake
-* onDefineIcons
-* onInstantGroupSelected
-* onRemoveSelection
-* onAddSelection
-* onInspect
-* onUnSelect
-* onDeleteSelection
-* onObjectDeleteCompleted
-* onKeyDown
-* onClearSelection
-* onRightMouseDown
+* onClick
+* onDoubleClick
+* onGetItemIcon
+* onGetObjectText
+* onPreReorder
+* onPostReorder
 
 ### Modules
 
@@ -237,12 +164,6 @@ Remember that the amount of callbacks available to an object depends on its inhe
 * onRemove
 * gameCenterAuthenticationChanged
 
-**iOSPlatform**
-* onExecuteDone
-
-**iOSStream**
-* oniOSStreamEnd
-
 **main**
 * oniOSResignActive
 * oniOSBecomeActive
@@ -253,17 +174,9 @@ Remember that the amount of callbacks available to an object depends on its inhe
 * oniOSOrientationToPortrait
 * oniOSOrientationToPortraitUpsideDown
 
-**WinWindow**
-* onDropBegin
-* onDropFile
-* onDropEnd
-* onClosePressed
-* onWindowFocusChange
-
 ### Network
 
 **GameConnection**
-* onConnectionTimeout
 * onConnectionAccepted
 * onConnectRequestTimedOut
 * onConnectionDropped
@@ -272,28 +185,12 @@ Remember that the amount of callbacks available to an object depends on its inhe
 * onDrop
 * setLagIcon
 
-**NetDownload**
-* onFileChunkReceived
-
-**NetGhost**
-* onGhostAlwaysObjectReceived
-* onGhostAlwaysStarted
-
 **ServerQuery**
 * onServerQueryStatus
 * onClearGameTypes
 * onAddGameType
 * onClearMissionTypes
 * onAddMissionType
-
-**TcpObject**
-* onConnectRequest
-* onLine
-* onDNSResolved
-* onDNSFailed
-* onConnected
-* onConnectFailed
-* onDisconnect
 
 ### Miscellaneous
 

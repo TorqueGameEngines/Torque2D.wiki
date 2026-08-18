@@ -130,10 +130,6 @@ The same example in JSON format:
 
 The following methods are available to further configure and control a ShapeVector.
 
-### setPolyScale(widthScale / [heightScale])
-
-This method scales the values of the polygon. If no height is specified, the width value is used for the height as well.
-
 ### setPolyPrimitive(vertexCount)
 
 This is perhaps the easiest way to create a polygon shape. Simply specify how many verticies the shape should have, and an equiangular polygon is created.

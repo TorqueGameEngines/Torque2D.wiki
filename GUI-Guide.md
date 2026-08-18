@@ -190,7 +190,51 @@ All controls inherit from the GuiControl and it is extremely useful both as a co
 ![GuiControl Example](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/GUI_Images/GuiControl.png)
 
 **Methods**
-These are on every control, since everything inherits from GuiControl. A few of them are new in 4.0 Early Access 3 and solve problems that used to be genuinely puzzling.
+These are on every control, since everything inherits from GuiControl.
+
+Most of them are the script equivalents of the fields described under
+[Common Properties](#common-properties) above — you can set a control up in a `.gui` file
+and then move, hide and re-label it from script while the game runs.
+
+*Where it is and how big it is.* Positions and sizes are always given in pixels, and the
+ones that don't say "Global" are measured from the top-left corner of the **parent**, not
+of the screen.
+
+* **getPosition()** / **setPosition(%x, %y)** - The control's top-left corner, relative to its parent. `getPosition` hands back both numbers as `"x y"`.
+* **getExtent()** / **setExtent(%width, %height)** - How big the control is. `getExtent` returns `"width height"`.
+* **resize(%x, %y, %width, %height)** - Move and resize in one go. Cheaper than doing both separately, because the control only re-lays-out once.
+* **getCenter()** / **setCenter(%x, %y)** - Same idea, but measured from the middle of the control instead of its corner. Handy for centering something without doing the arithmetic yourself.
+* **getGlobalPosition()** / **getGlobalCenter()** / **setPositionGlobal(%x, %y)** - The same positions measured from the corner of the *screen*, whatever the control is nested inside. Use these when two controls have different parents and you need to line them up.
+* **getMinExtent()** - The smallest the control will let itself become. Attempts to make it smaller than this are ignored.
+
+*Showing, hiding, and switching off.*
+
+* **setVisible(%bool)** / **isVisible()** - Hide and show. A hidden control isn't drawn and can't be clicked. Note that `isVisible` answers about *this* control only — it can say true while the control sits entirely behind something else, or inside a hidden parent.
+* **setActive(%bool)** / **isActive()** - An inactive control is still visible but ignores input, and most controls re-shade themselves to look greyed-out. This is what you want for a button that isn't available yet, as opposed to one that shouldn't be there at all.
+* **isAwake()** - Whether the control is currently part of a GUI that's on screen. Asleep controls exist but aren't being drawn or updated.
+
+*Text.*
+
+* **setText(%text)** / **getText()** - The control's caption or contents.
+* **setTextID(%id)** - Sets the text from the localized string table instead of a literal, so the same GUI can ship in more than one language.
+* **setTextWrap(%bool)** / **getTextWrap()** - Whether long text wraps onto more lines.
+* **setTextExtend(%bool)** / **getTextExtend()** - Whether the control grows itself to fit its text.
+
+*Finding your way around.*
+
+* **getParent()** - The id of the control this one is inside, or 0 if it isn't in anything.
+* **addGuiControl(%control)** - Puts another control inside this one. The child keeps its own position, which is now measured from this control's corner.
+* **pointInControl(%x, %y)** - Is this screen point inside the control? Returns true or false.
+* **findHitControl(%x, %y)** - Which control is at this point? Searches this control's children and returns the id of the topmost one there. This is how a click finds its target.
+
+*Interaction.*
+
+* **performClick()** - Clicks the control from script, exactly as if the player had. The button's Command runs, the checkbox toggles.
+* **setFirstResponder()** / **makeFirstResponder(%bool)** - Give the control keyboard focus, so typing goes to it. Use this to put the cursor in a text box when a dialog opens.
+* **setValue(%value)** / **getValue()** - The control's "value", which means whatever is sensible for that kind of control — a checkbox's ticked state, a slider's number, a text box's contents.
+* **setProfile(%profile)** - Swap the control's [profile](#guicontrolprofile), changing how it looks.
+
+*Layout.* These are newer, and solve problems that used to be genuinely puzzling.
 
 * **applySizing()** - Applies the control's HorizSizing and VertSizing right now, against the parent's current size.
 
@@ -203,11 +247,52 @@ These are on every control, since everything inherits from GuiControl. A few of 
 * **pullIntoView()** - If the control has ended up completely outside its parent, this brings it back where you can see it. Returns true if it had to move anything. Useful after you've moved a control into a smaller container and it's vanished.
 
 * **rendersChildren()** - Returns true if this control actually draws its children. Most do. Some, like a text edit, never will, so putting children inside them just hides them.
+* **setCanSave(%bool)** - Whether this control writes itself out when its GUI is saved. Off means the control exists at runtime but never appears in the file.
+* **setAllowEventPassThru(%bool)** - Whether input events that land on this control carry on through to whatever is behind it, instead of stopping here.
+* **isGeometryEditable()** - Whether the Gui Editor is allowed to move or resize this control. False where the **parent** dictates the geometry — a tab page, for instance, whose position its book overwrites the moment anything re-lays it out. Mostly of interest if you are building editor tooling.
 
 * **canBeChildOf(%parent)** - Asks whether it makes sense for this control to live inside the given one. Nearly everything says yes; a tab page only says yes to a tab book. Note this is a *question*, not a rule — add() will still put a control wherever you tell it to, so this is for checking before you do something rather than for stopping yourself.
 
 ## GuiCanvas
-The GuiCanvas is a very special control that sits at the root of the GuiControl tree. There is only one canvas: a named variable aptly called "Canvas". This is initiated through createCanvas(). The canvas can then set a GuiControl as its content and show additional GuiControls as dialogs. Details of all the functions available to the canvas can be found in the Doxygen documentation. A simple review of the code shows that the canvas does not use a GuiControlProfile at all. Like other controls, it uses position and extent.
+The GuiCanvas is a very special control that sits at the root of the GuiControl tree. There is only one canvas: a named variable aptly called "Canvas". This is initiated through createCanvas(). The canvas can then set a GuiControl as its content and show additional GuiControls as dialogs. A simple review of the code shows that the canvas does not use a GuiControlProfile at all. Like other controls, it uses position and extent.
+
+Setting content and pushing dialogs is covered in
+[Putting Your GUIs on the Screen](#putting-your-guis-on-the-screen) above. The rest of what
+the canvas can do is below.
+
+**Content and dialogs**
+* **getContent()** - The id of the control currently being used as the screen. The counterpart to `setContent()`.
+* **popLayer(%layer)** - Closes *every* dialog on a given canvas layer at once, rather than popping them one at a time.
+* **getMouseControl()** - The id of the control currently under the mouse pointer. Returns nothing when the cursor is off.
+
+**The cursor**
+
+There are two separate ideas here, and they are easy to confuse:
+
+* **cursorOn()** / **cursorOff()** - Whether the canvas *tracks* the mouse at all. With the cursor off, no control is considered to be under the pointer, so nothing highlights and `getMouseControl()` comes back empty.
+* **showCursor()** / **hideCursor()** - Whether the cursor is *drawn*. Independent of the above — you can have a game that tracks the mouse but draws its own crosshair instead of a pointer.
+* **isCursorOn()** - Reports the first of those two, the tracking state. There is no script call for asking whether the cursor is being drawn.
+* **setCursor(%cursor)** - Use a particular [GuiCursor](Gui-Editor-Guide#cursors). **resetCursor()** puts the system default back.
+* **getCursorPos()** / **setCursorPos(%x, %y)** - Where the pointer is, in screen pixels.
+
+**Double clicks**
+
+* **setDoubleClickDelay(%milliseconds)** - How long the player has between two clicks for them to count as a double click.
+* **setDoubleClickMoveBuffer(%width, %height)** - How far the pointer may drift between those two clicks and still count. Worth raising a little if your players use a trackpad, where holding perfectly still is hard.
+
+**Accelerators**
+
+An accelerator is a keyboard shortcut attached to a control — see
+[Accelerator](#accelerator) under Less Common Properties.
+
+* **rebuildAcceleratorMap()** - Throws the shortcut table away and builds it again from the controls currently on screen. Pushing and popping dialogs does this for you; call it yourself if you changed which controls are showing by some other means, such as hiding one.
+* **getAcceleratorCount()** - How many shortcuts the canvas is currently listening for. There is no way to ask *which*, so this is for confirming that a rebuild actually changed something.
+
+**Redrawing**
+
+* **repaint()** - Force the canvas to redraw everything right now.
+* **reset()** - Resets the canvas update region.
+* **renderFront(%bool)** - Draws straight to the screen instead of drawing to a hidden buffer and swapping it in. This makes drawing visible as it happens, which is a debugging aid and looks terrible — it is not something to ship. Desktop only; it does nothing on iOS, Android or the web build.
 
 ## SceneWindow
 This is the only GuiControl that doesn't start with "Gui" so you know it's special! As it turns out, the concept of the SceneWindow is extremely important to developing with T2D which is why it is already covered in the [Getting Started Guide](https://github.com/TorqueGameEngines/Torque2D/wiki/Getting-started-guide#chapter-7-creating-and-using-a-scenewindow). To summarize, the SceneWindow is a GuiControl that renders a Scene to the screen.
@@ -222,8 +307,8 @@ This is the only GuiControl that doesn't start with "Gui" so you know it's speci
 * **scrollBarThickness** - If scroll bars are turned on, this will determine the thickness of the bars in pixels. Defaults to 16 pixels.
 * **showArrowButtons** - If scroll bars are turned on, this will determine if arrow buttons appear at the ends of the track. Defaults to true.
 
-**Callbakcs**
-* **onExtentChanged(%newArea)** - Called when the size of the window in pixels has changed. Normally you should respond to this by adjusting your camera. See note below.
+**Callbacks**
+* **onExtentChange(%newArea)** - Called when the size of the window in pixels has changed. Normally you should respond to this by adjusting your camera. See note below.
 * **TouchEvents** - All touch events are emitted by the scene window.
 
 **A Note On Camera Ratios**
@@ -238,14 +323,14 @@ The scene window uses its profile's font and fontColor to render metrics. The ba
 
 **Methods**
 Brace yourself. There's a lot!
-* **getWindowExtents()** - Returns the window position and extent as four values.
+* **getWindowArea()** - Returns the window position and extent as four values.
 * **getScene()** - Returns the scene associated with this window.
 * **setScene(%scene)** - Sets the scene associated with this window.
 * **resetScene()** - Detaches the current scene from the scene window.
 * **setCameraPosition(%position)** - Sets the center of the window to focus on a given world position.
 * **getCameraPosition()** - Returns the world x and y position that is at the center of the camera.
 * **setCameraSize(%width, %height)** - Sets the width and height of the camera in world units. This is the size before zooming is applied.
-* **getcameraSize()** - Returns the width and height of the camera. Zooming is not applied.
+* **getCameraSize()** - Returns the width and height of the camera. Zooming is not applied.
 * **setCameraArea(%area)** - Sets the area of the camera using four values: the bottom left x and y and the width and height in world units. This is before applying zooming.
 * **getCameraArea()** - Returns four values: the bottom left x and y and the width and height in world units before zooming is applied.
 * **setCameraZoom(%zoom)** - The zoom should be a value greater than zero. Values between 0 and 1 will zoom out (objects on the scene will appear further away). Values greater than 1 will zoom in (objects will appear closer).
@@ -256,7 +341,7 @@ Brace yourself. There's a lot!
 * **getCameraRenderPosition()** - This will return the actual rendered position of the camera which will not always be exactly the same as the normal position.
 * **getCameraRenderScale()** - Similar to the world scale, this will return a more accurate value.
 * **setTargetCameraPosition(%x, %y)** - Sets the position that the camera will move when animating.
-* **getTargetCamreaPosition()** - Returns the current target camera position.
+* **getTargetCameraPosition()** - Returns the current target camera position.
 * **setTargetCameraSize(%width, %height)** - Sets the size (before zoom) that the camera will animate to.
 * **getTargetCameraSize()** - Returns the target camera size.
 * **setTargetCameraArea(%area)** - Sets the target camera area that the camera will animate to.
@@ -284,7 +369,7 @@ Brace yourself. There's a lot!
 * **setMouseWheelScrolls(%setting)** - If true, and scrollbars are on, the mouse wheel will cause the vertical scroll bar to move up and down. If false, the window will receive the mouse wheel event instead. Holding the shift key will reverse this behavior. Try to be consistent in your game.
 * **setRenderGroups(%groups)** - Sets the groups you want to render.
 * **setRenderLayers(%layers)** - Sets the layers you want to render.
-* **setREnderMasks(%layerMask, %groupMask)** - Sets the layers and groups you want to render. You can learn more about this other tutorials on this site.
+* **setRenderMasks(%layerMask, %groupMask)** - Sets the layers and groups you want to render. You can learn more about this other tutorials on this site.
 * **getRenderLayerMask()** - Returns the layer mask for rendering.
 * **getRenderGroupMask()** - Returns the group mask for rendering.
 * **setBackgroundColor(%red, %green, %blue, %alpha)** - Sets the background color as floating point values between 0 and 1.
@@ -447,6 +532,7 @@ The text edit box renders using the usual settings in the normal state. The HL s
 * **getMaxLength()** - Returns the current max length of the text box.
 * **setInputMode(%mode)** - Sets the current input mode. Doing so will cause characters that are not allowed in the mode to be removed from the box. Possible modes include AllText, Number, Decimal, Alpha, and AlphaNumeric.
 * **getInputMode()** - Returns the current input mode used by the text edit box.
+* **forceValidateText()** - **Deprecated.** An older name for `validate()`. Use `validate()` instead; this is kept only so old scripts keep running.
 
 ## GuiTabBookCtrl
 The GuiTabBookCtrl is the main control that is responsible for keeping a list of "pages" and rendering tabs for them. Clicking on the tab switches to the page. Tabs can be positioned on the top, bottom, left or right and have a wealth of rendering options.
@@ -455,7 +541,7 @@ Only a GuiTabPageCtrl can be added to the book as a child. To work as intended, 
 
 **Settings**
 * **tabPosition** - The location of the tabs. Possible values are top, bottom, left or right.
-* **tabProfile** - This is a GuiContentProfile. In addition to the normal profile, which applies to the area behind the tabs, this profile is used to render the tabs themselves.
+* **tabProfile** - A GuiControlProfile. In addition to the normal profile, which applies to the area behind the tabs, this profile is used to render the tabs themselves. A theme fills this in for you from its `tab` category.
 * **minTabWidth** - This is the smallest a tab can shrink.
 
 **Profile Fields Used** - In case you missed it, this control has two profiles: profile and tabProfile! The normal profile's border and fill color is applied to the area behind the tabs. This allows you customize the background. Only the normal state is used so don't bother setting the other states (i.e. set border but don't bother with borderHL). The tabs are rendered in the inner rect of the profile. So adding padding to the top border of the profile will add some space between the tabs and the top of the tab section. The tabProfile is applied to the tabs. This includes the fill color, font settings, and border settings with all states. Like other controls, imageAssets or bitmaps can also be used.
@@ -464,6 +550,9 @@ Only a GuiTabPageCtrl can be added to the book as a child. To work as intended, 
 * **selectPage(%pageIndex)** - Selects the active tab by a zero-based index.
 * **selectPageName(%pageName)** - Selects the active tab by the name that appears on the tab. This is the text or textID field inherited from GuiControl.
 * **addPage()** - Adds a fresh page to the end of the book and gives it a tab. Saves you building a GuiTabPageCtrl yourself and getting its position and extent right, which is fiddly. The new page is empty and ready for you to add children to.
+* **getSelectedPage()** - Returns the index of the page currently showing.
+* **setTabProfile(%profile)** - Sets the profile used to draw the tabs themselves, as opposed to the book behind them. A theme fills this in from its `tab` category.
+* **getAddPageTabRect()** - Editor only. The bounds of the "+" tab as `"x y width height"` in global coordinates, or `"0 0 0 0"` when the "+" isn't drawn — which is any time other than while the book is being authored in the Gui Editor.
 
 _A note if you're upgrading: a tab book with no pages in it used to render as nothing at all — not even an empty tab strip — which made it look like the control was broken when really it was just empty. It now draws its strip either way, so an empty book looks empty instead of looking missing._
 
@@ -489,9 +578,9 @@ _Some quick terminology: The scrollbar has arrow buttons on either end of it. Th
 * **showArrowButtons** - If false the arrow buttons will be hidden entirely. Hiding arrow buttons is a common trend in modern applications, but some users prefer to have them available. Defaults to true.
 * **constantThumbHeight** - True if the thumb should be a constant size regardless of scroll area. Thumb will be twice the thickness in this case. If false then the scrollbar will reflect the size of the scroll area.
 * **hScrollBar and vScrollBar** - Determines if these bars are visible. Possible values are alwaysOn, alwaysOff, and dynamic. Dynamic scrollbars will only appear if the contents of the container overflow the content area. If always on and the children fit in the contents, then the bar will appear but will be disabled using the profiles' disabled states. Defaults to alwaysOn.
-* **thumbProfile** - This is the GuiContentProfile that will be applied to the thumb and arrow buttons.
-* **trackProfile** - This is the GuiContentProfile that will be applied to the track. This profile can be ignored if you prefer an invisible track.
-* **arrowProfile** - This is the GuiContentProfile that will be applied to the arrow buttons. This profile is ignored if the arrow buttons are hidden using showArrowButtons. It is required otherwise.
+* **thumbProfile** - The GuiControlProfile applied to the thumb and arrow buttons. A theme fills this in from its `ScrollThumb` category.
+* **trackProfile** - The GuiControlProfile applied to the track (theme category `ScrollTrack`). This profile can be ignored if you prefer an invisible track.
+* **arrowProfile** - The GuiControlProfile applied to the arrow buttons (theme category `ScrollArrow`). This profile is ignored if the arrow buttons are hidden using showArrowButtons. It is required otherwise.
 
 **Profile Fields Used**
 The scrollbar has four different profiles! The main profile applies to the body of the control and includes the margin, border, and padding in the normal state. Fonts and other states are ignored. The trackProfile uses the margin, border and padding of the normal and disabled states. The arrowProfile and thumbProfile both use the margin, border, and padding of all four states. Additionally, the arrowProfile uses the font colors of the four states to color the arrows which are drawn within the content of the arrow buttons.
@@ -646,10 +735,10 @@ This control is a window. It has a title bar that allows the window to be moved 
 * **ResizeWidth and ResizeHeight** - When true, these allow the window to be resized in the applicable direction. In order for these to work though, the window content must have pixels on the right and bottom that don't contain children - otherwise the children will interact with the mouse instead of a the window. This is easiest to achieve with a margin/border/padding on the right/bottom of the content area.
 * **ResizeRightWidth and ResizeBottomHeight** - This is the gutter area that will be checked for resizing (if no children are found) along the right and bottom edges of the window. It defaults to 10.
 * **TitleHeight** - This is the height of the title bar area. It default to 20.
-* **ContentProfile** - This is the GuiContentProfile that will be applied to the content area of the window.
-* **CloseButtonProfile** - This is the GuiContentProfile that will be applied to the close button of the window.
-* **MinButtonProfile** - This is the GuiContentProfile that will be applied to the minimize button of the window.
-* **MaxButtonProfile** - This is the GuiContentProfile that will be applied to the maximize button of the window.
+* **ContentProfile** - The GuiControlProfile applied to the content area of the window. A theme fills this in from its `WindowContent` category.
+* **CloseButtonProfile** - The GuiControlProfile applied to the close button of the window (theme category `WindowCloseButton`).
+* **MinButtonProfile** - The GuiControlProfile applied to the minimize button of the window (theme category `WindowButton`).
+* **MaxButtonProfile** - The GuiControlProfile applied to the maximize button of the window (theme category `WindowButton`).
 * **LeftRightCursor** - This is the GuiCursor that will be used when resizing horizontally.
 * **UpDownCursor** - This is the GuiCursor that will be used when resizing vertically.
 * **NWSECursor** - This is the GuiCursor that will be used when resizing diagonally.
@@ -666,7 +755,7 @@ This control is a window. It has a title bar that allows the window to be moved 
 The GuiWindowCtrl renders it's title bar using its standard Profile. It supports all the normal items with a few notable differences. The NA options of border and text will be applied when the window is minimized. The HL options will apply when the title bar is hovered and the SL options will apply when a child control of the window is the current target of key events. The content of the window has it's own profile (the ContentProfile) that controls the window content. The HL and NA states of the content profile will be ignored.
 
 **Methods**
-Although this may be expanded on in the future, there are currently only setter function for the profiles and cursors of the window.
+There are currently only setters, one for each of the profiles and cursors listed above: **setContentProfile(%profile)**, **setCloseButtonProfile(%profile)**, **setMinButtonProfile(%profile)**, **setMaxButtonProfile(%profile)**, **setLeftRightCursor(%cursor)**, **setUpDownCursor(%cursor)** and **setNWSECursor(%cursor)**. You rarely need them — a theme sets all seven for you.
 
 ## GuiListBoxCtrl
 This control allows you to create a list with each item in its own box. The main profile applies to each individual list item instead of to the whole list. Each item can also have a color assigned to it which will add a small color dot to the left of the text. The meaning of this color is up to you. The extent of this control is dynamic. It will extend vertically to fit its items. It's horizontal extent depends on FitParentWidth.
@@ -719,7 +808,7 @@ The standard profile is used to render each item. The highlight state (HL) is us
 * **setItemActive(index)** - Activates the item at the given index.
 * **setItemInactive(index)** - Deactivates the item at the given index.
 * **getItemActive(index)** - Returns if an item is active at the given index.
-* **getitemCount()** - Returns the number of items.
+* **getItemCount()** - Returns the number of items.
 * **getSelCount()** - Returns the number of selected items.
 * **getSelectedItem()** - Returns the index of the first selected item or -1 if no items are selected.
 * **getSelectedItems()** - Returns a space-delimited list all selected item indexes or -1 if no items are selected.
@@ -730,12 +819,12 @@ The standard profile is used to render each item. The highlight state (HL) is us
 * **addItemWithID(text, ID)** - Adds a new item to the end of the list with the given text and ID.
 * **setItemColor(index, color)** - Sets the color of the color dot used by an item. Colors, like other Gui colors, should be 3 or 4 space-delimited values of 0 to 255 (r/g/b/a).
 * **clearItemColor(index)** - Removes the color dot from an item.
-* **clearAllColor()** - Removes all color dots from all items.
+* **clearAllColors()** - Removes all color dots from all items.
 * **insertItem(index, text)** - Adds an item at a given index.
 * **deleteItem(index)** - Removes an item at a given index.
 * **getItemText(index)** - Returns the item text at a given index.
 * **setItemText(index, text)** - Sets the text at a given index.
-* **sortByAText([ascending])** - Sorts the list by the item text. An optional direction can be provided. True is ascending. False is descending.
+* **sortByText([ascending])** - Sorts the list by the item text. An optional direction can be provided. True is ascending. False is descending.
 * **sortByID([ascending])** - Sorts the list by the item ID. An optional direction can be provided. True is ascending. False is descending.
 * **getItemList()** - Returns the whole list — every row with its ID, color and state — as a single string. You aren't meant to read this string yourself, just hold on to it.
 * **setItemList(list)** - Throws away every row and rebuilds the list from a string you got out of getItemList(). Handy for saving a list off, swapping it for another, and putting the first one back. It's also forgiving if you want to write one by hand: each line is a row, and anything you leave off takes its default, so `"Easy\nNormal\nHard"` gives you three plain rows.
@@ -774,6 +863,9 @@ Just like the list box above, a drop down now **saves its items** with the rest 
 * **All GuiListBoxCtrl methods** - With the exception of the multiselect methods. The drop down can only select one item at a time.
 * **GetText()** - Simply returns the currently selected text.
 * **getItemList() and setItemList(list)** - Work exactly as they do on the list box above. Note that GetText() answers with the *selected* item, so it's not the way to read a drop down's Text field.
+* **openDropDown()** / **closeDropDown()** - Open or close the list from script, as though the user had clicked the button. Each does nothing if the list is already in that state.
+* **setListBoxProfile(%profile)** - Sets the profile used by the list that drops down (theme category `ListBox`).
+* **setScrollProfile(%profile)** - Sets the profile used by the scroll control around that list, for when there are more items than fit (theme category `Scroll`).
 
 ## GuiDragAndDropCtrl
 This handy utility control can be moved by the cursor for drag-and-drop behavior. It renders just like a standard GuiControl in the normal state. Much of its power comes from callbacks that allow script to implement custom behavior.
@@ -856,6 +948,14 @@ The menu bar comes with a host of features: hot keys, spacers, toggle options, r
 **Methods**
 Its worth noting that the menu items are just plain children of the menu bar. Since they inherit from SimSet (as do all GuiControls), adding a menu or changing their order can be accomplished in the same way as adding an item to a SimSet or changing the order of a SimSet. SimSets have methods like add(), remove() and BringToFront() that can all be used to manipulate your menus. [A full list of SimSet methods can be found here.](https://torquegameengines.github.io/Torque2D/TorqueScriptDocs/html/classSimSet.html)
 
+The bar's own methods:
+
+* **setMenuActive(%menuName, %bool)** - Enables or disables a menu by the name shown on it. A disabled menu is visible but won't open. **The name is case sensitive**, and if several menus share a name they are all affected.
+* **setMenuProfile(%profile)** - The profile for the menu titles along the bar (theme category `Menu`).
+* **setMenuItemProfile(%profile)** - The profile for the individual commands inside an open menu (theme category `MenuItem`).
+* **setMenuContentProfile(%profile)** - The profile for the panel a menu drops down into (theme category `MenuContent`).
+* **getAddItemRect()** / **getAddSubItemRect()** - Editor only. The bounds of the "+" affordances — one on the bar, one at the foot of an open dropdown — as `"x y width height"` in global coordinates. Both return `"0 0 0 0"` unless the bar is being authored in the Gui Editor, and the sub-item one also needs a menu to be selected.
+
 ## GuiColorPickerCtrl
 The color picker is a low-level control that allows you to construct more complicated color controls. It has multiple modes offering a lot of functionality. The down side is that it is complicated. If you want something simplier you should see the color popup below. Also note that the color picker and popup both use decimal values to define a color since this allows for more percision than integer values.
 
@@ -892,6 +992,36 @@ The color popup uses several color pickers to build a working user interface to 
 * **PopupSize** - The extent of the popup when it opens.
 * **barHeight** - The height given to the color hue bar and optionally the alpha bar under the main color picker.
 * **showAlphaBar** - If true, the color picker will include an alpha bar to adjust transparency.
+* **valueProfile** - The profile used by the boxes in the value row, described below.
+* **swatchColumns** - How many swatches to show per row. Zero means no swatch row at all. See **Swatches** below.
+* **showColorValues** - If true, the popup grows a row of boxes showing the color as numbers, which the user can type into.
+* **valueMode** - How those numbers are spelled: **Integer** (0 to 255, matching a ColorI field) or **Float** (0.0 to 1.0, matching a ColorF field). Defaults to Integer.
+* **valueBoxHeight** - The height of the value row.
+
+**The two optional rows**
+
+A color popup can show two extra rows, and both are off until you ask for them.
+
+*Swatches* are a palette of ready-made colors under the picker, so a user can take a color
+you chose for them instead of hunting for it. Set **swatchColumns** to the number you want
+per row, then add the colors from script:
+
+```cpp
+%popup.swatchColumns = 6;
+%popup.addSwatchI( "255 0 0 255" );      // integers, 0-255
+%popup.addSwatchF( "0 0.5 1 1" );        // floats, 0-1
+```
+
+* **addSwatchI(%color)** / **addSwatchF(%color)** - Add a swatch, in either set of units.
+* **getSwatchCount()** - How many swatches there are.
+* **getSwatchI(%index)** / **getSwatchF(%index)** - Read one back. Numbered from 0.
+* **clearSwatches()** - Remove them all.
+* **selectSwatch(%index)** - Pick a swatch from script, exactly as if the user had clicked it.
+
+*The value row* shows the chosen color as four numbers the user can type into. Turn it on
+with **showColorValues**, and choose the units with **valueMode**.
+
+* **getColorChannel(%channel)** / **setColorChannel(%channel, %value)** - Read or write one channel: **0 red, 1 green, 2 blue, 3 alpha**. The value is in whatever units `valueMode` is using — 0 to 255 in Integer mode, 0 to 1 in Float mode. Setting a channel takes the same path a typed-in value does, so the picker updates as though the user had entered it.
 
 **Callbacks**
 * **onOpen()** - Called when the popup opens.
@@ -907,8 +1037,12 @@ The popup renders as a normal gui control using all the expected values. It then
 * **setPopupProfile(profile)** - Set the popup profile.
 * **setPickerProfile(profile)** - Set the picker profile.
 * **setSelectorProfile(profile)** - Set the selector profile.
+* **setValueProfile(profile)** - Set the profile used by the value row.
 * **getColorF()** - Returns the currently selected color with values as decimals between 0 and 1.0.
 * **getColorI()** - Returns the currently selected color with values as integers between 0 and 255.
+* **setColorF(%color)** / **setColorI(%color)** - Set the selected color, in decimals or integers respectively. Both take `"red green blue"` with an optional alpha.
+
+The swatch and value-row methods are listed with those features above.
 
 ## GuiTreeViewCtrl
 The tree view displays the contents of a Sim Set or file system. This control is mostly intended for internal use with T2D's editors, but you are welcome to use it in a game if it makes sense. The TreeView inherits from the ListBoxCtrl and will have all of the features of the list box as a result.

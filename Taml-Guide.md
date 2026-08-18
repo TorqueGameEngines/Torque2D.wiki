@@ -137,6 +137,39 @@ Implicit formatting also known as "auto format" works without you having to sele
 
 Taml comes with defaults for the filename extensions for XML, JSON and Binary, these being "taml", "json" and "baml" respectively but you are free to change those easily.
 
+**Turning auto-format on and off, and changing the extensions:**
+
+```cpp
+%taml = new Taml();
+
+// Is auto-format on?  (It is, by default.)
+echo( %taml.getAutoFormat() );
+
+// Turn it off and pick the format yourself.
+%taml.setAutoFormat( false );
+%taml.setFormat( "xml" );
+
+// Or keep auto-format and teach it your own extensions.
+%taml.setAutoFormatXmlExtension( "scene" );      // now "level1.scene" is read as XML
+%taml.setAutoFormatBinaryExtension( "pak" );
+```
+
+* **setAutoFormat(%bool)** / **getAutoFormat()** - Whether the format is worked out from the filename extension. On by default.
+* **setFormat(%format)** / **getFormat()** - The format to use when auto-format is off: `"xml"`, `"json"` or `"binary"`.
+* **setAutoFormatXmlExtension(%ext)** / **getAutoFormatXmlExtension()** - The extension that means XML.
+* **setAutoFormatBinaryExtension(%ext)** / **getAutoFormatBinaryExtension()** - The extension that means Binary.
+
+Every one of these is also a field, so you can set them when you create the Taml instance
+instead: `AutoFormat`, `Format`, `AutoFormatXmlExtension`, `AutoFormatBinaryExtension`.
+
+> **The JSON extension is a field only.** There is an `AutoFormatJSONExtension` field but no
+> matching `setAutoFormatJSONExtension()` method, unlike the other two. To change which
+> extension means JSON, set the field:
+>
+> ```cpp
+> %taml.AutoFormatJSONExtension = "cfg";
+> ```
+
 Here's an example auto-format:
 
 ```cpp

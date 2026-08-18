@@ -20,6 +20,7 @@ The ImageAsset type exposes the following fields in addition to those it inherit
 * **ImageFile**
     * setImageFile(fileName)
     * getImageFile()
+    * getRelativeImageFile()
 * **CellCountX**
     * setCellCountX(integer)
     * getCellCountX()
@@ -126,8 +127,8 @@ So for example, if you have the following:
 
 You can see this asset in the codebase:
 
-* [Gems Asset](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/ToyAssets/1/assets/images/gems.asset.taml)
-* [Gems Image](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/ToyAssets/1/assets/images/gems.png)
+* [Gems Asset](https://github.com/TorqueGameEngines/Torque2D/blob/master/toybox/ToyAssets/1/assets/images/gems.asset.taml)
+* [Gems Image](https://github.com/TorqueGameEngines/Torque2D/blob/master/toybox/ToyAssets/1/assets/images/gems.png)
 
 It's important to remember that whilst the overall image size needs to be a power-of-two for upload to your graphics card as a texture, cell width or cell height can be anything from a single pixel to as wide or tall as the image.  Also, this example shows a 64x64 pixel cell size but the width and height don't have to be the same, you could have 1x50, 3x927, 321x33 etc.
 
@@ -368,7 +369,11 @@ To configure our flag with a layered texture we'd start with a baseFlag texture 
 * getLayerImage(index)
 * getLayerPosition(index)
 * getLayerBlendColor(index)
+* getLayerCount()
 * forceRedraw()
+
+**getLayerCount()** tells you how many layers there are, which is what you need to loop over
+them or to check whether an index is safe before using it.
 
 The index starts with one, which is a little unusual in programming, but that's because the base image uses layer zero. Each call ends with an optional doRedraw value that defaults to true. If you pass in false, then the texture will not update. If you plan on to make multiple calls you should wait until the last call to redraw the texture. In the case of our example, we just need to call addLayer() twice to create the pattern and the emblem. Since all the images are white, we can use the blendColors to set the colors for our flag. Here's an example of what we end up with.
 

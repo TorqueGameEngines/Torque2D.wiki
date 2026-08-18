@@ -85,7 +85,14 @@ The second group, and the more powerful, contains fields which are called "graph
 
 As you can see, the above graph field has 4 keys defined. Assuming the time is in seconds, we can see that the field's value will change from 0 to 50 over a period of 1 second. If this field controlled the particle size, then the particles would rapidly grow as it aged towards 1 second. The particle system automatically linearly interpolates between the values. When the particle ages beyond 1 second, it would maintain its previous key-value, which in this case is 50; visualizing this, it would be a horizontal line on the above graph extending right from the fourth key. It is important to note that key-times always progress in "forward time". That means that all key-times must be ahead of the previous one and no two keys can contain the same time although they can contain any valid value and repeat that value in multiple keys.
 
-Since a particle editor does not exist right now, there is no visual way to do key-framing. Instead we can manually assign key-times and key-values in our ParticleAsset TAML files. There are two valid ways in XML to format graph fields and their keys:
+**As of 4.0 there is a particle editor**, in the Asset Manager editor — it draws each graph
+field as a curve you drag keys around on, which is a great deal easier than picking numbers
+by hand and is how these effects are meant to be built now. The rest of this section
+describes the file format underneath, which is worth understanding whether or not you use
+the editor: it is what the editor writes, and what you would edit to make a change in bulk
+or from script.
+
+You can assign key-times and key-values directly in a ParticleAsset TAML file. There are two valid ways in XML to format graph fields and their keys:
 
 ```xml
 <SizeXLife>
@@ -144,7 +151,7 @@ tags. The simple fire effect with graph fields looks like this then:
 </ParticleAsset>
 ```
 
-A detailed description of each graph field can be found further down in this guide. Again, this example will not give you an actual fire effect - it is just to show the basic format. If you are curious as to what a real fire effect looks like, there is one included in the main repo: [bonfire](https://github.com/TorqueGameEngines/Torque2D/blob/master/modules/ToyAssets/1/assets/particles/bonfire.asset.taml)
+A detailed description of each graph field can be found further down in this guide. Again, this example will not give you an actual fire effect - it is just to show the basic format. If you are curious as to what a real fire effect looks like, there is one included in the main repo: [bonfire](https://github.com/TorqueGameEngines/Torque2D/blob/master/toybox/ToyAssets/1/assets/particles/bonfire.asset.taml)
 
 ### Graph Field Types
 
@@ -378,8 +385,8 @@ The ParticleAssetEmitter type exposes the following fields. Shown are the equiva
  * setImageFrame(integer)
  * getImageFrame()
 * **FrameName**
- * setImageFrameName(string)
- * getImageFrameName()
+ * setNamedImageFrame(string)
+ * getNamedImageFrame()
 * **RandomImageFrame**
  * setRandomImageFrame(bool)
  * getRandomImageFrame()
@@ -703,7 +710,7 @@ The following methods are available to configure graph fields for both ParticleA
 * getMaxValue()
 * getMinTime()
 * getMaxTime()
-* getFieldValue()
+* getFieldValueAtTime(time)
 * setRepeatTime()
 * getRepeatTime()
 * setValueScale()
@@ -712,6 +719,11 @@ The following methods are available to configure graph fields for both ParticleA
 The following methods are available for use only with a ParticleAssetEmitter:
 
 * getOwner()
+* isStaticMode()
+
+**isStaticMode()** answers whether the emitter is drawing a still frame from an image asset
+rather than playing an animation. You do not set it directly - it follows from whichever of
+`setImage` and `setAnimation` you called last, since each clears the other.
 
 Without going into detail on each of these calls as the relevant information can be found in the script-binding files referenced at the top of this document (also in the automatically produced reference documentation), an overview of creating a particle effect in TorqueScript can be shown.
 

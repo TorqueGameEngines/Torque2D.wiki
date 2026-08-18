@@ -18,12 +18,17 @@ The SceneObject type exposes the following fields in addition to those it inheri
  * setSceneLayer (int) / getSceneLayer
 * **SceneLayerDepth**
  * setSceneLayerDepth (float) / getSceneLayerDepth
+ * setSceneLayerDepthFront () / setSceneLayerDepthBack ()
+ * setSceneLayerDepthForward () / setSceneLayerDepthBackward ()
 * **SceneGroup**
  * setSceneGroup (int) / getSceneGroup
 * **Size**
  * setSize (float) / getSize
+ * setSizeX (float) / getSizeX  —  setSizeY (float) / getSizeY
+ * setWidth (float) / getWidth  —  setHeight (float) / getHeight
 * **Position**
  * setPosition (float) / getPosition
+ * getPositionX () / getPositionY ()
 * **Angle**
  * setAngle (float) / getAngle
 * **FixedAngle**
@@ -76,6 +81,7 @@ The SceneObject type exposes the following fields in addition to those it inheri
  * setAlphaTest (float) / getAlphaTest
 * **SortPoint**
  * setSortPoint (float) / getSortPoint
+ * setSortPointX (float) / getSortPointX  —  setSortPointY (float) / getSortPointY
 * **RenderGroup**
  * setRenderGroup (string) / getRenderGroup
 * **UseInputEvents**
@@ -111,17 +117,37 @@ There are 32 scene layers available in Torque 2D numbered from 0 to 31. This con
 
 ### SceneLayerDepth
 
+Where the object sits *within* its scene layer. SceneLayer decides which of the 32 layers
+an object is drawn in; SceneLayerDepth decides the order of the objects inside that one
+layer. A lower depth draws in front.
+
+You usually don't want to pick a number. Four methods move an object relative to whatever
+else is already in the layer, which is what you actually mean most of the time:
+
+* **setSceneLayerDepthFront()** - Move to the very front of this layer.
+* **setSceneLayerDepthBack()** - Move to the very back of this layer.
+* **setSceneLayerDepthForward()** - Move one place forward, in front of whichever object was
+  immediately ahead.
+* **setSceneLayerDepthBackward()** - Move one place back.
+
+Each returns true if it actually moved the object — an object already at the front reports
+false when you send it forward again.
+
+This is the "bring to front / send to back" you'd find in a drawing program. Picking up a
+card in a card game, or having a character walk in front of another, is this and not a
+layer change.
+
 ### SceneGroup
 
 ### Size (float)
 
 ### Position (float)
 
-See the [Physics Guide](Physics-Guide) for more information on this field.
+See the [Physics Guide](Physics-guide) for more information on this field.
 
 ### Angle (float)
 
-See the [Physics Guide](Physics-Guide) for more information on this field.
+See the [Physics Guide](Physics-guide) for more information on this field.
 
 ### FixedAngle (bool)
 
@@ -129,39 +155,39 @@ This field determines whether the angle (specified in the Angle field) stays fix
 
 ### BodyType (enum)
 
-The body type of the object is used for the physics simulation. You can choose between static, dynamic, and kinematic. The default body type is dynamic. See the [Physics Guide](Physics-Guide) for more information on this field.
+The body type of the object is used for the physics simulation. You can choose between static, dynamic, and kinematic. The default body type is dynamic. See the [Physics Guide](Physics-guide) for more information on this field.
 
 ### Active (bool)
 
-This field determines whether the object is part of the physics simulation or not. Default is true (i.e. active). See the [Physics Guide](Physics-Guide) for more information on this field.
+This field determines whether the object is part of the physics simulation or not. Default is true (i.e. active). See the [Physics Guide](Physics-guide) for more information on this field.
 
 ### Awake
 
-Physics bodies have the ability to be either awake or asleep. The default condition is for the object to be awake. See the [Physics Guide](Physics-Guide) for more information on this field.
+Physics bodies have the ability to be either awake or asleep. The default condition is for the object to be awake. See the [Physics Guide](Physics-guide) for more information on this field.
 
 ### Bullet
 
-See the [Physics Guide](Physics-Guide) for more information on this field.
+See the [Physics Guide](Physics-guide) for more information on this field.
 
 ### SleepingAllowed
 
-See the [Physics Guide](Physics-Guide) for more information on this field.
+See the [Physics Guide](Physics-guide) for more information on this field.
 
 ### CollisionGroups
 
-See the [Physics Guide](Physics-Guide) for more information on this field.
+See the [Physics Guide](Physics-guide) for more information on this field.
 
 ### CollisionLayers
 
-See the [Physics Guide](Physics-Guide) for more information on this field.
+See the [Physics Guide](Physics-guide) for more information on this field.
 
 ### CollisionSuppress
 
-See the [Physics Guide](Physics-Guide) for more information on this field.
+See the [Physics Guide](Physics-guide) for more information on this field.
 
 ### GatherContacts
 
-See the [Physics Guide](Physics-Guide) for more information on this field.
+See the [Physics Guide](Physics-guide) for more information on this field.
 
 ### DefaultDensity
 
@@ -179,7 +205,7 @@ See the [Physics Guide](Physics-Guide) for more information on this field.
 
 ### GravityScale
 
-See the [Physics Guide](Physics-Guide) for more information on this field.
+See the [Physics Guide](Physics-guide) for more information on this field.
 
 ### Visible
 
@@ -323,7 +349,7 @@ There are nearly 200 script methods available to configure and control a SceneOb
 
 1 field has 10 different methods associated with it. Not all fields have this many variants though.
 
-Another category of methods that fall under the SceneObject domain have to do with collision shapes and their properties. See the [Physics Guide](Physics-Guide) for more details on how to setup collision shapes and use them.
+Another category of methods that fall under the SceneObject domain have to do with collision shapes and their properties. See the [Physics Guide](Physics-guide) for more details on how to setup collision shapes and use them.
 
 The following is a non-exhaustive list of methods that are available to use that don't fall into the above catagories:
 
@@ -350,3 +376,90 @@ Sets debug flags for the object to off as determined by the enum.
 ### safeDelete ()
 
 Safely deletes the object.
+
+## Size, area and bounds
+
+`Size` sets how big an object is, but there are several ways to ask where its edges
+actually are. All of these work in **world units**, not pixels.
+
+### getWidth () / getHeight ()
+
+The object's width or height on its own. `setWidth (float)` and `setHeight (float)` change
+one without disturbing the other — handy when only one dimension should follow something.
+
+`getSizeX` / `getSizeY` and `setSizeX` / `setSizeY` are the same thing under different
+names; both pairs exist and either is fine.
+
+### getAutoSizing ()
+
+Whether the object works out its own size. Some objects do — a Sprite showing an image, for
+instance, can take its size from the image. **You cannot set the size of an object that
+sizes itself**, so if `setSize` appears to do nothing, ask this first.
+
+### getArea () / setArea (x1, y1, x2, y2)
+
+The object's rectangle, given as two corners rather than a position and a size.
+`getArea` returns all four numbers as `"x1 y1 x2 y2"`; `getAreaMin` returns just the lower
+left corner and `getAreaMax` just the upper right.
+
+Setting the area positions *and* sizes the object in one call, which is convenient when you
+know where the corners should land — fitting an object to a room, say.
+
+### getAABB ()
+
+The object's **axis-aligned bounding box**: the smallest upright rectangle that still
+contains the object once it has been rotated. Returned as `"lowerX lowerY upperX upperY"`.
+
+A rotated object's area and its bounding box are different rectangles — turn a long thin
+object 45 degrees and its bounding box grows even though the object hasn't. This is the one
+to use for rough "are these two anywhere near each other" tests.
+
+## Asking about points and shapes
+
+### getIsPointInOOBB (worldX, worldY)
+
+Whether a world point is inside the object's **oriented** bounding box — the rectangle that
+turns with the object, unlike `getAABB`. True or false.
+
+### getIsPointInCollisionShape (shapeIndex, worldX, worldY)
+
+Whether a world point is inside one particular collision shape. More precise than the
+box test above, since it uses the real shape.
+
+### getCollisionShapeArea (shapeIndex)
+
+How much area one collision shape covers. See the
+[Physics Guide](Physics-guide) for how shapes are created and numbered.
+
+### clearCollisionShapes ()
+
+Deletes every collision shape on the object at once, rather than removing them one at a
+time.
+
+## Physical properties
+
+These come from the physics simulation, so they only mean anything once the object is in a
+Scene. **Both return zero for an object that isn't**, which is the usual explanation for a
+surprising zero.
+
+### getMass ()
+
+The total mass of the body, worked out from its collision shapes and their densities. An
+object with no collision shapes has no mass.
+
+### getInertia ()
+
+How much the body resists being spun, around its own origin (in Kg-m²). The rotational
+equivalent of mass.
+
+## Sounds and attached controls
+
+### getSoundsCount ()
+
+How many sounds are currently attached to and playing from this object.
+
+### detachAllGuiControls ()
+
+Removes every GUI control attached to the object in one call. Useful when tearing an object
+down — see `onRemove` in
+[the TorqueScript conventions](https://github.com/TorqueGameEngines/Torque2D/blob/master/TORQUE_SCRIPT.md).

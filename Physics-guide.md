@@ -56,7 +56,7 @@ Whilst this information is hardly critical in using the API, it's good to unders
 
 # Prerequisite Knowledge
 
-This document assumes knowledge of both the [Scene](Scene-Guide) and [Scene Objects](Scene-Objects-Guide).  Also note that where possible both a method(s) and a field is shown however, if a field is available then an equivalent set/get method will be available with the same name prefixed with "set" or "get" appropriately.
+This document assumes knowledge of both the [Scene](Scene-Guide) and [Scene Objects](SceneObject-Guide).  Also note that where possible both a method(s) and a field is shown however, if a field is available then an equivalent set/get method will be available with the same name prefixed with "set" or "get" appropriately.
 
 # TorqueScript Bindings
 
@@ -410,8 +410,8 @@ After you create a collision shapes, many of their properties are immutable but 
     * getChainCollisionShapeAdjacentStart(index)
     * getChainCollisionShapeAdjacentEnd(index)
 * Edge
-    * getEdgeCollisionShapePointCount(index)
-    * getEdgeCollisionShapeLocalPoint(index)
+    * getEdgeCollisionShapeLocalPositionStart(index)
+    * getEdgeCollisionShapeLocalPositionEnd(index)
     * getEdgeCollisionShapeHasAdjacentStart(index)
     * getEdgeCollisionShapeHasAdjacentEnd(index)
     * getEdgeCollisionShapeAdjacentStart(index)
@@ -983,5 +983,5 @@ These limitations relate directly to the limitations of Box2D itself and are doc
 
 * [Box2D Homepage](http://box2d.org/)
 * [Box2D Manual](http://box2d.org/manual.pdf)
-* [Box2D FAQ](http://code.google.com/p/box2d/wiki/FAQ)
+* [Box2D FAQ](https://box2d.org/documentation/) — the FAQ moved with the rest of the docs when Box2D left Google Code, which shut down in 2016.
 * [Box2D Tutorials](http://www.iforce2d.net/b2dtut/introduction)
