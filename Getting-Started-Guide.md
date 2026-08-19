@@ -8,7 +8,7 @@ hour, but every line of it does something you can see.
 
 _This guide covers version 4.0 Early Access 4._
 
-> **[SCREENSHOT: the finished game — hero, coins, blocks and the coin counter — 1280px wide]**
+![CoinCapture: the hero, the coins, the crates and the coin counter](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/finished-game.png)
 
 # How the guide is arranged
 
@@ -97,7 +97,7 @@ on macOS. Run the program.
 A grid of cards appears. This is the **Project Selector**, and it is what Torque2D shows
 instead of starting a game: the engine does not contain a game, it runs one.
 
-> **[SCREENSHOT: the Project Selector showing the PlanetX, Toy Box and New Project cards — 1280px wide]**
+![The Project Selector, with a card for every project folder beside the program](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/project-selector.png)
 
 There are three cards. **PlanetX** is a complete little game, and it is the one you want.
 **Toy Box** is a shelf of thirty-odd small demonstrations, one engine feature each — worth a
@@ -110,7 +110,7 @@ ones it finds.
 
 Click **PlanetX**, then **START 1 PLAYER**.
 
-> **[SCREENSHOT: PlanetX in play — the spaceman, the terrain and an alien swarm — 1280px wide]**
+![PlanetX in play: the spaceman, the terrain, and a nest of aliens closing in](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/planetx-in-play.png)
 
 Your rocket came down on the wrong side of the planet, and somewhere out there is the crystal
 you landed for.
@@ -217,19 +217,27 @@ and the Gui Editor. It always opens on the Console. Press **Ctrl + ~** again to 
 and again to bring it back. That is the door to every tool in the engine, and you will be using
 it for the rest of the guide.
 
-> **[SCREENSHOT: the Console tab over a running level, showing PlanetX's boot messages — 1280px wide]**
+![The Console tab over a running level, showing PlanetX writing to the log](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/console-over-level.png)
 
 ### What it has already been telling you
 
 Most of the screen is the log, and PlanetX has been writing to it since you started. Scroll
-back and you will find lines like these:
+back to where the level began and you will find this:
 
 ```
-PlanetX: level seed 481233
-PlanetX: terrain built in 92 ms
-PlanetX: 47 bugs spawned
-PlanetX: level 1 started - 168 scene objects
+PlanetX: difficulty for level 1 - hp 3 speed 7 damage 10 threshold 0.699999988
+PlanetX: level seed 117650
+PlanetX: terrain built in 529 ms
+PlanetX: objectives 100.169853 apart
+PlanetX: 52 bugs spawned
+PlanetX: 3 brutes spawned
+PlanetX: level 1 started - 111 scene objects
 ```
+
+**Your numbers will not be these**, and that is the point of the second line. Every level is
+built from a fresh random seed, so the seed, how long the terrain took, how far apart the rocket
+and the crystal landed, how many aliens turned up and how many objects that adds up to are
+different every single time you press START. Only the shape of the block stays put.
 
 None of that is the engine talking. Those lines are in PlanetX's own script files, put there by
 whoever wrote them so they could see what their game was doing. You will be adding lines
@@ -523,7 +531,7 @@ that file is waiting.
 Press **Ctrl + ~**, then **Torque2D → Close Project**. You are back at the Project Selector.
 Click the **New Project** card.
 
-> **[SCREENSHOT: the New Project dialog with the CoinCapture fields filled in — 1280px wide]**
+![The New Project dialog with the CoinCapture fields filled in](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/new-project-dialog.png)
 
 Six boxes. Fill them in like this:
 
@@ -564,8 +572,6 @@ CoinCapture/                    PlanetX/
 └── CoinCaptureGame/            ├── themes/
                                 └── PlanetXGame/
 ```
-
-> **[SCREENSHOT: the CoinCapture folder tree beside PlanetX's — 1280px wide]**
 
 **PlanetX is your project plus one extra folder and a lot of files.** That is the whole
 difference. Whatever you are looking at in the demo, there is a place for the same thing in
@@ -622,7 +628,7 @@ live, and importing modules from the library.
 
 ## Step 6 — A world you can see
 
-Open `CoinCapture/CoinCaptureGame/game.cs`. It is nine lines and it is the whole blank game.
+Open `CoinCapture/CoinCaptureGame/game.cs`. It is fourteen lines and it is the whole blank game.
 Replace it with this:
 
 ```cpp
@@ -697,7 +703,7 @@ GameScene.setDebugOn("fps");
 
 A frame counter appears in the corner. The world is running. There is nothing in it yet.
 
-### The three layers, outermost first
+### The three containers, outermost first
 
 This is the arrangement that confuses everyone, so here it is in the only order that works.
 
@@ -757,21 +763,21 @@ That folder already exists, and **where you put it matters** — more on that in
 Now press **Ctrl + ~** and pick the **Asset Manager** tab. This is the **Asset Manager editor**,
 and it is where the content of your game gets made.
 
-> **[SCREENSHOT: the Asset Manager editor's library with the new hero image asset — 1280px wide]**
-
 Go to **File → New Asset → Image Asset…**
 
-> **[SCREENSHOT: the New Image Asset dialog with hero.png chosen — 1280px wide]**
+![The New Image Asset dialog with hero.png chosen](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/new-image-asset-dialog.png)
 
 Three boxes:
 
 - **Image File** — press the button and pick your `hero.png`.
 - **Asset Name** — fills itself in as `hero` the moment you choose the file. Leave it.
-- **Target Module** — fills itself in as `CoinCaptureGame_1`, and you cannot type in it. **It is
+- **Target Module** — fills itself in as `CoinCaptureGame_1_1`, and you cannot type in it. **It is
   worked out from where the file sits.** A picture inside your game module's folder belongs to
   your game module; a picture on your desktop belongs to nothing, and Create stays greyed out.
 
 Press **Create**. The asset appears in the library on the left.
+
+![The Asset Manager editor, with the new hero image asset in the library](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/asset-library-hero.png)
 
 Now add one line to `Level::onAdd`, just before `Canvas.setContent`:
 
@@ -781,10 +787,91 @@ Now add one line to `Level::onAdd`, just before `Canvas.setContent`:
 
 Close the project, open it again. Your drawing is in the middle of your world.
 
+### Now put something behind him
+
+Your hero is standing on nothing. Draw a background — one wide picture, a whole screenful — and
+save it into `sprites/` as `background.png`.
+
+Make an image asset from it exactly as you did for the hero: **File → New Asset → Image Asset…**,
+choose the file, press **Create**. The same three boxes, and no surprises this time.
+
+Now put it in the world. Add this line **underneath** your hero line:
+
+```cpp
+    GameScene.add(new Sprite() { Image = "CoinCaptureGame:background"; Size = "60 45"; });
+```
+
+`Size = "60 45"` is not a guess. Step 6 said `setCameraSize(60, 45)`, so a sprite sixty units wide
+and forty-five tall is exactly one screenful — it fills the view and stops.
+
+Close the project, open it again. **Your hero is gone.**
+
+### Scene layers, and why he vanished
+
+He was not deleted. He is behind the background.
+
+Both sprites went into the world at the same depth, so the engine fell back on the only other
+thing it had to go on: which one was made last. The background was made last, so the background
+draws in front — and it is exactly the size of the screen, so it covers him completely.
+
+**A scene has thirty-two layers, numbered 0 to 31, and every object sits on one.** The engine
+draws layer 31 first and layer 0 last, which means:
+
+- **A bigger number is further back.** Layer 31 is the far distance; layer 0 is pressed up
+  against the glass.
+- **Everything starts on layer 0** unless you say otherwise — which is why your two sprites ended
+  up fighting over the same depth.
+
+Send the background to the back:
+
+```cpp
+    GameScene.add(new Sprite()
+    {
+        Image = "CoinCaptureGame:background";
+        Size = "60 45";
+        SceneLayer = 30;    // a big number is a long way back
+    });
+```
+
+Open it again. Hero on top of background, which is what you wanted a minute ago.
+
+> **The lesson is not "backgrounds need a layer".** It is that two objects on the same layer are
+> ordered by *which was created last*, and that is a miserable thing to depend on. It works right
+> up until something is created in a different order — a coin picked up and replaced, a level
+> built by a loop that runs the other way — and then things draw in front of other things for no
+> reason you can see. Anything whose depth you actually care about belongs on a layer of its own.
+
+Two smaller things while you are here:
+
+- **The background cannot be touched.** It has no collision shape, so your hero walks over it
+  rather than into it. Nothing in Torque2D collides until you give it a shape by hand — step 8
+  does that for the hero, step 10 for the coins and blocks.
+- **Layers are depth, not grouping.** Two objects sharing a layer are at the same distance from
+  the camera and nothing more.
+
+> **In PlanetX.** The same idea, with the numbers given names. `scripts/level.cs` opens with:
+>
+> ```cpp
+> $PlanetX::TileLayer   = 30;
+> $PlanetX::EntityLayer = 20;
+> $PlanetX::BulletLayer = 12;
+> $PlanetX::EffectLayer = 10;
+> ```
+>
+> Terrain at the back, the spaceman and the aliens in front of it, bullets in front of them,
+> explosions in front of everything. None of those numbers is an engine rule — they are four
+> choices made once and then used everywhere, so that no file has to remember what `30` meant.
+> Your game is small enough to write `30` with a comment beside it. When it stops being small, do
+> what PlanetX did.
+
+Hold on to that picture for step 12. The title screen wants a background too, and yours is
+already an asset.
+
 ### Assets, and asset ids
 
-You did not write a file path anywhere. You wrote **`CoinCaptureGame:hero`**, and that is how art
-is referred to everywhere in Torque2D: **`ModuleId:AssetName`**.
+You did not write a file path anywhere. You wrote **`CoinCaptureGame:hero`** and
+**`CoinCaptureGame:background`**, and that is how art is referred to everywhere in Torque2D:
+**`ModuleId:AssetName`**.
 
 What actually happened is that the dialog wrote a small file called `hero.image.taml` next to your
 PNG. That file is the **asset** — it says which picture to use and how to treat it. The PNG is
@@ -1293,7 +1380,7 @@ Turn this on in the console:
 GameScene.setDebugOn("collision");
 ```
 
-> **[SCREENSHOT: the game with collision shapes drawn over the art — 1280px wide]**
+![The same game with setDebugOn("collision"): the shapes are not the pictures](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/collision-shapes.png)
 
 Now you can see the shapes. A coin whose circle is twice the size of its art picks itself up from
 a stride away, and that looks exactly like a bug in your collision code. It is not; it is a
@@ -1355,9 +1442,22 @@ Then **File → New Asset → Animation Asset…**:
 - **Image Asset** — the one you just made.
 - **Target Folder** — leave it. It offers the folder your image is in, which is `sprites`, which
   your module already declares for `animation.taml`.
-- **Asset Name** — `heroWalk`.
+- **Asset Name** — `heroWalkAnim`. **Not `heroWalk`** — see the trap below.
+- **Target Module** — works itself out from the folder, exactly as it did for the image, and you
+  cannot type in it.
 
-> **[SCREENSHOT: the animation editor — palette, stage and timeline — 1280px wide]**
+> **A module has one namespace for every kind of asset, and this is where it bites.** You already
+> have an image asset called `heroWalk`. Call the animation `heroWalk` as well and the two are not
+> two things with the same name in different families — they are **one id with two claimants**, and
+> `CoinCaptureGame:heroWalk` answers with the image. `playAnimation` then fails with a line in the
+> console about failing to acquire the asset "or the correct asset type", which is a long way from
+> the word *name*, and you will not connect the two.
+>
+> The fix is a naming habit rather than a rule: the picture is `heroWalk`, the animation made from
+> it is `heroWalkAnim`. PlanetX does exactly this — `spacemanWalk` is the strip, `spacemanWalkAnim`
+> is the animation — and now you know what those four letters are for.
+
+![The animation editor: the palette of frames, the stage, and the timeline](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/animation-editor.png)
 
 The preview splits into three: a **stage** in the middle that plays, a **palette** on the right
 holding every frame the image has, and a **timeline** along the bottom. Drag frames from the
@@ -1390,7 +1490,7 @@ never get past the first frame. That is what the `moving` flag is for:
 
     if (!%this.moving)
     {
-        %this.playAnimation("CoinCaptureGame:heroWalk");
+        %this.playAnimation("CoinCaptureGame:heroWalkAnim");
         %this.moving = true;
     }
 ```
@@ -1426,7 +1526,7 @@ Asset** to start from, because particles are made of pictures. A small bright bl
 > and is gone tomorrow, with no error. This is the same trap as step 7 and it is the one that
 > catches people twice.
 
-> **[SCREENSHOT: the particle editor with its emitter graphs — 1280px wide]**
+![The particle editor, showing an emitter’s alpha curve as draggable points](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/particle-editor.png)
 
 Most of a particle emitter is not numbers but **curves**: size over a particle's life, color over
 its life, how many come out over time. You drag points around and the effect replays as you go.
@@ -1479,10 +1579,12 @@ Your game starts the instant it loads. Put a title screen in front of it.
 
 Press **Ctrl + ~** and pick the **Gui Editor** tab.
 
-> **[SCREENSHOT: the Gui Editor with the CoinCapture title screen open — 1280px wide]**
+![The Gui Editor with the title screen open, and the Command field on the START button](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/gui-editor-title-screen.png)
 
-Drag a sprite control onto the canvas for a background, and three buttons on top of it. Type their
-captions. Then, for the first one, find **Command** in the properties pane and type:
+Drag a **sprite control** onto the canvas for a background, and three buttons on top of it. Set the
+sprite's **Image** to `CoinCaptureGame:background` — the same picture that is already sitting behind
+your hero, earning its keep a second time. Type the buttons' captions. Then, for the first one, find
+**Command** in the properties pane and type:
 
 ```
 CoinCaptureGame.startGame();
@@ -1490,6 +1592,14 @@ CoinCaptureGame.startGame();
 
 Give the root control a name while you are there — the name field is at the top of the properties
 pane — and save with **Ctrl + S** as **TAML**, into `CoinCaptureGame/gui/titleGui.gui.taml`.
+
+> **Find `ClampImage` on that sprite and turn it off.** It is on by default, and on means an image
+> bigger than the control gets pinned to the top-left corner — you see the top-left corner of your
+> picture, blown up, with the rest cropped off the right and the bottom. Turned off, the control
+> centers the image instead and trims the overflow evenly from both sides, which is what you want
+> from a background almost every time. This is not a rule you have to remember so much as a symptom
+> to recognize: **a background that looks wrongly zoomed and shoved into a corner is `ClampImage`.**
+> PlanetX's title screen is a `GuiSpriteCtrl` with `clampImage="false"` for exactly this reason.
 
 That is as much of the Gui Editor as this guide is going to teach you, because the
 **[Gui Editor Guide](Gui-Editor-Guide)** is current, thorough and written for you. This step's job
@@ -1557,7 +1667,7 @@ canvas from your title to your world.
 
 Run it. Your title screen. Click Start and the game begins.
 
-> **[SCREENSHOT: the CoinCapture title screen — 1280px wide]**
+![The finished title screen, running](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/title-screen.png)
 
 ### What that showed you
 
