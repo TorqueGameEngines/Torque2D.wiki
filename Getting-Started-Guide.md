@@ -1530,7 +1530,7 @@ Then **File → New Asset → Animation Asset…**:
 > it is `heroWalkAnim`. PlanetX does exactly this — `spacemanWalk` is the strip, `spacemanWalkAnim`
 > is the animation — and now you know what those four letters are for.
 
-![The animation editor: the palette of frames, the stage, and the timeline](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/animation-editor.png)
+![The animation editor: the eight-frame walk strip as palette, stage and timeline](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/animation-editor.png)
 
 The preview splits into three: a **stage** in the middle that plays, a **palette** on the right
 holding every frame the image has, and a **timeline** along the bottom. Drag frames from the
@@ -1619,7 +1619,7 @@ Asset** to start from, because particles are made of pictures. A small bright bl
 > and is gone tomorrow, with no error. This is the same trap as step 7 and it is the one that
 > catches people twice.
 
-![The particle editor, showing an emitter’s alpha curve as draggable points](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/particle-editor.png)
+![The particle editor: the coin burst’s red, green and blue curves over the gradient they add up to](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/particle-editor.png)
 
 Most of a particle emitter is not numbers but **curves**: size over a particle's life, color over
 its life, how many come out over time. You drag points around and the effect replays as you go.
