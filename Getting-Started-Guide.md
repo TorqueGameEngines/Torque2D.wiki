@@ -716,7 +716,7 @@ position and a size in pixels — but what it draws is a view of a world.
 
 **Scene** is the world. It is measured in **world units, not pixels**. `setCameraSize(60, 45)`
 does not mean 60 pixels; it means *sixty units of world fit across this window*. Make a sprite
-`3 3` and it is a twentieth of the screen wide, whatever resolution the player is running.
+`6 6` and it is a tenth of the screen wide, whatever resolution the player is running.
 
 Two smaller things went past without comment:
 
@@ -728,6 +728,46 @@ Two smaller things went past without comment:
   same way, `PlanetXScene` and `PlanetXWindow`. Step 9 leans on this hard.
 - **`Profile = "BaseEmptyProfile"`** tells a control to draw nothing — no fill, no border. It is a
   name out of your project's theme, the one that was copied into `CoinCapture/themes` in step 5.
+
+### The one line everybody needs: someone will resize the window
+
+Drag the corner of the window and your world **stretches**. Everything goes oval. That is not a
+bug you have introduced — it follows from what you just wrote. `setCameraSize(60, 45)` says *fit
+sixty by forty-five units into this window*, and if the window stops being the shape those numbers
+assume, sixty by forty-five gets squashed into the new shape to fit.
+
+The fix is to stop treating both numbers as fixed. Keep the **height** and work the **width** out
+from the window's shape, so resizing shows more or less of the world instead of distorting it. Add
+this to the bottom of `level.cs`:
+
+```cpp
+/// Engine callback: fires on every live window resize.
+function GameWindow::onExtentChange(%this)
+{
+    %extent = Canvas.extent;
+    %aspect = %extent.x / %extent.y;
+
+    %camera = %this.getCameraSize();
+    %camera.x = %camera.y * %aspect;
+    %this.setCameraSize(%camera);
+}
+```
+
+Run it and drag the window around. Wide window, more world across; tall window, less. Nothing
+stretches.
+
+Three things are worth noticing, because you will use all of them again:
+
+- **`onExtentChange` is an engine callback**, like `onAdd`. Nobody calls it; the engine does, every
+  time the control's size changes. You are not polling anything.
+- **`GameWindow::` works because you named the window.** `new SceneWindow(GameWindow)` in the code
+  above is what made `GameWindow` somewhere to keep methods. Step 8 is entirely about this and will
+  say it properly — for now, take it that naming a thing lets you write methods on it.
+- **A vector answers to `.x` and `.y`.** `Canvas.extent` is the string `"1024 768"`, and `%extent.x`
+  is 1024. Handy, and used everywhere in the demo games.
+
+> **In PlanetX.** The same method, in its own file — `sceneWindow.cs`, 21 lines. Yours is four
+> lines shorter because PlanetX also stops the camera showing you the edge of the world.
 
 ### There is no scene editor
 
@@ -743,9 +783,7 @@ would place nothing by hand.
 [GUI Guide's SceneWindow section](GUI-Guide#scenewindow) for the camera.
 
 > **In PlanetX.** `level.cs::buildScene` (35 lines) is this exact code with three more lines:
-> sorting, and a limit that stops the camera showing you the edge of the world. `sceneWindow.cs`
-> (21 lines) is the small refinement that keeps the view from stretching when the window is
-> resized.
+> sorting, and a limit that stops the camera showing you the edge of the world.
 
 ---
 
@@ -782,7 +820,7 @@ Press **Create**. The asset appears in the library on the left.
 Now add one line to `Level::onAdd`, just before `Canvas.setContent`:
 
 ```cpp
-    GameScene.add(new Sprite() { Image = "CoinCaptureGame:hero"; Size = "3 3"; });
+    GameScene.add(new Sprite() { Image = "CoinCaptureGame:hero"; Size = "6 6"; });
 ```
 
 Close the project, open it again. Your drawing is in the middle of your world.
@@ -949,11 +987,13 @@ its methods live.** Make `scripts/hero.cs`:
 
 function TheHero::onAdd(%this)
 {
-    %this.setSize("3 3");
+    %this.setSize("6 6");
     %this.setImage("CoinCaptureGame:hero");
 
-    // A round body, so corners do not catch on things.
-    %this.createCircleCollisionShape(1);
+    // A round body, so corners do not catch on things. Smaller than the picture
+    // on purpose: a character whose shape covers every pixel of their art snags
+    // on things that looked like a clear gap.
+    %this.createCircleCollisionShape(2);
 
     // Never spin. Being shoved by physics should not leave the art at an angle.
     %this.setFixedAngle(true);
@@ -1493,11 +1533,31 @@ never get past the first frame. That is what the `moving` flag is for:
         %this.playAnimation("CoinCaptureGame:heroWalkAnim");
         %this.moving = true;
     }
+
+    // You drew one direction. This is the other one.
+    if (%x < 0)
+        %this.setFlipX(true);
+    else if (%x > 0)
+        %this.setFlipX(false);
 ```
 
 **`playAnimation`, not `setAnimation`.** The method that starts an animation on a sprite is called
 `playAnimation`; `setImage` is how you go back to a still frame. (There is also an `Animation`
 field you can set in a `new{}` block, which is the same thing said at creation time.)
+
+**You only have to draw one direction.** Your strip walks to the right; `setFlipX(true)` mirrors
+the sprite and it walks to the left, using the same frames and costing nothing. This is why almost
+no 2D game ships a mirrored copy of its walk cycle.
+
+Note what the `else if` is for. Testing `%x < 0` and `%x > 0` separately, rather than
+`setFlipX(%x < 0)`, means that **walking straight up or down leaves the facing alone** — with `%x`
+at zero neither branch runs. Write it the short way and your character snaps to face right every
+time they walk vertically, which looks like a bug because it is one.
+
+> **In PlanetX.** The spaceman does the same thing, one layer up: he is a `CompositeSprite`, so his
+> body sprite is picked out by name first — `selectSpriteName("body")` and then
+> `setSpriteFlipX(...)` — and he faces the mouse rather than his direction of travel, because he
+> can walk one way while shooting another.
 
 ### (b) A sound
 
@@ -1687,6 +1747,17 @@ and noticing that is most of what makes an engine feel learnable rather than mem
 **theme**, the `themes` folder copied in at step 5 — a matched set of fills, borders and fonts, so
 that a button you drop in belongs with everything else. `Profile = "BaseEmptyProfile"` back in step
 6 was reaching into the same place.
+
+It is also the first thing that will stop looking like *your* game. The theme you were given is the
+editor's own, and it is deliberately neutral — which beside your art will read as a stock dialog
+sitting on top of a painting. Changing that is not a code job: themes are edited in the **Profile
+Editor**, inside the Gui Editor, where you pick the fills, borders, fonts and cursors once and
+every control in the project follows. Retheming three buttons to match your background takes a few
+minutes and does more for how finished the game looks than anything else in this step.
+
+**Hands off to:** the **[Gui Editor Guide](Gui-Editor-Guide)** — it covers the Profile Editor, what
+a profile is made of, and how a theme is applied to a whole Gui at once. That guide is current and
+thorough; this one is not going to try to teach it in a paragraph.
 
 > **In PlanetX.** `gui/titleScreen.cs` is 37 lines — very nearly the file you just wrote — and
 > `gui/titleGui.gui.taml` is what its editor wrote. Read the two together; it is the clearest
