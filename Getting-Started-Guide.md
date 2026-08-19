@@ -1625,13 +1625,20 @@ part of him on the same floor as the crate — and with as little of himself as 
 with, because every extra inch is a gap he cannot walk through.
 
 The shadow under him is about **52 by 28 pixels**, centred, sitting 8 pixels up from the bottom of
-the picture. In units, that is a flat oval roughly `2.4 x 1.3` about 1.9 below his middle. The
-smallest honest circle in there has a radius of about half the short side:
+the picture. In units, that is a flat oval roughly `2.4 x 1.3` about 1.9 below his middle:
 
 ```cpp
     // A small circle at his feet, not a big one around his body.
-    %this.createCircleCollisionShape(0.65, 0, -1.9);
+    %this.createCircleCollisionShape(0.8, 0, -1.9);
 ```
+
+`0.8` is a judgement rather than a measurement, and it is worth knowing which way to lean. Half the
+shadow's short side — about `0.65` — is the smallest that could be called honest, and it plays
+*slippery*: the hero squeezes through gaps that look too narrow for him, which reads as him being
+insubstantial. Much bigger and he stops at gaps that look passable, which is worse, because a
+player will try again and blame you. `0.8` still sits well inside the shadow's width. **Play it and
+adjust it**; this is a number you tune by walking around, not by measuring, and the debug view
+exists so you can see what you are tuning.
 
 The two extra numbers are a **local offset** — where in the picture to put the shape. Every
 `create...CollisionShape` takes them, and almost every one you write in a top-down game will use
@@ -1644,11 +1651,20 @@ the rest is the front face you should be able to walk behind:
     %this.createPolygonBoxCollisionShape(4, 2, 0, -1);
 ```
 
-And the coin's sensor moves down to where the coin lies:
+**The coin does not get one, and that is worth a sentence.** Its sensor stays exactly where it
+started, at the middle of its own picture:
 
 ```cpp
-    %this.createCircleCollisionShape(0.75, 0, -0.5);
+    %this.createCircleCollisionShape(0.75);
 ```
+
+The hero and the crate both needed moving because both are drawn *standing up* — a figure seen
+from above still has a body above the feet that carry it, and a crate has a front face you should
+be able to walk behind. A coin has neither. It lies flat on the ground, so the whole picture is
+already the part on the floor and there is nothing to walk behind. Its middle is its footprint.
+
+It still gets a **sort point**, though — that is a different question, and one it does have an
+answer to.
 
 Turn the shapes on with `GameScene.setDebugOn("collision")` and walk around.
 
