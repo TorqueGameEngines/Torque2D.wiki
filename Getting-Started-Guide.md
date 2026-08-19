@@ -573,8 +573,6 @@ CoinCapture/                    PlanetX/
                                 └── PlanetXGame/
 ```
 
-> **[SCREENSHOT: the CoinCapture folder tree beside PlanetX's — 1280px wide]**
-
 **PlanetX is your project plus one extra folder and a lot of files.** That is the whole
 difference. Whatever you are looking at in the demo, there is a place for the same thing in
 yours.
