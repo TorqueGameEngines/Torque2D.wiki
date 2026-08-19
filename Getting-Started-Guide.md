@@ -655,6 +655,9 @@ Make a folder called `scripts` inside `CoinCaptureGame`, and in it a file called
 
 function Level::onAdd(%this)
 {
+    // The look every control in this level wears. See below.
+    %theme = $CoinCapture::Theme;
+
     // The world. Top-down, so there is no "down" for things to fall towards.
     new Scene(GameScene);
     GameScene.setGravity(0, 0);
@@ -662,7 +665,7 @@ function Level::onAdd(%this)
     // The screen. Everything the player sees hangs off this one control.
     new GuiControl(GameRoot)
     {
-        Profile = "BaseEmptyProfile";
+        Profile = %theme.getProfile("empty");
         HorizSizing = "relative";
         VertSizing = "relative";
         Position = "0 0";
@@ -672,7 +675,7 @@ function Level::onAdd(%this)
     // The camera: a control that shows you part of the world.
     new SceneWindow(GameWindow)
     {
-        Profile = "BaseEmptyProfile";
+        Profile = %theme.getProfile("empty");
         HorizSizing = "relative";
         VertSizing = "relative";
         Position = "0 0";
@@ -726,8 +729,32 @@ Two smaller things went past without comment:
   the name `GameScene`, and from that point on any file — and the console — can say
   `GameScene.something()` with no variable to carry around. PlanetX names its scene and window the
   same way, `PlanetXScene` and `PlanetXWindow`. Step 9 leans on this hard.
-- **`Profile = "BaseEmptyProfile"`** tells a control to draw nothing — no fill, no border. It is a
-  name out of your project's theme, the one that was copied into `CoinCapture/themes` in step 5.
+- **`%theme.getProfile("empty")` is how a control gets its look.** A **profile** is one control's
+  appearance — fill, border, font. They come in a **theme**, the matched set copied into
+  `CoinCapture/themes` in step 5, and you ask a theme for one **by category**: `"empty"` draws
+  nothing at all, which is what you want for a container and for a camera. Others you will meet are
+  `"label"`, `"panel"`, `"button"` and `"progress"`.
+
+That `$CoinCapture::Theme` needs to exist before any of this runs, so put it at the top of
+`game.cs`, above the functions:
+
+```cpp
+/// The look this game wears. AppCore reads every .taml in CoinCapture/themes and
+/// each one becomes an object named after itself, so this is the one place the
+/// game says which theme it uses.
+$CoinCapture::Theme = "Base";
+```
+
+`Base` is the stock theme your project was created with. **When you make your own in step 12, this
+one line is what changes** — not every control in every file.
+
+> **Why not just write the profile's name?** You can: `Profile = "BaseLabelProfile";` works today.
+> It stops working the moment you make your own theme, because that name belonged to the old one —
+> and it does not fail loudly. The control quietly falls back to the engine's bare default, which
+> for a label means unstyled text and for a progress bar means **an invisible bar**. Asking a theme
+> for a category instead survives being rethemed. The
+> [GUI Guide](GUI-Guide#a-word-about-themes) covers this in two paragraphs if you want the longer
+> version.
 
 ### The one line everybody needs: someone will resize the window
 
@@ -1641,14 +1668,31 @@ Press **Ctrl + ~** and pick the **Gui Editor** tab.
 
 ![The Gui Editor with the title screen open, and the Command field on the START button](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/gui-editor-title-screen.png)
 
-Drag a **sprite control** onto the canvas for a background, and three buttons on top of it. Set the
+Drag a **sprite control** onto the canvas for a background, and two buttons on top of it. Set the
 sprite's **Image** to `CoinCaptureGame:background` — the same picture that is already sitting behind
-your hero, earning its keep a second time. Type the buttons' captions. Then, for the first one, find
-**Command** in the properties pane and type:
+your hero, earning its keep a second time. Caption the buttons **START** and **QUIT**.
+
+Now give each one a **Command**, the field in the properties pane that says what the button does.
+For START:
 
 ```
 CoinCaptureGame.startGame();
 ```
+
+and for QUIT:
+
+```
+quit();
+```
+
+**A command is just script.** `CoinCaptureGame.startGame()` is a method on your own game object;
+`quit()` is a function the engine has always had. The button neither knows nor cares which — it
+runs the text, exactly as if you had typed it into the console back in step 3. Anything you can
+type there, a button can do.
+
+Two buttons rather than a row of them, because **every button on a title screen is a promise.** A
+QUIT that does not quit is the kind of small lie players notice immediately and forgive slowly, and
+it costs one word to keep. Add more when you have more to offer.
 
 Give the root control a name while you are there — the name field is at the top of the properties
 pane — and save with **Ctrl + S** as **TAML**, into `CoinCaptureGame/gui/titleGui.gui.taml`.
@@ -1745,8 +1789,8 @@ and noticing that is most of what makes an engine feel learnable rather than mem
 
 **Your buttons already look right and you did nothing to make them.** That is your project's
 **theme**, the `themes` folder copied in at step 5 — a matched set of fills, borders and fonts, so
-that a button you drop in belongs with everything else. `Profile = "BaseEmptyProfile"` back in step
-6 was reaching into the same place.
+that a button you drop in belongs with everything else. `%theme.getProfile("empty")` back in step 6
+was reaching into the same place; the editor is doing it for you here.
 
 It is also the first thing that will stop looking like *your* game. The theme you were given is the
 editor's own, and it is deliberately neutral — which beside your art will read as a stock dialog
@@ -1754,6 +1798,12 @@ sitting on top of a painting. Changing that is not a code job: themes are edited
 Editor**, inside the Gui Editor, where you pick the fills, borders, fonts and cursors once and
 every control in the project follows. Retheming three buttons to match your background takes a few
 minutes and does more for how finished the game looks than anything else in this step.
+
+When you do make one, **change `$CoinCapture::Theme` in `game.cs` to its name** and everything you
+have written follows it — that is what asking for profiles by category bought you back in step 6.
+The one thing that will not follow is any control you already placed in the Gui Editor, because the
+editor wrote a specific profile into the file; the **Set Theme** button re-skins a whole screen at
+once and is there for exactly this.
 
 **Hands off to:** the **[Gui Editor Guide](Gui-Editor-Guide)** — it covers the Profile Editor, what
 a profile is made of, and how a theme is applied to a whole Gui at once. That guide is current and
@@ -1779,10 +1829,12 @@ Make `scripts/hud.cs`:
 
 function Hud::onAdd(%this)
 {
+    %theme = $CoinCapture::Theme;
+
     // Full-screen, ON TOP of the scene window - so it must not eat the mouse.
     %this.panel = new GuiControl()
     {
-        Profile = "BaseEmptyProfile";
+        Profile = %theme.getProfile("empty");
         HorizSizing = "relative";
         VertSizing = "relative";
         Position = "0 0";
@@ -1791,26 +1843,37 @@ function Hud::onAdd(%this)
     };
     GameRoot.add(%this.panel);
 
-    %this.label = new GuiControl()
+    // Something for the readout to sit on.
+    %this.backing = new GuiControl()
     {
-        Profile = "BaseLabelProfile";
+        Profile = %theme.getProfile("panel");
         HorizSizing = "right";
         VertSizing = "bottom";
-        Position = "20 16";
+        Position = "16 16";
+        Extent = "272 84";
+    };
+    %this.panel.add(%this.backing);
+
+    %this.label = new GuiControl()
+    {
+        Profile = %theme.getProfile("label");
+        HorizSizing = "right";
+        VertSizing = "bottom";
+        Position = "16 10";
         Extent = "220 30";
         Text = "COINS 0 / 0";
     };
-    %this.panel.add(%this.label);
+    %this.backing.add(%this.label);
 
     %this.bar = new GuiProgressCtrl()
     {
-        Profile = "BaseProgressProfile";
+        Profile = %theme.getProfile("progress");
         HorizSizing = "right";
         VertSizing = "bottom";
-        Position = "20 50";
+        Position = "16 46";
         Extent = "240 20";
     };
-    %this.panel.add(%this.bar);
+    %this.backing.add(%this.bar);
     %this.bar.setProgress(0);
 }
 
@@ -1851,6 +1914,13 @@ Add the `exec` line. Run it. The counter moves as you play.
 
 **GUI can sit on top of a scene window** because both are controls and the scene window is nothing
 special. Add it to `GameRoot` after the window and it is drawn over it.
+
+**The backing panel is not decoration.** A theme's text colors were chosen to sit on that theme's
+own surfaces — its panels and windows — not on top of whatever your game happens to be drawing
+underneath. Put a label straight onto the world and it is legible over your dark areas and gone
+over your bright ones, changing as the player walks around. Give the readout something to sit on
+and it is readable everywhere. This is why almost every HUD you have ever seen has a panel, a
+gradient or an outline behind its text.
 
 **`useInput = false` is the line that matters, and leaving it out is the trap.** A full-screen
 panel over your game swallows every click meant for the game — and *every child of it* is skipped
