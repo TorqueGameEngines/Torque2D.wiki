@@ -52,7 +52,7 @@ Use the **File** menu, then the kind you want. There are five:
 Each dialog asks roughly the same things: the **file** or **asset** it is built from, an
 **Asset Name**, and a **Target Module**. That last one decides which module owns the asset,
 and therefore the front half of its asset id — an image named `hero` created in
-`CoinCaptureGame` is `CoinCaptureGame:hero` everywhere in your game.
+`CoinCollectorGame` is `CoinCollectorGame:hero` everywhere in your game.
 
 > An asset is only found if its module **declares** the folder it sits in, and if the file
 > extension matches what was declared. If something you just made does not appear, check the
