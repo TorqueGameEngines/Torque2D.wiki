@@ -49,8 +49,12 @@ than finding out three steps later.
   something with syntax highlighting, like Visual Studio Code, is nicer.
 - **About four hours**, which you do not have to spend in one sitting. Act 1 is roughly an
   hour of it.
-- **Some art**, eventually — for act 2 you will want a few PNG files. Drawings of your own are
-  the fun answer; anything you can save as a PNG will work.
+- **Some art**, eventually — and you do not have to make it.
+  **[Download the Coin Collector art pack](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/CoinCollectorArt.zip)**
+  (4 MB): a character, a walk cycle, a coin, a crate, a ground texture and a title picture. Act 2
+  assumes you have it. Drawing your own is the better game and the worse way to spend the next
+  four hours — so borrow these, finish the guide, and swap them out afterwards when the code is
+  no longer the thing you are learning.
 
 # Contents
 
@@ -65,14 +69,15 @@ than finding out three steps later.
 
 5. [Start a project of your own](#step-5--start-a-project-of-your-own)
 6. [A world you can see](#step-6--a-world-you-can-see)
-7. [Your own art on the screen](#step-7--your-own-art-on-the-screen)
+7. [Art on the screen](#step-7--art-on-the-screen)
 8. [Give the hero a name and a file](#step-8--give-the-hero-a-name-and-a-file)
 9. [Move it](#step-9--move-it)
 10. [Coins to collect, blocks to get around](#step-10--coins-to-collect-blocks-to-get-around)
-11. [Make it feel alive: an animation, a sound, a burst](#step-11--make-it-feel-alive-an-animation-a-sound-a-burst)
-12. [A screen in front of the game](#step-12--a-screen-in-front-of-the-game)
-13. [A HUD on top of the world](#step-13--a-hud-on-top-of-the-world)
-14. [Start the level over without leaking](#step-14--start-the-level-over-without-leaking)
+11. [Walking behind things](#step-11--walking-behind-things)
+12. [Make it feel alive: an animation, a sound, a burst](#step-12--make-it-feel-alive-an-animation-a-sound-a-burst)
+13. [A screen in front of the game](#step-13--a-screen-in-front-of-the-game)
+14. [A HUD on top of the world](#step-14--a-hud-on-top-of-the-world)
+15. [Start the level over without leaking](#step-15--start-the-level-over-without-leaking)
 
 [Where to go next](#where-to-go-next)
 
@@ -750,7 +755,7 @@ That `$CoinCollector::Theme` needs to exist before any of this runs, so put it a
 $CoinCollector::Theme = "Base";
 ```
 
-`Base` is the stock theme your project was created with. **When you make your own in step 12, this
+`Base` is the stock theme your project was created with. **When you make your own in step 13, this
 one line is what changes** — not every control in every file.
 
 > **Why not just write the profile's name?** You can: `Profile = "BaseLabelProfile";` works today.
@@ -819,10 +824,16 @@ would place nothing by hand.
 
 ---
 
-## Step 7 — Your own art on the screen
+## Step 7 — Art on the screen
 
-Find or draw a PNG for your character. Small is fine — 128 pixels square is plenty. Save it as
-`hero.png` into:
+If you have not already,
+**[download the art pack](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/CoinCollectorArt.zip)**
+and unzip it somewhere. Six PNGs: `hero`, `heroWalk`, `coin`, `block`, `background` and `title`.
+The rest of this guide names those files, so following along is easier with them — and every one
+of them is meant to be thrown away and replaced with yours later. The end of this guide comes
+back to that.
+
+Copy `hero.png` into:
 
 ```
 CoinCollector/CoinCollectorGame/sprites/
@@ -935,7 +946,7 @@ Two smaller things while you are here:
 > what PlanetX did.
 
 Everything you put on the screen from here follows this same three steps: a picture in a declared
-folder, an asset made from it, and an id your code refers to. Step 12 does it once more for the
+folder, an asset made from it, and an id your code refers to. Step 13 does it once more for the
 title screen.
 
 ### Assets, and asset ids
@@ -1247,7 +1258,7 @@ instead of stopping you dead.
 
 **And the first place ownership bites.** `onAdd` pushed the map, so `onRemove` has to pop it. Leave
 a map pushed after its level is gone and the keys go on firing into an object that no longer
-exists. Step 14 is about exactly this.
+exists. Step 15 is about exactly this.
 
 **Hands off to:** the [Input Guide](Input-Guide#actionmaps) — what every key and device is called,
 plus the mouse and touch.
@@ -1385,17 +1396,7 @@ That is the whole choice, and it is decided by counting:
 In `Level::onAdd`, after the hero:
 
 ```cpp
-    %this.coinsTotal = 12;
-
-    for (%i = 0; %i < %this.coinsTotal; %i++)
-    {
-        GameScene.add(new Sprite()
-        {
-            class = "Coin";
-            Position = getRandom(-25, 25) SPC getRandom(-18, 18);
-        });
-    }
-
+    // Blocks first. The coins need to know where they are.
     for (%i = 0; %i < 6; %i++)
     {
         GameScene.add(new Sprite()
@@ -1404,7 +1405,62 @@ In `Level::onAdd`, after the hero:
             Position = getRandom(-25, 25) SPC getRandom(-18, 18);
         });
     }
+
+    %this.coinsTotal = 12;
+
+    for (%i = 0; %i < %this.coinsTotal; %i++)
+    {
+        GameScene.add(new Sprite()
+        {
+            class = "Coin";
+            Position = %this.findClearSpot();
+        });
+    }
 ```
+
+### A coin inside a crate is a level you cannot finish
+
+Both loops throw things at random spots, and sooner or later a coin lands inside a crate. It
+cannot be reached, the counter never fills, and the game quietly becomes unwinnable — which a
+player will read as a bug in your game, because it is one.
+
+So ask the world whether a spot is free before using it:
+
+```cpp
+/// A random spot with nothing already in it. Falls back to the last one tried
+/// rather than looping forever, because a level can genuinely be too crowded.
+function Level::findClearSpot(%this)
+{
+    for (%try = 0; %try < 30; %try++)
+    {
+        %spot = getRandom(-25, 25) SPC getRandom(-18, 18);
+
+        // "collision" means: only tell me about things with a collision shape.
+        if (GameScene.pickCircle(%spot, 1.5, "", "", "collision") $= "")
+            return %spot;
+    }
+
+    return %spot;
+}
+```
+
+**`pickCircle` asks the scene what is inside a circle** and hands back a list of objects — empty
+if there is nothing there. It is the same question the engine asks itself constantly, made
+available to you, and you will want it again for "what is near the player", "what did the
+explosion catch", "can I put a building here".
+
+Three things about that call are worth keeping:
+
+- **The `"collision"` at the end is doing real work.** Without it the query answers about
+  everything the circle touches, which includes your background sprite — sixty units wide,
+  covering the entire level, and therefore intersecting every spot you will ever test. Nothing
+  would ever be free. With it, only objects that have a collision shape answer, and the
+  background never had one.
+- **The two empty strings are skipped filters** — scene groups and scene layers, which you are
+  not using. Empty means "do not care".
+- **The loop gives up after thirty tries.** A guard like that is not pessimism, it is the
+  difference between a crowded level and a frozen game. Make the crates big enough or numerous
+  enough and there genuinely is nowhere left to stand.
 
 And `game.cs` needs somewhere for the coin to report to, plus the two new `exec` lines:
 
@@ -1453,11 +1509,10 @@ Turn this on in the console:
 GameScene.setDebugOn("collision");
 ```
 
-![The same game with setDebugOn("collision"): the shapes are not the pictures](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/collision-shapes.png)
-
-Now you can see the shapes. A coin whose circle is twice the size of its art picks itself up from
-a stride away, and that looks exactly like a bug in your collision code. It is not; it is a
-number. `setDebugOn` also takes `aabb`, `wireframe` and `fps`, singly or several at once, and it
+Now you can see the shapes, and right now they are blunt: a circle around the whole hero, a box
+over the whole crate. A coin whose circle is twice the size of its art picks itself up from a
+stride away, and that looks exactly like a bug in your collision code. It is not; it is a number.
+Step 11 is where these get shaped properly, and it is worth leaving this turned on until then. `setDebugOn` also takes `aabb`, `wireframe` and `fps`, singly or several at once, and it
 is the best debugging tool in the engine.
 
 Two more things you used without being told:
@@ -1492,7 +1547,130 @@ go for a section rather than the front door — and the
 
 ---
 
-## Step 11 — Make it feel alive: an animation, a sound, a burst
+## Step 11 — Walking behind things
+
+Walk your hero up to a crate and past it. He slides over the front of it like a sticker, at every
+height, and the world goes flat. Two things are wrong, and they are the same thing twice: **what
+is in front of what**, and **where an object actually is on the ground**.
+
+### Depth in a game with no depth
+
+Your hero, your coins and your crates are all on **scene layer 0**. You never set that; it is the
+default, and it is the right answer — they all stand on the same ground. The background is far
+behind them on layer 30, and that part already works.
+
+Within one layer, though, the engine has been drawing in the order things were made. That is why
+the hero is always in front: he was created before the crates. It has nothing to do with where
+anybody is standing.
+
+For a top-down game the rule you actually want is **whatever is lower on the screen is nearer the
+camera, and draws in front.** One line, at the top of `Level::onAdd`:
+
+```cpp
+    GameScene.setLayerSortMode(0, "-Y");
+```
+
+`"-Y"` means *sort by Y, largest first* — so things high up the screen are drawn early and end up
+behind. (Plain `"Y"` is the same idea upside down, which is what you want for a game seen from the
+side.)
+
+Run it and walk around a crate. He goes behind it going up, in front of it coming down.
+
+### The sorting point, or: which part of a thing is standing on the ground
+
+Try walking so you are level with a crate and it still looks wrong — he pops in front too early,
+or too late. That is because sorting compares object **positions**, and an object's position is
+its middle. Your hero's middle is his chest. His chest is not what is touching the floor.
+
+Every object can nominate the point that gets compared:
+
+```cpp
+    %this.setSortPoint(0, -1.9);
+```
+
+That says *sort me as though I were 1.9 units below my middle* — at his feet. Add it to
+`TheHero::onAdd`. The crate gets one too, at its base, and so does the coin:
+
+| In | Line | Why |
+|---|---|---|
+| `TheHero::onAdd` | `%this.setSortPoint(0, -1.9);` | His feet, not his hat |
+| `Block::onAdd` | `%this.setSortPoint(0, -2);` | The bottom of the crate |
+| `Coin::onAdd` | `%this.setSortPoint(0, -0.5);` | Where the coin meets the ground |
+
+Now the comparison is between the points where things touch the floor, which is what "in front"
+has meant all along.
+
+### Where those numbers come from
+
+They are not taste. Your hero is drawn `6 6` — six world units for a 128-pixel picture — so:
+
+```
+6 units / 128 pixels = 0.047 units per pixel
+```
+
+Everything else is arithmetic on that. The picture's bottom edge is 3 units below his middle
+(`6 / 2`). His feet sit about 9 pixels up from that edge, which is `9 x 0.047 = 0.42` units. So
+the ground under him is at `-3 + 0.42`, near enough `-2.6`, and a sort point a little above that
+— `-1.9` — sits in the middle of his shadow, which is the part of him actually on the floor.
+
+**This is the conversion you will do all day in a 2D engine**, so it is worth doing slowly once:
+pixels are what your drawing program measures, world units are what the game measures, and
+`size / pixels` is the exchange rate between them.
+
+### Now the same fix for collision
+
+The hero still bumps into crates from a stride away, because his collision circle is a metre wide
+and centred on his chest. A character in a top-down game should collide **with his feet** — the
+part of him on the same floor as the crate — and with as little of himself as you can get away
+with, because every extra inch is a gap he cannot walk through.
+
+The shadow under him is about **52 by 28 pixels**, centred, sitting 8 pixels up from the bottom of
+the picture. In units, that is a flat oval roughly `2.4 x 1.3` about 1.9 below his middle. The
+smallest honest circle in there has a radius of about half the short side:
+
+```cpp
+    // A small circle at his feet, not a big one around his body.
+    %this.createCircleCollisionShape(0.65, 0, -1.9);
+```
+
+The two extra numbers are a **local offset** — where in the picture to put the shape. Every
+`create...CollisionShape` takes them, and almost every one you write in a top-down game will use
+them.
+
+The crate gets the same treatment. It is drawn `4 4`, and only its bottom half is on the ground —
+the rest is the front face you should be able to walk behind:
+
+```cpp
+    %this.createPolygonBoxCollisionShape(4, 2, 0, -1);
+```
+
+And the coin's sensor moves down to where the coin lies:
+
+```cpp
+    %this.createCircleCollisionShape(0.75, 0, -0.5);
+```
+
+Turn the shapes on with `GameScene.setDebugOn("collision")` and walk around.
+
+![Collision shapes after step 11: a small circle at the hero’s feet, boxes on the crates’ bottom halves, and the coins clear of both](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/collision-shapes.png)
+
+The hero's little circle slips between crates that used to stop him, and he passes behind their
+top halves. Every shape is now down where its object meets the ground, and none of the coins is
+sitting inside a crate.
+
+> **This is the step that makes a top-down game look like one**, and it is three ideas: sort by
+> the ground, name the point that touches the ground, and collide with the part on the ground.
+> Every top-down game you have played does all three.
+
+> **In PlanetX.** Exactly this, everywhere. `level.cs` line 245 is
+> `PlanetXScene.setLayerSortMode($PlanetX::EntityLayer, "-Y")`, and every entity sets a sort point
+> at its feet — `setSortPoint(0, -0.9)` on the spaceman and the bugs, `-1.6` on the brute, `-5` on
+> the rocket, which is tall. The bugs go further and put their collision circle at their feet as
+> well, with the comment "feet-centric collision, feet-centric Y-sort key".
+
+---
+
+## Step 12 — Make it feel alive: an animation, a sound, a burst
 
 Three small wins, all three through the **Asset Manager editor**. This is the step where the
 editors earn their keep, and the reason is the same every time:
@@ -1666,7 +1844,7 @@ from sound.
 
 ---
 
-## Step 12 — A screen in front of the game
+## Step 13 — A screen in front of the game
 
 Your game starts the instant it loads. Put a title screen in front of it.
 
@@ -1846,7 +2024,7 @@ thorough; this one is not going to try to teach it in a paragraph.
 
 ---
 
-## Step 13 — A HUD on top of the world
+## Step 14 — A HUD on top of the world
 
 Your game counts coins into the console. Put the count on the screen.
 
@@ -1964,7 +2142,7 @@ edge and let the right side land where it lands.* They are named from the wrong 
 way to remember them is to be told once that they are.
 
 **One panel, one delete.** The HUD manager makes one control and puts everything inside it, so
-`onRemove` is a single line. That is a manager owning a subtree, and step 14 is about to lean on
+`onRemove` is a single line. That is a manager owning a subtree, and step 15 is about to lean on
 it.
 
 **A HUD is pushed to, not polled.** Nothing checks the coin count every frame. The one place that
@@ -1980,7 +2158,7 @@ the section you want: [HorizSizing and VertSizing](GUI-Guide#horizsizing-and-ver
 
 ---
 
-## Step 14 — Start the level over without leaking
+## Step 15 — Start the level over without leaking
 
 Make winning mean something. The HUD already knows when the last coin is gone, so that is your
 trigger: tear the level down and build a fresh one.
@@ -2103,6 +2281,35 @@ need to be sold it twice.
 # Where to go next
 
 You have a game. Here is where the rest of it is.
+
+### First, throw away my art
+
+Everything on your screen is borrowed. That was the right trade while you were learning where a
+sprite comes from and what a sort point is for — art is a lovely way to spend four hours and a
+terrible way to spend the four hours you meant to spend learning an engine. But the borrowed
+version is not your game, and replacing it is the fastest your game will ever improve.
+
+You do not have to be good at drawing to do this. You need six files, and you already know
+exactly what each one has to be, because you have watched them work:
+
+| File | What it has to be |
+|---|---|
+| `hero.png` | A character seen from above. 128 square is plenty. Leave a little space under the feet |
+| `heroWalk.png` | The same character, several times, mid-stride. Any grid — you tell the editor how it is cut |
+| `coin.png` | Whatever you are collecting. Small; ours is 32 square and looks fine |
+| `block.png` | The thing in the way. Its bottom half is what you bump into |
+| `background.png` | The ground. Big enough to cover the camera |
+| `title.png` | A picture with your game's name in it, bigger than the screen |
+
+Swapping one is: put the new PNG in `sprites/`, and either point the existing asset's **Image
+File** at it or make a new asset and change the id in your script. Nothing else moves. That is
+what asset ids bought you back in step 7 — the sprite says `CoinCollectorGame:hero` and does not
+care which picture that is this week.
+
+Two things to re-measure when you do, both from step 11: the **sort point**, because your
+character's feet will not be where mine are, and the **collision circle**, because a shape drawn
+for my figure will be wrong for yours. Both are one number each, and the debug view shows you
+whether you got them right.
 
 ### Read PlanetX, in this order
 
