@@ -43,8 +43,9 @@ than finding out three steps later.
 
 # What you need
 
-- **A computer running Windows or macOS.** Linux works, but there is no ready-made download
-  for it — you build it yourself, which is [Building](Building).
+- **A computer running Windows, macOS or Linux.** Early Access 4 ships a ready-to-run build for
+  all three — Windows x64, macOS on Apple Silicon, Linux x86_64. On anything else, including an
+  Intel Mac, you build it yourself, which is [Building](Building) and is not hard.
 - **A text editor.** Game code in Torque2D is plain text. Notepad or TextEdit will do it;
   something with syntax highlighting, like Visual Studio Code, is nicer.
 - **About four hours**, which you do not have to spend in one sitting. Act 1 is roughly an
@@ -1866,15 +1867,77 @@ Your game starts the instant it loads. Put a title screen in front of it.
 
 Press **Ctrl + ~** and pick the **Gui Editor** tab.
 
+### First, make the theme yours
+
+Every control you are about to place will already look right, and you will not have done anything
+to make it. That is your project's **theme** — the `themes` folder copied in at step 5, a matched
+set of fills, borders and fonts so that a button you drop in belongs with everything else.
+`%theme.getProfile("empty")` back in step 6 was reaching into the same place.
+
+It is also the first thing that will stop looking like *your* game. The theme you were handed is
+the editor's own and is deliberately neutral, which beside your art reads as a stock dialog sitting
+on a painting. Fix that now, before you place anything, because everything you place afterwards
+inherits it.
+
+In the Gui Editor's **Tools** window, the second button — the one with the document and pencil —
+opens the **Gui Profile Editor**. Click the theme at the very top of the tree.
+
+![The Gui Profile Editor with Coin Collector's theme selected: six colours, three fonts, a border size, and a live preview](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/theme-colors.png)
+
+Everything below in that tree — every button, panel, label and scroll bar — is built out of the
+handful of fields on this one screen. Six colours, three fonts, a size, a border width. Change one
+here and the whole project follows.
+
+These are Coin Collector's, if you would like to start from something that already goes with the
+art rather than from grey:
+
+| Field | Value | Doing what |
+|---|---|---|
+| **Background** | `56 41 26` | The darkest tone — panels, the HUD backing |
+| **Surface** | `175 124 71` | Raised things sitting on the background |
+| **Foreground** | `212 178 126` | Text and anything that has to be read |
+| **Accent** | `113 127 85` | The buttons, and anything that wants picking out |
+| **Highlight** | `249 212 20` | Attention: selection, focus, a coin's gold |
+| **Warning** | `196 54 71` | The one red in the set. Deletions and mistakes |
+| **Fonts** | Rockwell / Raleway Medium / roboto | Title, body, code |
+| **Border size** | `2` | How heavy every edge in the game looks |
+
+Rename it while you are here: it is called **Base** because that is what the project template
+shipped, and it is not the name of anything you are making. With the theme still selected, the
+second button along the Profile Editor's own toolbar — *Rename Theme* — asks for a new one. Call it
+after your game. Then tell your game which one to wear, in `game.cs`:
+
+```cpp
+$CoinCollector::Theme = "CollectorGold";
+```
+
+That is the line step 6 promised you would change exactly once.
+
+**Now go and play with it.** Change a colour, press **Save**, look at the preview panel on the
+right. Change it again. This is the cheapest loop in the whole engine — no code, no restart — and
+twenty minutes here does more for how finished your game looks than anything else in this step.
+Stop when you like it.
+
+> **One thing does not follow the theme:** a control you have already placed in the Gui Editor,
+> because the editor wrote a specific profile into the file when you dropped it. The **Set Theme**
+> button re-skins a whole screen at once and exists for exactly that. Doing the theme first, as you
+> just did, avoids the problem entirely.
+
+**Hands off to:** the **[Gui Editor Guide](Gui-Editor-Guide)** — it covers the Profile Editor
+properly, what a profile is made of, and how a theme is applied to a whole Gui at once.
+
+### Then the title screen
+
 ![The Gui Editor with the title screen open, and the Command field on the START button](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/gui-editor-title-screen.png)
 
-**Draw a title picture first.** This is the one screen where the game says its own name, so put
-the name in the picture — you have a drawing program open and the engine has no text tool worth
-using for a logo. Save it into `sprites/`, make an image asset from it exactly as in step 7, and
-call it `Title`.
+**You need a title picture.** There is one in the art pack — `title.png` — and it already has the
+game's name painted into it. Use it, or draw your own: this is the one screen where the game says
+what it is called, and a drawing program will beat any text the engine can put on screen for a
+logo. Either way, save it into `sprites/` and make an image asset from it exactly as in step 7,
+called `Title`.
 
-Make it **bigger than the screen**, and make it wider than it needs to be. The reason is in the
-next paragraph.
+If you are drawing your own, make it **bigger than the screen** and wider than it needs to be. The
+reason is in the next paragraph.
 
 Now drag a **sprite control** onto the canvas, set its **Image** to `CoinCollectorGame:Title`, and
 set its sizing to **fill** both ways so it takes the whole screen. Then find **ClampImage** and
@@ -1893,6 +1956,14 @@ have seen on every website's hero image, for the same reason.
 Then drop two buttons on top and caption them **START** and **QUIT**. Put them where your picture
 has room — that is a composition decision and it is yours.
 
+**Give them sizing flags while you are there**, because a title screen is the most likely thing in
+your game to be looked at in a window nobody planned for. In the example the buttons are set to
+**center** horizontally and **anchored to the bottom** vertically, so they stay in the middle of a
+wider window and keep the same distance from the bottom edge of a taller one. The alternative —
+leaving them anchored to the top left, which is the default — means they drift up and off to one
+side the moment somebody drags the corner. The [GUI Guide](GUI-Guide) covers the rest of the
+sizing flags; these two are the ones a title screen actually needs.
+
 Now give each one a **Command**, the field in the properties pane that says what the button does.
 For START:
 
@@ -1910,10 +1981,6 @@ quit();
 `quit()` is a function the engine has always had. The button neither knows nor cares which — it
 runs the text, exactly as if you had typed it into the console back in step 3. Anything you can
 type there, a button can do.
-
-Two buttons rather than a row of them, because **every button on a title screen is a promise.** A
-QUIT that does not quit is the kind of small lie players notice immediately and forgive slowly, and
-it costs one word to keep. Add more when you have more to offer.
 
 Give the root control a name while you are there — the name field is at the top of the properties
 pane — and save with **Ctrl + S** as **TAML**, into `CoinCollectorGame/gui/titleGui.gui.taml`.
@@ -2011,28 +2078,6 @@ convenience rather than a gate.
 `bindCmd` in step 9. A string, evaluated as if typed into the console, calling a method on
 something with a name. Two parts of the engine that look unrelated turn out to work identically,
 and noticing that is most of what makes an engine feel learnable rather than memorizable.
-
-**Your buttons already look right and you did nothing to make them.** That is your project's
-**theme**, the `themes` folder copied in at step 5 — a matched set of fills, borders and fonts, so
-that a button you drop in belongs with everything else. `%theme.getProfile("empty")` back in step 6
-was reaching into the same place; the editor is doing it for you here.
-
-It is also the first thing that will stop looking like *your* game. The theme you were given is the
-editor's own, and it is deliberately neutral — which beside your art will read as a stock dialog
-sitting on top of a painting. Changing that is not a code job: themes are edited in the **Profile
-Editor**, inside the Gui Editor, where you pick the fills, borders, fonts and cursors once and
-every control in the project follows. Retheming three buttons to match your background takes a few
-minutes and does more for how finished the game looks than anything else in this step.
-
-When you do make one, **change `$CoinCollector::Theme` in `game.cs` to its name** and everything you
-have written follows it — that is what asking for profiles by category bought you back in step 6.
-The one thing that will not follow is any control you already placed in the Gui Editor, because the
-editor wrote a specific profile into the file; the **Set Theme** button re-skins a whole screen at
-once and is there for exactly this.
-
-**Hands off to:** the **[Gui Editor Guide](Gui-Editor-Guide)** — it covers the Profile Editor, what
-a profile is made of, and how a theme is applied to a whole Gui at once. That guide is current and
-thorough; this one is not going to try to teach it in a paragraph.
 
 > **In PlanetX.** `gui/titleScreen.cs` is 37 lines — very nearly the file you just wrote — and
 > `gui/titleGui.gui.taml` is what its editor wrote. Read the two together; it is the clearest
@@ -2341,6 +2386,39 @@ Shortest complete class first, state machine last. Open them from
 | `player.cs` | 457 | Two sprites acting as one object, held-key movement, aiming, and a weapon it does not know the type of. |
 | `level.cs` | 652 | Everything step 6 and step 10 did, generated from a seed. |
 | `game.cs` | 459 | The state machine: title, playing, won, lost, and back. |
+
+### The thing you will want next is something that chases you
+
+A collect-a-thon becomes a game the moment something is trying to stop you, and this is the most
+common next question. You already have every piece of it.
+
+**An enemy is a coin that moves.** Look at what `Coin` already is: a `class`, an `onAdd` that sets
+a size, an image and a collision shape, and an `onCollision` that does something when the hero
+arrives. An enemy is the same file with a different `onCollision` — and one thing more.
+
+**The thing more is a tick.** Nothing in your game currently changes on its own; everything waits
+for a key or a collision. PlanetX gives each enemy a repeating schedule and lets it decide where to
+go each time:
+
+```cpp
+%this.chaseEvent = %this.schedule($PlanetX::ChaseTickMs, "updateChase");
+```
+
+`updateChase` ends by scheduling itself again — that is the whole trick, and it is the same
+`schedule` your coin already uses to pulse. `enemy.cs` cancels the event in `onRemove`, for exactly
+the reason step 9 gave about the key map: an orphaned reschedule outlives the thing it belonged to.
+
+Then read these three together, in this order — they are 198, 19 and 25 lines:
+
+| File | What it is |
+|---|---|
+| `enemy.cs` | The base class. Chasing, wandering, taking damage, dying. All of the behaviour |
+| `bug.cs` | A whole enemy in 19 lines: a size, an animation, a collision shape. Nothing else |
+| `brute.cs` | A second whole enemy in 25 lines, differing by a sprite and some numbers |
+
+That ratio is the lesson. One base class carries the behaviour and each new monster costs twenty
+lines, which is the same `class`/`superclass` split you used on the shotgun in step 4 — and it is
+why PlanetX can add a new alien in an afternoon.
 
 ### What the rest of PlanetX would teach you
 
