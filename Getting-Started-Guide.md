@@ -8,7 +8,7 @@ hour, but every line of it does something you can see.
 
 _This guide covers version 4.0 Early Access 4._
 
-![CoinCapture: the hero, the coins, the crates and the coin counter](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/finished-game.png)
+![CoinCollector: the hero, the coins, the crates and the coin counter](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/finished-game.png)
 
 # How the guide is arranged
 
@@ -516,7 +516,7 @@ it.
 
 # Act 2 — Build one of your own
 
-Act 1 was somebody else's game. This half is yours: a top-down game called **CoinCapture**,
+Act 1 was somebody else's game. This half is yours: a top-down game called **CoinCollector**,
 where you walk a character around, collect coins and cannot walk through walls, with a title
 screen in front of it and a counter on top of it.
 
@@ -531,16 +531,16 @@ that file is waiting.
 Press **Ctrl + ~**, then **Torque2D → Close Project**. You are back at the Project Selector.
 Click the **New Project** card.
 
-![The New Project dialog with the CoinCapture fields filled in](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/new-project-dialog.png)
+![The New Project dialog with the CoinCollector fields filled in](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/new-project-dialog.png)
 
 Six boxes. Fill them in like this:
 
 | Box | What to type | Why |
 |---|---|---|
-| **Title** | `CoinCapture` | The name on the card. Written for people, so spaces and punctuation are fine. |
-| **Directory** | `CoinCapture` | The folder to make, inside your Torque2D folder. It must be empty or not exist yet. |
+| **Title** | `Coin Collector` | The name on the card. Written for people, so the space is fine. |
+| **Directory** | `CoinCollector` | The folder to make, inside your Torque2D folder. It must be empty or not exist yet. |
 | **Game Core** | `Blank Game` | The template to copy. Blank Game gives you a window, a background and some music. |
-| **Module Name** | `CoinCaptureGame` | Fills itself in from the Title. Leave it. |
+| **Module Name** | `CoinCollectorGame` | Fills itself in from the Title, minus the space. Leave it. |
 | **Author** | your name | Optional. |
 | **Description** | `Collect the coins.` | Shows under the title on the card. |
 
@@ -549,27 +549,32 @@ blank game, and it is running.
 
 ### Why two names
 
-You typed `CoinCapture` twice and the box below it said `CoinCaptureGame`. That is not a
-mistake, and it is worth thirty seconds now because you will type the longer one hundreds of
-times.
+You typed three slightly different things — `Coin Collector`, `CoinCollector`, and the box below
+them said `CoinCollectorGame`. That is not a mistake, and it is worth thirty seconds now because
+you will type the last one hundreds of times.
 
-**`CoinCapture` is the project** — the folder, and the title on the card. **`CoinCaptureGame` is
-the game inside it**, and that name has jobs the project name does not: it is the folder your
-game code lives in, it is the front half of every piece of art you refer to
-(`CoinCaptureGame:hero`), and it is the name your game's start-up function hangs off. That is why
-it is letters and numbers only. PlanetX does exactly the same thing — the project is `PlanetX`,
-the game module is `PlanetXGame`.
+**`Coin Collector` is the title.** It is written for people and it is the only one of the three
+allowed a space, because the only thing it does is appear on the card.
+
+**`CoinCollector` is the folder.** It has to be a legal folder name, which is why the space went.
+
+**`CoinCollectorGame` is the game module inside it**, and that name has jobs the other two do not:
+it is the folder your game code lives in, it is the front half of every piece of art you refer to
+(`CoinCollectorGame:hero`), and it is the name your game's start-up function hangs off. It has to
+survive being used as a script identifier, so it is letters and numbers only — which is exactly
+why the dialog stripped the space when it filled the box in for you. PlanetX does the same thing:
+the project is `PlanetX`, the game module is `PlanetXGame`.
 
 ### What it made
 
-Open the `CoinCapture` folder in your file browser, next to `PlanetX`:
+Open the `CoinCollector` folder in your file browser, next to `PlanetX`:
 
 ```
-CoinCapture/                    PlanetX/
+CoinCollector/                    PlanetX/
 ├── AppCore/1/                  ├── AppCore/1/
 ├── Audio/1/                    ├── Audio/1/
 ├── themes/                     ├── ScreenFade/1/
-└── CoinCaptureGame/            ├── themes/
+└── CoinCollectorGame/            ├── themes/
                                 └── PlanetXGame/
 ```
 
@@ -584,12 +589,12 @@ Each of those folders — except `themes` — is a **module**.
 Two words, now that you own four examples of one of them.
 
 **A module is a folder with a `module.taml` file in it.** Open
-`CoinCapture/CoinCaptureGame/module.taml` in your text editor. Six things in it matter:
+`CoinCollector/CoinCollectorGame/module.taml` in your text editor. Six things in it matter:
 
 ```
-ModuleId="CoinCaptureGame"     the module's name — the front half of every asset id
+ModuleId="CoinCollectorGame"     the module's name — the front half of every asset id
 ScriptFile="game.cs"           which file to run when this module loads
-CreateFunction="create"        which function to call in it: CoinCaptureGame::create
+CreateFunction="create"        which function to call in it: CoinCollectorGame::create
 Group="launch"                 ← see below
 Dependencies="Audio=1"         load the Audio module first, this one needs it
 <DeclaredAssets .../>          where this module's art, sound and effects live
@@ -613,7 +618,7 @@ the window, loads the theme your buttons will use, and then loads your game.
 > **Under the hood.** Everything the New Project dialog did, you could have done by hand: it
 > copied three modules out of `library/`, copied the `themes` folder in, wrote your title into
 > AppCore's `module.taml`, and then walked your game module rewriting every occurrence of
-> `BlankGame` to `CoinCaptureGame` — in the folder name, in `module.taml`, and in the script. That
+> `BlankGame` to `CoinCollectorGame` — in the folder name, in `module.taml`, and in the script. That
 > last part is why renaming a module later is a job for the Project Manager and not for a text
 > editor: the name lives in three places that all have to agree.
 
@@ -628,25 +633,25 @@ live, and importing modules from the library.
 
 ## Step 6 — A world you can see
 
-Open `CoinCapture/CoinCaptureGame/game.cs`. It is fourteen lines and it is the whole blank game.
+Open `CoinCollector/CoinCollectorGame/game.cs`. It is fourteen lines and it is the whole blank game.
 Replace it with this:
 
 ```cpp
-function CoinCaptureGame::create(%this)
+function CoinCollectorGame::create(%this)
 {
     exec("./scripts/level.cs");
 
     %this.level = new ScriptObject() { class = "Level"; };
 }
 
-function CoinCaptureGame::destroy(%this)
+function CoinCollectorGame::destroy(%this)
 {
     if (isObject(%this.level))
         %this.level.delete();
 }
 ```
 
-Make a folder called `scripts` inside `CoinCaptureGame`, and in it a file called `level.cs`:
+Make a folder called `scripts` inside `CoinCollectorGame`, and in it a file called `level.cs`:
 
 ```cpp
 //-----------------------------------------------------------------------------
@@ -656,7 +661,7 @@ Make a folder called `scripts` inside `CoinCaptureGame`, and in it a file called
 function Level::onAdd(%this)
 {
     // The look every control in this level wears. See below.
-    %theme = $CoinCapture::Theme;
+    %theme = $CoinCollector::Theme;
 
     // The world. Top-down, so there is no "down" for things to fall towards.
     new Scene(GameScene);
@@ -731,18 +736,18 @@ Two smaller things went past without comment:
   same way, `PlanetXScene` and `PlanetXWindow`. Step 9 leans on this hard.
 - **`%theme.getProfile("empty")` is how a control gets its look.** A **profile** is one control's
   appearance — fill, border, font. They come in a **theme**, the matched set copied into
-  `CoinCapture/themes` in step 5, and you ask a theme for one **by category**: `"empty"` draws
+  `CoinCollector/themes` in step 5, and you ask a theme for one **by category**: `"empty"` draws
   nothing at all, which is what you want for a container and for a camera. Others you will meet are
   `"label"`, `"panel"`, `"button"` and `"progress"`.
 
-That `$CoinCapture::Theme` needs to exist before any of this runs, so put it at the top of
+That `$CoinCollector::Theme` needs to exist before any of this runs, so put it at the top of
 `game.cs`, above the functions:
 
 ```cpp
-/// The look this game wears. AppCore reads every .taml in CoinCapture/themes and
+/// The look this game wears. AppCore reads every .taml in CoinCollector/themes and
 /// each one becomes an object named after itself, so this is the one place the
 /// game says which theme it uses.
-$CoinCapture::Theme = "Base";
+$CoinCollector::Theme = "Base";
 ```
 
 `Base` is the stock theme your project was created with. **When you make your own in step 12, this
@@ -820,7 +825,7 @@ Find or draw a PNG for your character. Small is fine — 128 pixels square is pl
 `hero.png` into:
 
 ```
-CoinCapture/CoinCaptureGame/sprites/
+CoinCollector/CoinCollectorGame/sprites/
 ```
 
 That folder already exists, and **where you put it matters** — more on that in a moment.
@@ -836,7 +841,7 @@ Three boxes:
 
 - **Image File** — press the button and pick your `hero.png`.
 - **Asset Name** — fills itself in as `hero` the moment you choose the file. Leave it.
-- **Target Module** — fills itself in as `CoinCaptureGame_1_1`, and you cannot type in it. **It is
+- **Target Module** — fills itself in as `CoinCollectorGame_1_1`, and you cannot type in it. **It is
   worked out from where the file sits.** A picture inside your game module's folder belongs to
   your game module; a picture on your desktop belongs to nothing, and Create stays greyed out.
 
@@ -847,7 +852,7 @@ Press **Create**. The asset appears in the library on the left.
 Now add one line to `Level::onAdd`, just before `Canvas.setContent`:
 
 ```cpp
-    GameScene.add(new Sprite() { Image = "CoinCaptureGame:hero"; Size = "6 6"; });
+    GameScene.add(new Sprite() { Image = "CoinCollectorGame:hero"; Size = "6 6"; });
 ```
 
 Close the project, open it again. Your drawing is in the middle of your world.
@@ -863,7 +868,7 @@ choose the file, press **Create**. The same three boxes, and no surprises this t
 Now put it in the world. Add this line **underneath** your hero line:
 
 ```cpp
-    GameScene.add(new Sprite() { Image = "CoinCaptureGame:background"; Size = "60 45"; });
+    GameScene.add(new Sprite() { Image = "CoinCollectorGame:background"; Size = "60 45"; });
 ```
 
 `Size = "60 45"` is not a guess. Step 6 said `setCameraSize(60, 45)`, so a sprite sixty units wide
@@ -892,7 +897,7 @@ Send the background to the back:
 ```cpp
     GameScene.add(new Sprite()
     {
-        Image = "CoinCaptureGame:background";
+        Image = "CoinCollectorGame:background";
         Size = "60 45";
         SceneLayer = 30;    // a big number is a long way back
     });
@@ -929,13 +934,14 @@ Two smaller things while you are here:
 > Your game is small enough to write `30` with a comment beside it. When it stops being small, do
 > what PlanetX did.
 
-Hold on to that picture for step 12. The title screen wants a background too, and yours is
-already an asset.
+Everything you put on the screen from here follows this same three steps: a picture in a declared
+folder, an asset made from it, and an id your code refers to. Step 12 does it once more for the
+title screen.
 
 ### Assets, and asset ids
 
-You did not write a file path anywhere. You wrote **`CoinCaptureGame:hero`** and
-**`CoinCaptureGame:background`**, and that is how art is referred to everywhere in Torque2D:
+You did not write a file path anywhere. You wrote **`CoinCollectorGame:hero`** and
+**`CoinCollectorGame:background`**, and that is how art is referred to everywhere in Torque2D:
 **`ModuleId:AssetName`**.
 
 What actually happened is that the dialog wrote a small file called `hero.image.taml` next to your
@@ -949,7 +955,7 @@ your code changes.
 > **Two things are called the asset manager, and only one is a program.** The **Asset Manager
 > editor** is this tab. The **asset system** is the machinery underneath it — the part of the
 > engine that finds asset files, loads them and hands them out by id. Your game uses the second
-> one every time it says `CoinCaptureGame:hero`, and never touches the first. This guide always
+> one every time it says `CoinCollectorGame:hero`, and never touches the first. This guide always
 > says "the Asset Manager editor" when it means the tab.
 
 ### The trap: declared assets
@@ -1015,7 +1021,7 @@ its methods live.** Make `scripts/hero.cs`:
 function TheHero::onAdd(%this)
 {
     %this.setSize("6 6");
-    %this.setImage("CoinCaptureGame:hero");
+    %this.setImage("CoinCollectorGame:hero");
 
     // A round body, so corners do not catch on things. Smaller than the picture
     // on purpose: a character whose shape covers every pixel of their art snags
@@ -1033,7 +1039,7 @@ Nothing joins those two pieces of code except the word `TheHero`. The sprite is 
 And — **this is the part that will go wrong** — `game.cs` gains a line:
 
 ```cpp
-function CoinCaptureGame::create(%this)
+function CoinCollectorGame::create(%this)
 {
     exec("./scripts/level.cs");
     exec("./scripts/hero.cs");     // <-- the new file, or none of it runs
@@ -1172,7 +1178,7 @@ The level makes one, at the end of `Level::onAdd`:
 And the hero learns to move. Add this to `hero.cs`, and a speed at the top of the file:
 
 ```cpp
-$CoinCapture::HeroSpeed = 12;
+$CoinCollector::HeroSpeed = 12;
 ```
 
 ```cpp
@@ -1194,8 +1200,8 @@ function TheHero::updateVelocity(%this)
     }
 
     %length = mSqrt(%x * %x + %y * %y);
-    %this.setLinearVelocity(%x / %length * $CoinCapture::HeroSpeed,
-                            %y / %length * $CoinCapture::HeroSpeed);
+    %this.setLinearVelocity(%x / %length * $CoinCollector::HeroSpeed,
+                            %y / %length * $CoinCollector::HeroSpeed);
 }
 ```
 
@@ -1293,7 +1299,7 @@ asset for each, exactly as in step 7.
 function Coin::onAdd(%this)
 {
     %this.setSize("1.5 1.5");
-    %this.setImage("CoinCaptureGame:coin");
+    %this.setImage("CoinCollectorGame:coin");
 
     %this.setBodyType("static");
     %this.createCircleCollisionShape(0.75);
@@ -1328,7 +1334,7 @@ function Coin::onCollision(%this, %object, %details)
 {
     if (%object.getName() $= "TheHero")
     {
-        CoinCaptureGame.coinCollected();
+        CoinCollectorGame.coinCollected();
         %this.safeDelete();
     }
 }
@@ -1347,7 +1353,7 @@ a circle. It has no `onCollision` at all — it does its job by existing:
 function Block::onAdd(%this)
 {
     %this.setSize("4 4");
-    %this.setImage("CoinCaptureGame:block");
+    %this.setImage("CoinCollectorGame:block");
 
     %this.setBodyType("static");
     %this.createPolygonBoxCollisionShape(4, 4);
@@ -1403,7 +1409,7 @@ In `Level::onAdd`, after the hero:
 And `game.cs` needs somewhere for the coin to report to, plus the two new `exec` lines:
 
 ```cpp
-function CoinCaptureGame::create(%this)
+function CoinCollectorGame::create(%this)
 {
     exec("./scripts/level.cs");
     exec("./scripts/hero.cs");
@@ -1415,7 +1421,7 @@ function CoinCaptureGame::create(%this)
     %this.level = new ScriptObject() { class = "Level"; };
 }
 
-function CoinCaptureGame::coinCollected(%this)
+function CoinCollectorGame::coinCollected(%this)
 {
     %this.coinsTaken++;
     echo("coins:" SPC %this.coinsTaken);
@@ -1462,7 +1468,7 @@ Two more things you used without being told:
   is, from inside the physics engine's own work. `safeDelete` says *when this is over, take me
   out*. `delete` says *now*, and now is the wrong moment.
 
-And a free reinforcement of step 9: `CoinCaptureGame.coinCollected()` works because **the module
+And a free reinforcement of step 9: `CoinCollectorGame.coinCollected()` works because **the module
 object is reachable by its own name**, exactly like `TheHero`. PlanetX does the identical thing —
 `crystal.cs` calls `PlanetXGame.onWin()` from inside its `onCollision`.
 
@@ -1516,7 +1522,7 @@ Then **File → New Asset → Animation Asset…**:
 > **A module has one namespace for every kind of asset, and this is where it bites.** You already
 > have an image asset called `heroWalk`. Call the animation `heroWalk` as well and the two are not
 > two things with the same name in different families — they are **one id with two claimants**, and
-> `CoinCaptureGame:heroWalk` answers with the image. `playAnimation` then fails with a line in the
+> `CoinCollectorGame:heroWalk` answers with the image. `playAnimation` then fails with a line in the
 > console about failing to acquire the asset "or the correct asset type", which is a long way from
 > the word *name*, and you will not connect the two.
 >
@@ -1545,19 +1551,19 @@ never get past the first frame. That is what the `moving` flag is for:
 
         if (%this.moving)
         {
-            %this.setImage("CoinCaptureGame:hero");
+            %this.setImage("CoinCollectorGame:hero");
             %this.moving = false;
         }
         return;
     }
 
     %length = mSqrt(%x * %x + %y * %y);
-    %this.setLinearVelocity(%x / %length * $CoinCapture::HeroSpeed,
-                            %y / %length * $CoinCapture::HeroSpeed);
+    %this.setLinearVelocity(%x / %length * $CoinCollector::HeroSpeed,
+                            %y / %length * $CoinCollector::HeroSpeed);
 
     if (!%this.moving)
     {
-        %this.playAnimation("CoinCaptureGame:heroWalkAnim");
+        %this.playAnimation("CoinCollectorGame:heroWalkAnim");
         %this.moving = true;
     }
 
@@ -1588,14 +1594,14 @@ time they walk vertically, which looks like a bug because it is one.
 
 ### (b) A sound
 
-Drop a `.wav` or `.ogg` into `CoinCaptureGame/sound/`, then **File → New Asset → Audio Asset…**.
+Drop a `.wav` or `.ogg` into `CoinCollectorGame/sound/`, then **File → New Asset → Audio Asset…**.
 Two boxes that matter: the file, and the **Asset Name** — call it `pickup`. The Target Module fills
 itself in the same way it did for the image.
 
 One line in the coin's `onCollision`:
 
 ```cpp
-        Audio.PlaySound("CoinCaptureGame:pickup");
+        Audio.PlaySound("CoinCollectorGame:pickup");
 ```
 
 `Audio` is the sound module, which was copied into your project in step 5 and which your
@@ -1622,7 +1628,7 @@ This is genuinely not authorable by hand, and the editor exists because of it.
 In `level.cs`, build one and park it:
 
 ```cpp
-    %this.burst = new ParticlePlayer() { Particle = "CoinCaptureGame:burst"; };
+    %this.burst = new ParticlePlayer() { Particle = "CoinCollectorGame:burst"; };
     GameScene.add(%this.burst);
     %this.burst.stop();
 ```
@@ -1630,8 +1636,8 @@ In `level.cs`, build one and park it:
 and fire it where a coin was, from the coin's `onCollision`:
 
 ```cpp
-        CoinCaptureGame.level.burst.setPosition(%this.getPosition());
-        CoinCaptureGame.level.burst.play(true);
+        CoinCollectorGame.level.burst.setPosition(%this.getPosition());
+        CoinCollectorGame.level.burst.play(true);
 ```
 
 ### Two traps, both of which will bite
@@ -1668,15 +1674,36 @@ Press **Ctrl + ~** and pick the **Gui Editor** tab.
 
 ![The Gui Editor with the title screen open, and the Command field on the START button](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/gui-editor-title-screen.png)
 
-Drag a **sprite control** onto the canvas for a background, and two buttons on top of it. Set the
-sprite's **Image** to `CoinCaptureGame:background` — the same picture that is already sitting behind
-your hero, earning its keep a second time. Caption the buttons **START** and **QUIT**.
+**Draw a title picture first.** This is the one screen where the game says its own name, so put
+the name in the picture — you have a drawing program open and the engine has no text tool worth
+using for a logo. Save it into `sprites/`, make an image asset from it exactly as in step 7, and
+call it `Title`.
+
+Make it **bigger than the screen**, and make it wider than it needs to be. The reason is in the
+next paragraph.
+
+Now drag a **sprite control** onto the canvas, set its **Image** to `CoinCollectorGame:Title`, and
+set its sizing to **fill** both ways so it takes the whole screen. Then find **ClampImage** and
+turn it off. Those two together are what makes a background behave:
+
+- **Fill** means the control is always the size of the window, whatever the player does to it.
+- **ClampImage off** means a picture bigger than the control is **centred and cropped** rather
+  than pinned into a corner. Left on, it pins to the top-left and you see the top-left quarter of
+  your artwork, blown up.
+
+So a picture with room to spare gets trimmed evenly on whichever sides do not fit, and stays
+covered when the window is resized or the aspect changes. A picture that exactly fits one screen
+size has nothing to give and will letterbox on any other. This is the same "cover" behavior you
+have seen on every website's hero image, for the same reason.
+
+Then drop two buttons on top and caption them **START** and **QUIT**. Put them where your picture
+has room — that is a composition decision and it is yours.
 
 Now give each one a **Command**, the field in the properties pane that says what the button does.
 For START:
 
 ```
-CoinCaptureGame.startGame();
+CoinCollectorGame.startGame();
 ```
 
 and for QUIT:
@@ -1685,7 +1712,7 @@ and for QUIT:
 quit();
 ```
 
-**A command is just script.** `CoinCaptureGame.startGame()` is a method on your own game object;
+**A command is just script.** `CoinCollectorGame.startGame()` is a method on your own game object;
 `quit()` is a function the engine has always had. The button neither knows nor cares which — it
 runs the text, exactly as if you had typed it into the console back in step 3. Anything you can
 type there, a button can do.
@@ -1695,15 +1722,19 @@ QUIT that does not quit is the kind of small lie players notice immediately and 
 it costs one word to keep. Add more when you have more to offer.
 
 Give the root control a name while you are there — the name field is at the top of the properties
-pane — and save with **Ctrl + S** as **TAML**, into `CoinCaptureGame/gui/titleGui.gui.taml`.
+pane — and save with **Ctrl + S** as **TAML**, into `CoinCollectorGame/gui/titleGui.gui.taml`.
 
-> **Find `ClampImage` on that sprite and turn it off.** It is on by default, and on means an image
-> bigger than the control gets pinned to the top-left corner — you see the top-left corner of your
-> picture, blown up, with the rest cropped off the right and the bottom. Turned off, the control
-> centers the image instead and trims the overflow evenly from both sides, which is what you want
-> from a background almost every time. This is not a rule you have to remember so much as a symptom
-> to recognize: **a background that looks wrongly zoomed and shoved into a corner is `ClampImage`.**
-> PlanetX's title screen is a `GuiSpriteCtrl` with `clampImage="false"` for exactly this reason.
+> **Your background will look letterboxed while you are editing it, and that is not a mistake.**
+> The Gui Editor's canvas is the shape of the editor's own window area, which is nothing like the
+> shape of your game's window — so a picture set to cover the screen has bare checkerboard above
+> and below it in here, and covers properly the moment you run the game. Judge a full-bleed
+> background by running it, not by the editor.
+
+> **If you forget `ClampImage`, here is what it looks like** — because you will meet it again and
+> the symptom does not sound like its cause. A background that appears **wrongly zoomed in and
+> shoved into the top-left corner** is `ClampImage` left on. Nothing errors; the picture is simply
+> pinned instead of centred. PlanetX's title screen is a `GuiSpriteCtrl` with `clampImage="false"`
+> for exactly this reason.
 
 That is as much of the Gui Editor as this guide is going to teach you, because the
 **[Gui Editor Guide](Gui-Editor-Guide)** is current, thorough and written for you. This step's job
@@ -1720,7 +1751,7 @@ Make `scripts/titleScreen.cs`:
 
 function TitleScreen::onAdd(%this)
 {
-    %this.gui = TamlRead(expandPath("^CoinCaptureGame/gui/titleGui.gui.taml"));
+    %this.gui = TamlRead(expandPath("^CoinCollectorGame/gui/titleGui.gui.taml"));
 }
 
 function TitleScreen::onRemove(%this)
@@ -1738,7 +1769,7 @@ function TitleScreen::open(%this)
 And `game.cs` stops building a level at start-up and shows the title instead:
 
 ```cpp
-function CoinCaptureGame::create(%this)
+function CoinCollectorGame::create(%this)
 {
     exec("./scripts/level.cs");
     exec("./scripts/hero.cs");
@@ -1751,13 +1782,13 @@ function CoinCaptureGame::create(%this)
     %this.titleScreen.open();
 }
 
-function CoinCaptureGame::startGame(%this)
+function CoinCollectorGame::startGame(%this)
 {
     %this.coinsTaken = 0;
     %this.level = new ScriptObject() { class = "Level"; };
 }
 
-function CoinCaptureGame::destroy(%this)
+function CoinCollectorGame::destroy(%this)
 {
     if (isObject(%this.level))
         %this.level.delete();
@@ -1799,7 +1830,7 @@ Editor**, inside the Gui Editor, where you pick the fills, borders, fonts and cu
 every control in the project follows. Retheming three buttons to match your background takes a few
 minutes and does more for how finished the game looks than anything else in this step.
 
-When you do make one, **change `$CoinCapture::Theme` in `game.cs` to its name** and everything you
+When you do make one, **change `$CoinCollector::Theme` in `game.cs` to its name** and everything you
 have written follows it — that is what asking for profiles by category bought you back in step 6.
 The one thing that will not follow is any control you already placed in the Gui Editor, because the
 editor wrote a specific profile into the file; the **Set Theme** button re-skins a whole screen at
@@ -1829,7 +1860,7 @@ Make `scripts/hud.cs`:
 
 function Hud::onAdd(%this)
 {
-    %theme = $CoinCapture::Theme;
+    %theme = $CoinCollector::Theme;
 
     // Full-screen, ON TOP of the scene window - so it must not eat the mouse.
     %this.panel = new GuiControl()
@@ -1901,7 +1932,7 @@ The level makes one, after the scene window exists:
 And the method the coin has been calling since step 10 now has something to tell:
 
 ```cpp
-function CoinCaptureGame::coinCollected(%this)
+function CoinCollectorGame::coinCollected(%this)
 {
     %this.coinsTaken++;
     %this.level.hud.setCoins(%this.coinsTaken, %this.level.coinsTotal);
@@ -1957,7 +1988,7 @@ trigger: tear the level down and build a fresh one.
 In `game.cs`:
 
 ```cpp
-function CoinCaptureGame::coinCollected(%this)
+function CoinCollectorGame::coinCollected(%this)
 {
     %this.coinsTaken++;
     %this.level.hud.setCoins(%this.coinsTaken, %this.level.coinsTotal);
@@ -1966,7 +1997,7 @@ function CoinCaptureGame::coinCollected(%this)
         %this.schedule(1000, "nextLevel");
 }
 
-function CoinCaptureGame::nextLevel(%this)
+function CoinCollectorGame::nextLevel(%this)
 {
     %this.coinsTaken = 0;
     %this.level.delete();
@@ -2040,7 +2071,7 @@ cancelling `pulseEvent` is belt and braces rather than the thing standing betwee
 
 That last one has an important edge, and it is where timers really do bite: **a timer posted on an
 object that is *not* being deleted will still fire.** `%this.schedule(1000, "nextLevel")` above sits
-on `CoinCaptureGame`, which never dies. If something else tore the level down in that second, it
+on `CoinCollectorGame`, which never dies. If something else tore the level down in that second, it
 would fire into a world that no longer exists. PlanetX guards exactly this case, and its comment
 says why:
 

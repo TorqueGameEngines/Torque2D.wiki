@@ -47,7 +47,7 @@ marked as a game core shows up in this list, so a studio can add its own startin
 * and the front half of every **asset id** in your game — `MyGame:hero`.
 
 So: letters, numbers and underscores only. It fills itself in from your title with `Game`
-on the end — "Coin Capture" gives you `CoinCaptureGame` — and follows the title until the
+on the end — "Coin Collector" gives you `CoinCollectorGame` — and follows the title until the
 moment you type your own, after which it is yours. `PlanetXGame` in the demo game is the
 same convention.
 
