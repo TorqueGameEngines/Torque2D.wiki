@@ -669,7 +669,7 @@ function Level::onAdd(%this)
     // The look every control in this level wears. See below.
     %theme = $CoinCollector::Theme;
 
-    // The world. Top-down, so there is no "down" for things to fall towards.
+    // The world. Top-down, so there is no "down" for things to fall toward.
     new Scene(GameScene);
     GameScene.setGravity(0, 0);
 
@@ -855,7 +855,7 @@ Three boxes:
 - **Asset Name** — fills itself in as `hero` the moment you choose the file. Leave it.
 - **Target Module** — fills itself in as `CoinCollectorGame_1_1`, and you cannot type in it. **It is
   worked out from where the file sits.** A picture inside your game module's folder belongs to
-  your game module; a picture on your desktop belongs to nothing, and Create stays greyed out.
+  your game module; a picture on your desktop belongs to nothing, and Create stays grayed out.
 
 Press **Create**. The asset appears in the library on the left.
 
@@ -1621,11 +1621,11 @@ pixels are what your drawing program measures, world units are what the game mea
 ### Now the same fix for collision
 
 The hero still bumps into crates from a stride away, because his collision circle is a metre wide
-and centred on his chest. A character in a top-down game should collide **with his feet** — the
+and centered on his chest. A character in a top-down game should collide **with his feet** — the
 part of him on the same floor as the crate — and with as little of himself as you can get away
 with, because every extra inch is a gap he cannot walk through.
 
-The shadow under him is about **52 by 28 pixels**, centred, sitting 8 pixels up from the bottom of
+The shadow under him is about **52 by 28 pixels**, centered, sitting 8 pixels up from the bottom of
 the picture. In units, that is a flat oval roughly `2.4 x 1.3` about 1.9 below his middle:
 
 ```cpp
@@ -1882,14 +1882,14 @@ inherits it.
 In the Gui Editor's **Tools** window, the second button — the one with the document and pencil —
 opens the **Gui Profile Editor**. Click the theme at the very top of the tree.
 
-![The Gui Profile Editor with Coin Collector's theme selected: six colours, three fonts, a border size, and a live preview](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/theme-colors.png)
+![The Gui Profile Editor with Coin Collector's theme selected: six colors, three fonts, a border size, and a live preview](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/theme-colors.png)
 
 Everything below in that tree — every button, panel, label and scroll bar — is built out of the
-handful of fields on this one screen. Six colours, three fonts, a size, a border width. Change one
+handful of fields on this one screen. Six colors, three fonts, a size, a border width. Change one
 here and the whole project follows.
 
 These are Coin Collector's, if you would like to start from something that already goes with the
-art rather than from grey:
+art rather than from gray:
 
 | Field | Value | Doing what |
 |---|---|---|
@@ -1913,10 +1913,15 @@ $CoinCollector::Theme = "CollectorGold";
 
 That is the line step 6 promised you would change exactly once.
 
-**Now go and play with it.** Change a colour, press **Save**, look at the preview panel on the
-right. Change it again. This is the cheapest loop in the whole engine — no code, no restart — and
-twenty minutes here does more for how finished your game looks than anything else in this step.
-Stop when you like it.
+**Now change something.** In the tree on the left, under **Profiles**, click **button**. That is
+the look every button in your game wears, and its **Font Size** is the theme's default — which is
+sized for editor panels, not for the two big buttons on a title screen. Set it to **30** and watch
+the preview on the right.
+
+That is the whole loop: pick a thing, change a number, look. No code, no restart. Do it again with
+a color, or with the border size, or with the accent. Twenty minutes here does more for how
+finished the game looks than anything else in this step, and unlike most of what you have done
+today you can judge the result by looking at it. Press **Save** when you like it.
 
 > **One thing does not follow the theme:** a control you have already placed in the Gui Editor,
 > because the editor wrote a specific profile into the file when you dropped it. The **Set Theme**
@@ -1939,19 +1944,31 @@ called `Title`.
 If you are drawing your own, make it **bigger than the screen** and wider than it needs to be. The
 reason is in the next paragraph.
 
-Now drag a **sprite control** onto the canvas, set its **Image** to `CoinCollectorGame:Title`, and
-set its sizing to **fill** both ways so it takes the whole screen. Then find **ClampImage** and
-turn it off. Those two together are what makes a background behave:
+Now drag a **sprite control** onto the canvas and set its **Image** to `CoinCollectorGame:Title`.
+Set its sizing to **fill** both ways, so the control is always exactly the size of the window
+whatever the player does to it.
 
-- **Fill** means the control is always the size of the window, whatever the player does to it.
-- **ClampImage off** means a picture bigger than the control is **centred and cropped** rather
-  than pinned into a corner. Left on, it pins to the top-left and you see the top-left quarter of
-  your artwork, blown up.
+Then set four flags in the properties pane's **Fit** section. These decide how the picture is laid
+into the control, and they only make sense together, so here is what each one does:
 
-So a picture with room to spare gets trimmed evenly on whichever sides do not fit, and stays
-covered when the window is resized or the aspect changes. A picture that exactly fits one screen
-size has nothing to give and will letterbox on any other. This is the same "cover" behavior you
-have seen on every website's hero image, for the same reason.
+| Flag | Set it | What it does |
+|---|---|---|
+| **Full Size** | **on** | Scale the picture to use the control's space, rather than drawing it at a fixed size |
+| **Keep Proportions** | **on** | Scale width and height together, so nothing is stretched or squashed |
+| **Clamp Image** | **off** | Keep the whole picture inside the control's edges, shrinking it if it would overflow. Off, it is allowed to overflow and is cut off at the edges |
+| **Tile Image** | **off** | Repeat the picture over and over instead of scaling it. That is for wallpaper, not for this |
+
+The first two are the ones doing the work: *use the space* and *do not distort*. The other two are
+off because you want neither of the things they do.
+
+With that combination a picture with room to spare is scaled up until it covers, and trimmed at
+whichever edges do not fit — which is why the art wants to be bigger than the screen. A picture
+sized to exactly one window has nothing spare to trim and will show bars on any other.
+
+**These four interact more than a table can fairly show**, and the
+[GUI Guide's GuiSpriteCtrl section](GUI-Guide#guispritectrl) describes each one properly, along
+with `ImageSize` and `PositionOffset`, which matter once Full Size is off. If a background is ever
+doing something you did not ask for, that page is where the answer is.
 
 Then drop two buttons on top and caption them **START** and **QUIT**. Put them where your picture
 has room — that is a composition decision and it is yours.
@@ -1985,17 +2002,11 @@ type there, a button can do.
 Give the root control a name while you are there — the name field is at the top of the properties
 pane — and save with **Ctrl + S** as **TAML**, into `CoinCollectorGame/gui/titleGui.gui.taml`.
 
-> **Your background will look letterboxed while you are editing it, and that is not a mistake.**
-> The Gui Editor's canvas is the shape of the editor's own window area, which is nothing like the
-> shape of your game's window — so a picture set to cover the screen has bare checkerboard above
-> and below it in here, and covers properly the moment you run the game. Judge a full-bleed
-> background by running it, not by the editor.
-
-> **If you forget `ClampImage`, here is what it looks like** — because you will meet it again and
-> the symptom does not sound like its cause. A background that appears **wrongly zoomed in and
-> shoved into the top-left corner** is `ClampImage` left on. Nothing errors; the picture is simply
-> pinned instead of centred. PlanetX's title screen is a `GuiSpriteCtrl` with `clampImage="false"`
-> for exactly this reason.
+> **If you have a smaller screen, your background may look letterboxed while you are editing it,
+> and that is not a mistake.** The Gui Editor's canvas is the shape of the editor's own window
+> area, not the shape of your game's window, and on a smaller display that area is a tall narrow
+> box nothing like the picture. Judge a full-bleed background by running the game, not by looking
+> at the editor.
 
 That is as much of the Gui Editor as this guide is going to teach you, because the
 **[Gui Editor Guide](Gui-Editor-Guide)** is current, thorough and written for you. This step's job
@@ -2412,11 +2423,11 @@ Then read these three together, in this order — they are 198, 19 and 25 lines:
 
 | File | What it is |
 |---|---|
-| `enemy.cs` | The base class. Chasing, wandering, taking damage, dying. All of the behaviour |
+| `enemy.cs` | The base class. Chasing, wandering, taking damage, dying. All of the behavior |
 | `bug.cs` | A whole enemy in 19 lines: a size, an animation, a collision shape. Nothing else |
 | `brute.cs` | A second whole enemy in 25 lines, differing by a sprite and some numbers |
 
-That ratio is the lesson. One base class carries the behaviour and each new monster costs twenty
+That ratio is the lesson. One base class carries the behavior and each new monster costs twenty
 lines, which is the same `class`/`superclass` split you used on the shotgun in step 4 — and it is
 why PlanetX can add a new alien in an afternoon.
 
