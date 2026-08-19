@@ -8,7 +8,7 @@ hour, but every line of it does something you can see.
 
 _This guide covers version 4.0 Early Access 4._
 
-> **[SCREENSHOT: the finished game — hero, coins, blocks and the coin counter — 1280px wide]**
+![CoinCapture: the hero, the coins, the crates and the coin counter](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/finished-game.png)
 
 # How the guide is arranged
 
@@ -767,19 +767,19 @@ and it is where the content of your game gets made.
 
 Go to **File → New Asset → Image Asset…**
 
-> **[SCREENSHOT: the New Image Asset dialog with hero.png chosen — 1280px wide]**
+![The New Image Asset dialog with hero.png chosen](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/new-image-asset-dialog.png)
 
 Three boxes:
 
 - **Image File** — press the button and pick your `hero.png`.
 - **Asset Name** — fills itself in as `hero` the moment you choose the file. Leave it.
-- **Target Module** — fills itself in as `CoinCaptureGame_1`, and you cannot type in it. **It is
+- **Target Module** — fills itself in as `CoinCaptureGame_1_1`, and you cannot type in it. **It is
   worked out from where the file sits.** A picture inside your game module's folder belongs to
   your game module; a picture on your desktop belongs to nothing, and Create stays greyed out.
 
 Press **Create**. The asset appears in the library on the left.
 
-> **[SCREENSHOT: the Asset Manager editor's library with the new hero image asset — 1280px wide]**
+![The Asset Manager editor, with the new hero image asset in the library](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/asset-library-hero.png)
 
 Now add one line to `Level::onAdd`, just before `Canvas.setContent`:
 
@@ -1382,7 +1382,7 @@ Turn this on in the console:
 GameScene.setDebugOn("collision");
 ```
 
-> **[SCREENSHOT: the game with collision shapes drawn over the art — 1280px wide]**
+![The same game with setDebugOn("collision"): the shapes are not the pictures](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/collision-shapes.png)
 
 Now you can see the shapes. A coin whose circle is twice the size of its art picks itself up from
 a stride away, and that looks exactly like a bug in your collision code. It is not; it is a
@@ -1444,9 +1444,20 @@ Then **File → New Asset → Animation Asset…**:
 - **Image Asset** — the one you just made.
 - **Target Folder** — leave it. It offers the folder your image is in, which is `sprites`, which
   your module already declares for `animation.taml`.
-- **Asset Name** — `heroWalk`.
+- **Asset Name** — `heroWalkAnim`. **Not `heroWalk`** — see the trap below.
 - **Target Module** — works itself out from the folder, exactly as it did for the image, and you
   cannot type in it.
+
+> **A module has one namespace for every kind of asset, and this is where it bites.** You already
+> have an image asset called `heroWalk`. Call the animation `heroWalk` as well and the two are not
+> two things with the same name in different families — they are **one id with two claimants**, and
+> `CoinCaptureGame:heroWalk` answers with the image. `playAnimation` then fails with a line in the
+> console about failing to acquire the asset "or the correct asset type", which is a long way from
+> the word *name*, and you will not connect the two.
+>
+> The fix is a naming habit rather than a rule: the picture is `heroWalk`, the animation made from
+> it is `heroWalkAnim`. PlanetX does exactly this — `spacemanWalk` is the strip, `spacemanWalkAnim`
+> is the animation — and now you know what those four letters are for.
 
 ![The animation editor: the palette of frames, the stage, and the timeline](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/animation-editor.png)
 
@@ -1481,7 +1492,7 @@ never get past the first frame. That is what the `moving` flag is for:
 
     if (!%this.moving)
     {
-        %this.playAnimation("CoinCaptureGame:heroWalk");
+        %this.playAnimation("CoinCaptureGame:heroWalkAnim");
         %this.moving = true;
     }
 ```
@@ -1570,7 +1581,7 @@ Your game starts the instant it loads. Put a title screen in front of it.
 
 Press **Ctrl + ~** and pick the **Gui Editor** tab.
 
-> **[SCREENSHOT: the Gui Editor with the CoinCapture title screen open — 1280px wide]**
+![The Gui Editor with the title screen open, and the Command field on the START button](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/gui-editor-title-screen.png)
 
 Drag a **sprite control** onto the canvas for a background, and three buttons on top of it. Set the
 sprite's **Image** to `CoinCaptureGame:background` — the same picture that is already sitting behind
@@ -1658,7 +1669,7 @@ canvas from your title to your world.
 
 Run it. Your title screen. Click Start and the game begins.
 
-> **[SCREENSHOT: the CoinCapture title screen — 1280px wide]**
+![The finished title screen, running](https://raw.github.com/wiki/TorqueGameEngines/Torque2D/Getting_Started_images/title-screen.png)
 
 ### What that showed you
 
