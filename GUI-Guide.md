@@ -485,14 +485,16 @@ The radio button inherits from the checkbox and button so it has the same method
 ## GuiTextEditCtrl
 The text edit control in some ways is one of the most important controls available and packs a lot of punch in a small package. It has multiple input modes that can be used to ensure the data is correct. It has a wide array of commands and callbacks that can be used including validation.
 
+A player can type any character the box's font can draw — accented letters, dead keys and input methods all work — and the box keeps its text as UTF-8. While the box has the keyboard, the keys that type go to it rather than to your game's ActionMaps; see [ActionMaps and text boxes](Input-Guide#actionmaps-and-text-boxes) for exactly which keys, and for the GlobalActionMap exception.
+
 _Note: several features in the GuiTextEditCtrl have changed since versions before 4.0. Be sure to check this documentation for changes._
 
 **Settings**
 * **escapeCommand** - If set, this will be executed when the escape button is pressed.
-* **sinkAllKeyEvents** - If true, key events not used by this box will not go to other controls (such as  parent controls). This box will consume all events. Scary.
+* **sinkAllKeyEvents** - If true, key events not used by this box will not go to other controls (such as  parent controls). This box will consume all events. Scary. The one key it can't hold back is one bound in the GlobalActionMap, which still goes to the map.
 * **password** - If true, this will be a password field and will hide its true value from sight.
 * **returnCausesTab** - If true, pressing return causes a tab event to go after.
-* **maxLength** - The number of characters that can be typed in the text box. Must be a value between 1 and 1024.
+* **maxLength** - The most text the box will hold, counted in bytes of UTF-8. A plain letter is one byte, but an accented letter like `é` is two, so a field fills sooner with accented text than with plain English. Must be a value between 1 and 1024.
 * **inputMode** - The type of value that should be entered. Possible input modes are AllText, Number, Decimal, Alpha, and AlphaNumeric.
 * **textWrap** - When text wrap is turned on, the text box because a multi-line text box. You should note that this has replaced the GuiMLTextEditCtrl from previous versions.
 
@@ -503,13 +505,13 @@ _Note: several features in the GuiTextEditCtrl have changed since versions befor
 * **onTouchUp(%modifer, %point, %clickCount)** - Called when the mouse or a touch up event fires.
 * **onTab(%tabBack)** - Called when a tab event is fired. The variable %tabBack will be true if the shift key is held.
 * **onReturn** - Called when the return key is pressed.
-* **onLoseFirstResponder(%isValid)** - Called when the box loses focus. Passes along the result from the validation callback.
+* **onLoseFirstResponder(%isValid)** - Called when the box loses focus: to another control, or because the box — or any control it sits in — was hidden or made inactive. Passes along the result from the validation callback. It is *not* called when the box goes to sleep, which is what happens when the dialog it's in is popped, or when the box is deleted.
 * **onDenied** - Called when a key press is denied because of the input type. Consider playing a sound or giving the user some other feedback that the input was rejected.
 
 **Commands**
 There are three code commands that are evaluated at different times. It is worth knowing when each fires.
 * **Command** - This code is called on every key stroke.
-* **AltCommand** - This is called when the control loses focus.
+* **AltCommand** - This is called when the control loses focus, in the same situations as onLoseFirstResponder.
 * **ReturnCommand** - This is called when enter/return is pressed after the validate callback.
 * **EscapeCommand** - This is called when the escape key is pressed.
 
@@ -518,7 +520,7 @@ The text edit box renders using the usual settings in the normal state. The HL s
 
 **Methods** - In addition to the methods below, the methods getValue() and setValue() can be used to retrieve and set the text.
 * **getText()** - Returns the text in the text edit box.
-* **getCursorPos()** - Returns the current position of the text cursor in the control, where 0 is at the beginning of the line, 1 is after the first letter, and so on.
+* **getCursorPos()** - Returns the current position of the text cursor in the control, where 0 is at the beginning of the line, 1 is after the first letter, and so on. Like maxLength, it counts bytes of UTF-8, so after an accented letter the position goes up by two rather than one.
 * **setCursorPos(%pos)** - Sets the cursor position.
 * **selectAllText()** - Highlights all the text in the box.
 * **validate()** - Calls the validation callback and returns true if the contents are deemed valid.

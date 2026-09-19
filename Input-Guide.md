@@ -156,6 +156,14 @@ At the base of all input is a GlobalActionMap where the bindings are defined whi
 
 You can "push" to enable these other ActionMaps and "pop" to disable them. This works almost as a layer system, that way when multiple ActionMaps specify commands to be triggered on an event, the most recently pushed one will be the event triggered. Multiple ActionMaps can be enabled at the same time and you can "bind" input commands to an ActionMap in one of three different ways.
 
+### ActionMaps and text boxes
+
+When a text box has the keyboard — the player has clicked into a name field or a chat box — the keys it uses go to it first, and your ActionMaps only see what it passes on:
+
+* **Keys that type belong to the text box.** Letters, digits, the space bar, punctuation and the number pad type into the box, and a binding on the same key in one of your ActionMaps does *not* fire. Typing `q` into a chat box types a q and nothing else, even if `q` is bound to "quit to menu". The box's own editing keys belong to it too: the arrows, Backspace, Delete, Home, End, Insert, Tab, Return and Escape (which puts the text back the way it was and leaves the box).
+* **Keys that type nothing still reach your ActionMaps**, and so do Ctrl and Alt shortcuts: the function keys, Ctrl+S and the like work while a text box has the keyboard. The shortcuts the box uses itself — Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+Z, and Ctrl with Backspace or Delete — stay with the box.
+* **The GlobalActionMap outranks the text box.** A key bound in the GlobalActionMap runs its binding even while a text box has the keyboard, and types nothing. (The box's editing keys are the exception — they stay with the box.) So keep the GlobalActionMap to keys nobody needs to type, like the function keys and Ctrl combinations: bind a plain letter there and your players can never type that letter into anything.
+
 ### How do we use ActionMaps?
 
 The process of using an ActionMap is very simple:

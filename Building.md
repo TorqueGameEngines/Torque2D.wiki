@@ -77,9 +77,10 @@ cmake -S . -B build/xcode -G Xcode -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
 Grab the development packages first. On Debian/Ubuntu:
 ```
 sudo apt install build-essential cmake nasm \
-  libsdl1.2-dev libx11-dev libxft-dev libfreetype6-dev libopenal-dev libgl1-mesa-dev
+  libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev \
+  libxft-dev libfreetype6-dev libopenal-dev libgl1-mesa-dev
 ```
-> **One gotcha worth knowing up front: it's SDL 1.2, not SDL2.** The X11 back-end calls SDL-1.2-only APIs, and some distros now ship the SDL2-based `sdl12-compat` shim under the old package name — which won't link. Build on a release that still carries genuine SDL 1.2 (Ubuntu 22.04 is a safe bet).
+> **No SDL package — the engine brings its own.** Torque2D builds **SDL 2** (2.32.10, in `engine/lib/sdl`) from source along with everything else, so it doesn't matter which SDL your distro ships, or whether it ships one at all. The `libx*-dev` packages above are what SDL needs to build its X11 support, and every one of them is required: if any are missing, the configure step stops and names them, along with the command that installs them on Debian/Ubuntu, Arch and Fedora. Install them and configure again.
 
 For a **64-bit** build the easy path is the one-shot script — it configures, compiles, and drops the executable at the repo root in a single step:
 ```
@@ -89,7 +90,9 @@ Prefer to drive it yourself? Configure with `./generate-make.sh Debug`, then `cm
 
 A **32-bit** build is the same idea with a multilib twist: install the `:i386` versions of the dev libraries alongside the multilib toolchain, then configure with `-DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32 -DCMAKE_EXE_LINKER_FLAGS=-m32` and `PKG_CONFIG_PATH=/usr/lib/i386-linux-gnu/pkgconfig`. (NASM earns its keep here — it assembles the 32-bit CPU-detection routine.)
 
-> Heads-up: actually *seeing* the window needs a real display and GL. Under WSL that means **WSLg** (or your own X server) — a headless box builds and links cleanly but never shows a window.
+> Heads-up: actually *seeing* the window needs a real display and GL. Under WSL that means **WSLg** (or your own X server) — a headless box builds and links cleanly but never shows a window. On a Wayland desktop the game runs through **Xwayland**, which Wayland desktops provide; set `SDL_VIDEODRIVER` if you want a different driver.
+
+> **Tiling window managers** (Hyprland, i3, sway) work. Leave `$pref::Video::windowedRes` empty and the game's window opens at `$pref::Video::defaultResolution` and gets tiled like any other window. Give it a size — new projects use AppCore's `1024 768` — and the window opens floating at exactly that size, which you can still resize. Making the window fullscreen from the window manager (SUPER+F in Hyprland) works too: the game grows to fill the screen and `isFullScreen()` reports it.
 
 ## Android (arm64-v8a)
 

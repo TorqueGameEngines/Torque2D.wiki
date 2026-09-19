@@ -6,7 +6,7 @@ For the overall build system and the other platforms, see **[Building from Sourc
 
 ## How it works (the short version)
 
-Emscripten compiles the engine's C/C++ through LLVM to a `.wasm` module plus a `.js` loader. The browser owns the event loop, so instead of a blocking `while` loop the engine is driven once per animation frame (`emscripten_set_main_loop` → `Game->mainLoop()`), the same model as iOS/Android. Rendering goes through **WebGL 1.0** via Emscripten's `LEGACY_GL_EMULATION`. The game's scripts and assets are packed at build time into a single `.data` image that is mounted as an in-memory filesystem — there is no live disk in the browser.
+Emscripten compiles the engine's C/C++ through LLVM to a `.wasm` module plus a `.js` loader. The browser owns the event loop, so instead of a blocking `while` loop the engine is driven once per animation frame (`emscripten_set_main_loop` → `Game->mainLoop()`), the same model as iOS/Android. Rendering goes through **WebGL 1.0** via Emscripten's `LEGACY_GL_EMULATION`. The canvas, its WebGL context and all keyboard, mouse and wheel input come from Emscripten's port of **SDL 2** — version 2.32.10, the same SDL the Linux build uses, so the two share their keyboard and text handling. The game's scripts and assets are packed at build time into a single `.data` image that is mounted as an in-memory filesystem — there is no live disk in the browser.
 
 A finished build is four files:
 
@@ -68,15 +68,57 @@ Then open **`http://localhost:8000/Torque2D_DEBUG.html`**. The Project Manager a
 Upload the four `Torque2D_DEBUG.*` files (keep them together) to any static host. Two things to get right:
 
 - **MIME type for `.wasm`.** The server should send `application/wasm` for the `.wasm` file so the browser can stream-compile it. Most modern hosts do this already; if the page fails to start, this is the first thing to check.
-- **The `.data` file is large.** The full editor bundle is on the order of ~186 MB (it ships the editor's prebaked fonts and all the toys). A game-only build — your module plus `library/`, without the editor — is far smaller. Trim what you preload to keep the download reasonable.
+- **The `.data` file is large.** The full editor bundle is about 136 MB (it ships the editor's prebaked fonts and all the toys). A game-only build — your module plus `library/`, without the editor — is far smaller. Trim what you preload to keep the download reasonable.
 
 For your own game you'll typically boot straight into a module instead of the Project Manager; see `main.cs` for the `ModuleDatabase` scan/load lines, and rebuild so the `.data` reflects your content.
+
+## Sizing the canvas
+
+How big the game is depends on your page.
+
+**If your page sizes the canvas with CSS, the page decides.** The game draws at whatever size the canvas is on the page, and follows it as the player resizes the browser window — the same way a desktop game follows its window being dragged bigger. For a deployed game this is usually what you want. Here's a complete page that gives the game the whole browser window; put it next to the four `Torque2D_DEBUG.*` files:
+
+```html
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>My Game</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  #canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+<script>
+  var Module = { canvas: document.getElementById('canvas') };
+</script>
+<script async src="Torque2D_DEBUG.js"></script>
+</body>
+</html>
+```
+
+The canvas must keep the id `canvas` — that's the element SDL draws into and reads input from. The engine replaces the page's title with its own window title once it starts.
+
+**If your page leaves the canvas's size alone, the game decides.** That's how the `Torque2D_DEBUG.html` page that Emscripten generates behaves. The canvas opens at `$pref::Video::windowedRes`, or at `$pref::Video::defaultResolution` when `windowedRes` is empty, and changes size whenever the game asks for a new resolution. Resizing the browser window doesn't change it.
+
+## Input in the browser
+
+- **Typing** works on any keyboard layout. Accented letters, dead keys and input methods type what they should, into any text box whose font can draw them.
+- **The mouse wheel** works: each notch is worth `$pref::Input::MouseWheelSpeed` (120 by default), and a trackpad's small movements add up to notches.
+- **The mouse cursor.** While the game draws its own cursor, the browser's pointer is hidden over the canvas, so you only ever see one.
+- **Fullscreen needs the player's say-so.** Browsers only let a page go fullscreen in answer to a click or a key press, so `$pref::Video::fullScreen` is *not* applied when the page loads. Call `toggleFullScreen()` from a button or a key binding instead, and the canvas goes fullscreen on that press. When the player leaves fullscreen with Esc, the game follows.
+- **Locking the mouse** works the same way: the browser grants it on the player's next click.
+- **`getDesktopResolution()`** reports the size of the player's screen.
 
 ## Current limitations
 
 - **Scrollers don't render.** The `Scroller` object clips with OpenGL clip planes, which WebGL 1.0 doesn't have. A WebGL-friendly clipping path would be needed; until then scroller layers won't draw on the web.
 - **No networking.** Browsers can't open raw TCP/UDP sockets, so the engine's `platformNet` is stubbed on the Web target — the TorqueScript networking APIs are present but non-functional.
 - **Content is baked in.** As noted above, scripts and assets live in the packed `.data` image, so changing them means a recompile/repackage, not a live reload.
+- **The clipboard stays inside the game.** Copy and paste work between the game's own text boxes, but not with other programs or other tabs.
+- **Some keys also scroll the page.** While a text box has the keyboard, Home, End, Page Up and Page Down also scroll the web page, if the page is taller than the browser window — Home and End move the text cursor *and* jump the page. A page whose canvas fills the window, like the one in [Sizing the canvas](#sizing-the-canvas), can't scroll, so it doesn't happen there.
 
 ## Fonts on the web
 
